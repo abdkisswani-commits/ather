@@ -710,6 +710,11 @@ body.portal .clientbar,body.portal #navAll,body.portal nav.tabs a[data-tab="onbo
 .bkrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 body.portal nav.tabs a[data-tab="bank"]{display:none!important}
 @media (max-width:600px){.bkgrid{grid-template-columns:1fr}}
+/* Saudi Year of Water 2027 */
+.wysec{border-color:#1f7fbf;background:linear-gradient(180deg,rgba(31,127,191,.09),transparent 70%)}
+.wysec .sprow b,.wyc .spd{color:#1a6fa8}
+.chip.wyk{background:rgba(31,127,191,.12);color:#1a6fa8;border-color:rgba(31,127,191,.35)}
+@media (prefers-color-scheme:dark){.wysec .sprow b,.wyc .spd,.chip.wyk{color:#7cc4f2}}
 /* ---------- diagnostic ---------- */
 .dgsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .dgsteps button{display:flex;align-items:center;gap:8px;justify-content:center;padding:10px 8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
@@ -2421,10 +2426,42 @@ const CAL=[
   kpi:['نسبة الموظفين الذين اختاروا التبرع (المستهدف 40% فأكثر في السنة الأولى)','إجمالي المبلغ وعدد الفرص المكتملة من تقارير إحسان','رضا الموظفين عن المبادرة 4.5 من 5 فأكثر','تحسن عبارات الفخر بالانتماء في التشخيص التالي'],
   team:'التواصل الداخلي، والمالية لاعتماد التحويل، والموارد البشرية لقائمة الموظفين',
   eval:'الحجم 2 · التكلفة 1 (من ميزانية الهدايا نفسها) · الأثر 3'}}
+,{d:'2027-01-12',get n(){return calTpl('إطلاق «عام الماء» في {ع}');},s:'n',k:'t',ty:'حملة',ax:'المصداقية',lv:4,wy:1,
+ idea:'تفتتح الجهة عام الماء بإعلان بصمتها المائية الحالية (استهلاك المبنى والمواقع) وهدف خفض معلن للعام، و«جدار العهد» الذي يكتب عليه كل موظف التزاماً مائياً واحداً على قطرة ورقية، فيتحول الجدار في نهاية اليوم إلى نهر.',
+ ai:['حساب البصمة المائية للجهة من فواتير المياه وقراءات العدادات، وتحويلها إلى معادل مفهوم (كم خزان، كم أسرة)','تحويل التزامات الموظفين إلى سحابة كلمات وأكثر خمسة التزامات تكراراً','رسالة إطلاق من الرئيس بالعربية والإنجليزية بنبرة الجهة'],
+ plan:{goal:'ربط الجهة بالتوجه الوطني في عام الماء 2027، وتحويله من شعار إلى هدف قابل للقياس يشارك فيه كل موظف.',
+  aud:'كل الموظفين، مع حضور القيادة العليا وفرق المرافق والاستدامة.',
+  ph:[['قبل الإطلاق (أسبوعان)',['جمع قراءات استهلاك المياه لآخر 12 شهراً من المرافق','تحديد هدف الخفض للعام مع المرافق (مثلاً 10%)','تعيين سفير ماء في كل طابق أو موقع']],
+   ['يوم الإطلاق',['كلمة قصيرة من الرئيس عن عام الماء ومكانه في رؤية 2030','عرض البصمة المائية للجهة والهدف','جدار العهد ومحطة «قطرة» للتصوير']],
+   ['بعد الإطلاق',['لوحة شهرية للاستهلاك مقابل الهدف في الشاشات','إدراج فعاليات عام الماء في التقويم وأخبار مكتبنا']]],
+  kpi:['نسبة الموظفين الذين سجلوا التزاماً (المستهدف 60%)','خفض استهلاك المبنى مقارنة بالعام السابق (المستهدف 10%)','وصول رسالة الإطلاق (O1) والتفاعل معها (O3)'],
+  team:'التواصل الداخلي، والمرافق، والاستدامة إن وجدت',
+  eval:'الحجم 3 · التكلفة 1 · الأثر 3'}}
+,{d:'2027-03-22',n:'اليوم العالمي للمياه وأسبوع المنتدى العالمي للمياه في الرياض',s:'n',k:'z',ty:'يوم عالمي',ax:'الاحترام',lv:4,wy:1,
+ note:'يتزامن اليوم العالمي للمياه (22 مارس) مع افتتاح المنتدى العالمي الحادي عشر للمياه في الرياض (22 إلى 28 مارس 2027).',
+ idea:'«أسبوع الماء»: كل يوم من أيام المنتدى محطة داخلية قصيرة: بث مختار من جلسات المنتدى في الاستراحة، ومسابقة يومية عن الماء في المملكة، و«مجلس الماء» يحاور فيه خبير موظفي الجهة، وتكريم سفراء الماء في نهاية الأسبوع.',
+ ai:['ملخص يومي من دقيقتين لأهم ما قيل في المنتدى يُنشر للموظفين','مسابقة يومية بأسئلة عن الأمن المائي في المملكة من مصادر رسمية','مساعد يجيب الموظف: كم لتراً أستهلك يومياً وكيف أخفضه؟'],
+ plan:{goal:'إشراك الموظفين في حدث عالمي تستضيفه المملكة، وتعزيز الفخر الوطني والوعي بالأمن المائي.',
+  aud:'كل الموظفين، والمسابقة مفتوحة لأسرهم.',
+  ph:[['قبل المنتدى',['متابعة جدول المنتدى الرسمي واختيار جلسات مناسبة للبث','دعوة خبير مياه للمجلس']],
+   ['أسبوع المنتدى',['محطة يومية في الاستراحة','مسابقة يومية وجائزة','مجلس الماء يوم الأربعاء']],
+   ['الختام',['تكريم سفراء الماء','نشر ملخص الأسبوع في أخبار مكتبنا']]],
+  kpi:['المشاركة في المسابقة (المستهدف 40%)','رضا الحضور 4.2 من 5','تحسن الفهم في سؤال قبلي وبعدي (O5)'],
+  team:'التواصل الداخلي، والاستدامة، والمرافق',
+  eval:'الحجم 2 · التكلفة 1 · الأثر 3'}}
+,{d:'2027-06-13',n:'«تحدي القطرة» الصيفي',s:'n',k:'z',ty:'تحدٍّ ممتد',ax:'بيئة العمل',lv:3,wy:1,
+ idea:'تحدٍّ صيفي لثلاثة أشهر: كل إدارة أو طابق يتنافس على خفض استهلاك مرافقه بأدوات بسيطة (مرشدات الصنابير، الإبلاغ عن التسربات، دوارق بدل القوارير)، بلوحة صدارة أسبوعية ومكافأة للفائز في سبتمبر.',
+ ai:['لوحة صدارة آلية من العدادات الفرعية أو تقديرات الاستهلاك','تنبيه فوري عند ارتفاع غير طبيعي في الاستهلاك يدل على تسرب','نصيحة أسبوعية مخصصة لكل فريق حسب نمط استهلاكه']}
+,{d:'2027-07-20',get n(){return calTpl('«سبيل {ع}»: سقيا الماء في الصيف');},s:'n',k:'z',ty:'حملة',ax:'الاحترام',lv:3,her:1,wy:1,
+ idea:'إحياء لعادة السبيل في الحر: فرق مختلطة من الموظفين توزع الماء البارد على عمال الطرق والتوصيل والحراسة في أوقات الذروة، وتصون برادات مياه في مساجد قريبة، بالتنسيق مع جمعية سقيا.',
+ ai:['خريطة أماكن الحاجة الأعلى حسب درجات الحرارة وتجمعات العمال','جدولة الفرق المتطوعة حسب أوقاتها','قصة مصورة قصيرة عن تاريخ السبيل في المدن السعودية'],food:'ماء بارد ولبن وتمر'}
+,{d:'2027-12-14',get n(){return calTpl('حصاد عام الماء في {ع}');},s:'n',k:'q',ty:'لقاء قيادي',ax:'التحفيز',lv:4,wy:1,
+ idea:'لقاء ختامي يعرض ما وفرته الجهة من الماء خلال العام مقابل هدفها، وقصص سفراء الماء، وتكريم الإدارة الفائزة في «تحدي القطرة»، ثم تتحول أفضل الممارسات إلى سياسة دائمة.',
+ ai:['تقرير الأثر: الاستهلاك قبل وبعد، والتسربات المصلحة، والمشاركة','فيلم قصير يجمع لقطات فعاليات عام الماء','صياغة السياسة الدائمة من الممارسات التي نجحت']}
 ];
 const CAL_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const calF={q:0,src:'',ax:'',cp:'',her:false,sp:false,fam:false,tb:false,full:false};
-const calOpen={sp:false,fam:false,tb:false};
+const calF={q:0,src:'',ax:'',cp:'',her:false,sp:false,fam:false,tb:false,wy:false,full:false};
+const calOpen={sp:false,fam:false,tb:false,wy:false};
 const CAL_INSP={
  '«تحدي الشركات» للجري':[{t:'تحدي الشركات من JPMorganChase: سباق 3.5 ميل منذ 50 عاماً، شارك فيه العام الماضي أكثر من 234 ألف موظف من 7 آلاف شركة في نيويورك ولندن وفرانكفورت وغيرها',u:'https://www.jpmorganchasecc.com/en/home/news-and-media/corporate-challenge-fifty-years-running'}],
  'اليوم الدولي للرياضة من أجل التنمية والسلام':[{t:'Calgary Corporate Challenge في كندا: «ألعاب سبتمبر» السنوية التي تشبه أولمبياداً لشركات المدينة، مع تحدٍّ خيري',u:'https://calgarycorporatechallenge.com/about'}],
@@ -2436,7 +2473,7 @@ function calFam(){
   const L=CAL.map((e,i)=>({e,i})).filter(({e})=>calIsFam(e)).sort((a,b)=>a.e.d.localeCompare(b.e.d));
   const nIn=L.filter(({e,i})=>calIn(e,i)).length;
   const card=({e,i})=>{ const dt=new Date(e.d+'T12:00:00'); const c=(e.idea||'').split(/[.»]/)[0].replace('«','');
-    return h('button',{type:'button',class:'spc fmc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; renderCal(); calJump(i); }},
+    return h('button',{type:'button',class:'spc fmc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; renderCal(); calJump(i); }},
       h('span',{class:'spd'},dt.getDate()+' '+CAL_MONTHS[dt.getMonth()]+(e.ap?' ≈':'')),
       h('b',null,e.n),h('span',{class:'small muted'},c),
       h('span',{class:'row',style:'gap:4px'},h('span',{class:'chip ex'},e.ax),calIn(e,i)?h('span',{class:'chip ok'},'في السجل'):null)); };
@@ -2457,6 +2494,42 @@ function calFam(){
         h('li',null,'القياس السنوي: نسبة الموظفين الذين شاركت أسرهم في فعالية واحدة على الأقل (المستهدف 50%)، ورضا الأسر (4.5 من 5)، وتحسن عبارات التوازن بين العمل والحياة والفخر بالجهة في استبيان المناخ.'))));
 }
 function calIsTb(e){ return !!e.tb; }
+/* Saudi «Year of Water 2027» (Cabinet decision, 28 July 2026) */
+function calIsWy(e){ return !!e.wy; }
+const WY_SRC=[['مجلس الوزراء: الموافقة على تسمية عام 2027 «عام الماء» (أم القرى، 28 يوليو 2026)','https://www.uqn.gov.sa/news/4001486'],
+ ['وزير البيئة والمياه والزراعة: أهداف عام الماء (واس، 29 يوليو 2026)','https://www.spa.gov.sa/N2643944'],
+ ['وزارة البيئة والمياه والزراعة: المملكة تعلن 2027 عاماً للماء','https://www.mewa.gov.sa/ar/MediaCenter/News/Pages/saudi-year-of-water-2027.aspx'],
+ ['جريدة الرياض: عام الماء.. رؤى وطنية آمنة (أرقام القطاع)','https://www.alriyadh.com/2201247']];
+// a water touch for events already in the calendar: shown as suggestions, the events themselves are unchanged
+const WY_TOUCH=[['اليوم الوطني','«سقيا الوطن»: ركن ماء بتصميم القِرب والدلاء التراثية، وبطاقة عن إنجازات المملكة في التحلية.'],
+ ['إفطار وسحور الموظفين','«إفطار بلا هدر»: كميات محسوبة، وماء في دوارق بدل القوارير الصغيرة، وتبرع بالفائض.'],
+ ['اليوم العالمي للبيئة','ري الأشجار المزروعة بالتنقيط أو بمياه معالجة، وحساب الماء الموفر.'],
+ ['اليوم العالمي للصحة','محطات «اشرب صح» للترطيب مع قوارير شخصية بشعار عام الماء.'],
+ ['يوم الذكاء الاصطناعي السعودي','يخصص «مختبر الساعة الواحدة» تحدياً مائياً: رصد التسربات أو التنبؤ بالاستهلاك.'],
+ ['اليوم العالمي للإبداع والابتكار','مسار خاص في «عكاظ الابتكار» لأفكار ترشيد المياه.'],
+ ['موسم الكشتات والشتاء','«كشتة بلا أثر»: ماء محسوب، وجمع النفايات، وعدم تلويث الأودية والعيون.'],
+ ['الحفل السنوي للمنظمة','جائزة «بطل الماء» للفرد والإدارة الأعلى أثراً في العام.']];
+function calWater(){
+  const L=CAL.map((e,i)=>({e,i})).filter(({e})=>calIsWy(e)).sort((a,b)=>a.e.d.localeCompare(b.e.d));
+  const nIn=L.filter(({e,i})=>calIn(e,i)).length, nB=(typeof BANK!=='undefined'?BANK.filter(b=>b.wy).length:0);
+  const card=({e,i})=>{ const dt=new Date(e.d+'T12:00:00'); const c=(e.idea||'').split(/[.»:]/)[0].replace('«','');
+    return h('button',{type:'button',class:'spc wyc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; renderCal(); calJump(i); }},
+      h('span',{class:'spd'},dt.getDate()+' '+CAL_MONTHS[dt.getMonth()]),h('b',null,e.n),h('span',{class:'small muted'},c),
+      h('span',{class:'row',style:'gap:4px'},h('span',{class:'chip ex'},e.ax),calIn(e,i)?h('span',{class:'chip ok'},'في السجل'):null)); };
+  const touch=WY_TOUCH.filter(([n])=>CAL.some(e=>calTpl(e.n)===n||e.n===n));
+  return h('details',{class:'panel spsec wysec',id:'calWater',open:calOpen.wy,ontoggle:ev=>{calOpen.wy=ev.currentTarget.open;}},
+    h('summary',{class:'spsum'},h('b',null,'عام الماء 2027'),h('span',{class:'small muted'},L.length+' فعاليات في التقويم و'+nB+' فكرة في بنك الفعاليات، ولمسات مائية على فعاليات قائمة')),
+    h('div',{class:'row'},h('span',{style:'margin-inline-end:auto'}),
+      h('button',{class:'btn sm'+(calF.wy?' primary':''),type:'button','aria-pressed':calF.wy?'true':'false',onclick:()=>{calF.wy=!calF.wy; renderCal();}},calF.wy?'عرض كل الفعاليات':'اعرض فعاليات عام الماء فقط')),
+    h('p',{class:'small'},'وافق مجلس الوزراء في 28 يوليو 2026 على تسمية عام 2027 «عام الماء»، ويتزامن مع استضافة الرياض المنتدى العالمي الحادي عشر للمياه من 22 إلى 28 مارس 2027. يستهدف العام رفع الوعي بقيمة المياه والمحافظة عليها، ورفع كفاءة الاستخدام وترشيد الاستهلاك، وتحفيز الابتكار والشراكات، وتعزيز التكامل بين الجهات الحكومية والقطاع الخاص. هذا القسم يترجم ذلك إلى برنامج داخلي للموظفين: إطلاق بهدف قابل للقياس، ثم أسبوع المنتدى، ثم تحدٍّ صيفي، ثم سقيا، ثم حصاد في ديسمبر.'),
+    h('div',{class:'sprow small'},h('span',null,h('b',null,String(L.length)),' فعاليات مرجعية'),h('span',null,h('b',null,String(nIn)),' منها في السجل'),h('span',null,h('b',null,String(nB)),' فكرة في البنك'),h('a',{href:'#bank'},'افتح بنك الفعاليات')),
+    h('div',{class:'spgrid'},...L.map(card)),
+    touch.length?h('details',{class:'calplan'},h('summary',null,'لمسات عام الماء على فعاليات قائمة في التقويم ('+touch.length+')'),
+      h('p',{class:'small muted'},'اقتراحات تضاف عند تنفيذ هذه الفعاليات، دون تغيير الفعاليات نفسها.'),
+      h('ul',null,...touch.map(([n,t])=>h('li',null,h('b',null,n+': '),t)))):null,
+    h('details',{class:'calplan'},h('summary',null,'المصادر الرسمية'),h('ul',{class:'small'},...WY_SRC.map(([t,u])=>h('li',null,h('a',{href:u,target:'_blank',rel:'noopener'},t))))));
+}
+
 function calTbKey(e){ return e.d; }
 const CAL_EH_INSP=[{t:'منصة إحسان: خدمة «الحملات» تتيح للجهة جمع التبرعات في مجالات منها إعانة المعسرين والمساجد، وخدمة «الإهداء» ترسل التبرع عن الغير ببطاقة ورسالة',u:'https://ehsan.sa/donationcampaign'},{t:'«فُرجت» على منصة إحسان: حالات ترفعها وزارة الداخلية وتتحقق منها وزارة العدل',u:'https://ehsan.sa/forijat'}];
 const CAL_TB_INSP={
@@ -2470,7 +2543,7 @@ function calTeam(){
   const L=CAL.map((e,i)=>({e,i})).filter(({e})=>calIsTb(e)).sort((a,b)=>a.e.d.localeCompare(b.e.d));
   const nIn=L.filter(({e,i})=>calIn(e,i)).length;
   const card=({e,i})=>{ const dt=new Date(e.d+'T12:00:00'); const c=(e.idea||'').split(/[.»]/)[0].replace('«','');
-    return h('button',{type:'button',class:'spc tbc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; renderCal(); calJump(i); }},
+    return h('button',{type:'button',class:'spc tbc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; renderCal(); calJump(i); }},
       h('span',{class:'spd'},dt.getDate()+' '+CAL_MONTHS[dt.getMonth()]),
       h('b',null,e.n),h('span',{class:'small muted'},c),
       h('span',{class:'row',style:'gap:4px'},h('span',{class:'chip ex'},e.ax),calIn(e,i)?h('span',{class:'chip ok'},'في السجل'):null)); };
@@ -2505,6 +2578,7 @@ const CAL_TIP={
  sp:'رياضية وحركية: تفعيلة رياضية أو حركية، وهي القسم الأول في الأهمية.',
  tb:'بناء الفريق: نشاط متكرر بفرق مختلطة من إدارات مختلفة، وهو الثاني في الأهمية بعد الرياضة.',
  fam:'عائلية: فعالية للوالدين والأبناء، أو تخدم أسر الموظفين.',
+ wy:'عام الماء 2027: فعالية تواكب تسمية مجلس الوزراء عام 2027 «عام الماء».',
  'العلاقات':'محور العلاقات: الزمالة والانسجام والصداقات بين الموظفين والإدارات.',
  'المصداقية':'محور المصداقية: وضوح المعلومة والشفافية والثقة بما تقوله الجهة وقيادتها.',
  'بيئة العمل':'محور بيئة العمل: راحة المكان وصحة الموظف ورفاهه.',
@@ -2576,7 +2650,7 @@ function calSport(){
   const L=CAL.map((e,i)=>({e,i})).filter(({e})=>calIsSp(e)).sort((a,b)=>a.e.d.localeCompare(b.e.d));
   const nIn=L.filter(({e,i})=>calIn(e,i)).length;
   const card=({e,i})=>{ const dt=new Date(e.d+'T12:00:00'); const c=(e.idea||'').split(/[.»]/)[0].replace('«','');
-    return h('button',{type:'button',class:'spc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.fam=false; calF.tb=false; renderCal(); calJump(i); }},
+    return h('button',{type:'button',class:'spc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.fam=false; calF.tb=false; calF.wy=false; renderCal(); calJump(i); }},
       h('span',{class:'spd'},dt.getDate()+' '+CAL_MONTHS[dt.getMonth()]+(e.ap?' ≈':'')),
       h('b',null,e.n),h('span',{class:'small muted'},c),
       h('span',{class:'row',style:'gap:4px'},h('span',{class:'chip ex'},e.ax),calIn(e,i)?h('span',{class:'chip ok'},'في السجل'):null)); };
@@ -2626,7 +2700,7 @@ function calSummary(){
       if(!xs.length){ cells.push(h('span',{class:'cd'+(we?' we':'')},String(d))); continue; }
       const added=xs.every(({e,i})=>calIn(e,i)), e0=xs[0].e;
       cells.push(h('button',{type:'button',class:'cd ev'+(added?' in':'')+(xs.some(({e})=>calIsSp(e))?' sp':''),style:'--c:'+CAL_KC[e0.k],'aria-label':d+' '+mn+': '+xs.map(({e})=>e.n).join('، '),'data-cal':xs.map(({i})=>i).join(','),
-        onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; renderCal(); calJump(xs[0].i); }},
+        onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; renderCal(); calJump(xs[0].i); }},
         String(d),xs.length>1?h('sup',null,String(xs.length)):null)); }
     const n=CAL.filter(e=>+e.d.slice(5,7)===mi+1).length;
     return h('div',{class:'cmon'},h('div',{class:'cmh'},h('b',null,mn),h('span',{class:'small muted'},n+' فعالية')),
@@ -2651,7 +2725,7 @@ function calCard(e,i){
   return h('article',{class:'calc'+(e.s==='n'?' new':''),id:'cal-'+i},
     h('div',{class:'cald'},h('b',null,String(day)),h('span',null,CAL_MONTHS[dt.getMonth()]),e.ap?h('i',{title:'تاريخ هجري تقريبي حسب تقويم أم القرى'},'≈'):null),
     h('div',{class:'calb'},
-      h('div',{class:'row',style:'gap:6px'},h('h3',null,e.n),e.s==='n'?h('span',{class:'chip acc',title:CAL_TIP.n},'مقترح جديد'):h('span',{class:'chip',title:CAL_TIP.f},'من الخطة'),h('span',{class:'chip',title:CAL_TIP[e.k]},CAL_KIND[e.k]),h('span',{class:'chip ex',title:CAL_TIP[e.ax]},e.ax),e.her?h('span',{class:'chip warn',title:CAL_TIP.her},'تراث'):null,calIsSp(e)?h('span',{class:'chip spk',title:CAL_TIP.sp},'رياضية'):null,calIsTb(e)?h('span',{class:'chip tbk',title:CAL_TIP.tb},'بناء فريق'):null,calIsFam(e)?h('span',{class:'chip fmk',title:CAL_TIP.fam},'عائلية'):null,h('span',{class:'chip',style:'border-color:'+CAL_COMP[calComp(e)][1]+';color:'+CAL_COMP[calComp(e)][1],title:CAL_COMP_TIP[calComp(e)]},CAL_COMP[calComp(e)][0]),calOff(e)?h('span',{class:'chip',title:CAL_TIP.off},'عطلة: أقرب يوم عمل'):null),
+      h('div',{class:'row',style:'gap:6px'},h('h3',null,e.n),e.s==='n'?h('span',{class:'chip acc',title:CAL_TIP.n},'مقترح جديد'):h('span',{class:'chip',title:CAL_TIP.f},'من الخطة'),h('span',{class:'chip',title:CAL_TIP[e.k]},CAL_KIND[e.k]),h('span',{class:'chip ex',title:CAL_TIP[e.ax]},e.ax),e.her?h('span',{class:'chip warn',title:CAL_TIP.her},'تراث'):null,calIsSp(e)?h('span',{class:'chip spk',title:CAL_TIP.sp},'رياضية'):null,calIsTb(e)?h('span',{class:'chip tbk',title:CAL_TIP.tb},'بناء فريق'):null,calIsFam(e)?h('span',{class:'chip fmk',title:CAL_TIP.fam},'عائلية'):null,calIsWy(e)?h('span',{class:'chip wyk',title:CAL_TIP.wy},'عام الماء'):null,h('span',{class:'chip',style:'border-color:'+CAL_COMP[calComp(e)][1]+';color:'+CAL_COMP[calComp(e)][1],title:CAL_COMP_TIP[calComp(e)]},CAL_COMP[calComp(e)][0]),calOff(e)?h('span',{class:'chip',title:CAL_TIP.off},'عطلة: أقرب يوم عمل'):null),
       h('p',null,e.idea),
       ...(()=>{ const D=[h('div',{class:'calx'},h('b',null,'تفعيلات الذكاء الاصطناعي'),h('ul',null,e.ai.map(a=>h('li',null,a)))),
         e.food?h('p',{class:'small'},h('b',null,'الضيافة: '),e.food):null,
@@ -2698,7 +2772,7 @@ async function calTailor(e,i,btn,out){
 }
 function renderCal(){
   const v=$('#v-cal'); if(!v||v.hidden) return;
-  const L=CAL.map((e,i)=>({e,i})).filter(({e})=>{const m=+e.d.slice(5,7); return (!calF.q||Math.ceil(m/3)===calF.q)&&(!calF.src||e.s===calF.src)&&(!calF.ax||e.ax===calF.ax)&&(!calF.cp||calComp(e)===calF.cp)&&(!calF.her||e.her)&&(!calF.sp||calIsSp(e))&&(!calF.fam||calIsFam(e))&&(!calF.tb||calIsTb(e));});
+  const L=CAL.map((e,i)=>({e,i})).filter(({e})=>{const m=+e.d.slice(5,7); return (!calF.q||Math.ceil(m/3)===calF.q)&&(!calF.src||e.s===calF.src)&&(!calF.ax||e.ax===calF.ax)&&(!calF.cp||calComp(e)===calF.cp)&&(!calF.her||e.her)&&(!calF.sp||calIsSp(e))&&(!calF.fam||calIsFam(e))&&(!calF.tb||calIsTb(e))&&(!calF.wy||calIsWy(e));});
   const nF=CAL.filter(e=>e.s==='f').length, nN=CAL.length-nF, nH=CAL.filter(e=>e.her).length;
   const chip=(lab,on,fn,tip)=>h('button',{class:'btn sm'+(on?' primary':''),type:'button',title:tip||null,'aria-pressed':on?'true':'false',onclick:()=>{fn(); renderCal();}},lab);
   const filt=h('div',{class:'panel calf'},
@@ -2708,12 +2782,13 @@ function renderCal(){
       chip('رياضية وحركية ('+CAL.filter(calIsSp).length+')',calF.sp,()=>calF.sp=!calF.sp,CAL_TIP.sp),
       chip('بناء الفريق ('+CAL.filter(calIsTb).length+')',calF.tb,()=>calF.tb=!calF.tb,CAL_TIP.tb),
       chip('عائلية ('+CAL.filter(calIsFam).length+')',calF.fam,()=>calF.fam=!calF.fam,CAL_TIP.fam),
+      chip('عام الماء ('+CAL.filter(calIsWy).length+')',calF.wy,()=>calF.wy=!calF.wy,CAL_TIP.wy),
       h('span',{class:'row small',style:'gap:6px'},h('b',null,'العرض:'),chip('مختصر',!calF.full,()=>calF.full=false),chip('مفصّل',calF.full,()=>calF.full=true)),
       h('label',{class:'row small',style:'gap:6px;margin-inline-start:auto'},'المحور',h('select',{onchange:ev=>{calF.ax=ev.target.value; renderCal();}},h('option',{value:''},'كل المحاور'),...CAL_AX.map(a=>h('option',{value:a,selected:calF.ax===a,title:CAL_TIP[a]},a)))),
       h('label',{class:'row small',style:'gap:6px'},'المكوّن',h('select',{onchange:ev=>{calF.cp=ev.target.value; renderCal();}},h('option',{value:''},'كل المكونات الأربعة'),...Object.entries(CAL_COMP).map(([k,[n]])=>h('option',{value:k,selected:calF.cp===k,title:CAL_COMP_TIP[k]},n+' ('+CAL.filter(e=>calComp(e)===k).length+')'))))));
   const months=[]; for(let m=1;m<=12;m++){ const xs=L.filter(({e})=>+e.d.slice(5,7)===m).sort((a,b)=>a.e.d.localeCompare(b.e.d)); if(!xs.length) continue;
     months.push(h('section',{class:'calm'},h('h2',null,CAL_MONTHS[m-1]+' '+CAL_YEAR,h('span',{class:'small muted'},' · '+xs.length+' فعالية')),...xs.map(({e,i})=>calCard(e,i)))); }
-  $('#calBody').replaceChildren(calSummary(),bankCalNote(),h('div',{class:'calsecs'},h('h2',null,'أقسام التقويم المتخصصة'),h('p',{class:'small muted'},'افتح القسم لعرض فعالياته وتفاصيله.'),calSport(),calTeam(),calFam()),filt,
+  $('#calBody').replaceChildren(calSummary(),bankCalNote(),h('div',{class:'calsecs'},h('h2',null,'أقسام التقويم المتخصصة'),h('p',{class:'small muted'},'افتح القسم لعرض فعالياته وتفاصيله.'),calWater(),calSport(),calTeam(),calFam()),filt,
     h('div',{class:'banner'},h('span',null,h('b',null,'نشرة «أخبار مكتبنا» شهرياً'),' طوال العام: مسودة يكتبها الذكاء الاصطناعي من إنجازات الشهر وفعالياته، ويراجعها الفريق، مع نسخة صوتية قصيرة.')),
     ...(months.length?months:[h('p',{class:'muted'},'لا توجد فعاليات بهذه التصفية.')]));
 }
@@ -2746,7 +2821,8 @@ const BANK_SRC=[
  ['أرامكو: منصة myCommunity الفائزة بجائزة المدن الذكية (2024)','https://www.aramco.com/en/news-media/news/2024/aramco-community-engagement-platform-wins-at-the-world-smart-city-awards'],
  ['hhms: خمس أفكار إبداعية لرفع المشاركة في الجوائز الداخلية (2026)','https://service.hhms.co.jp/columns/awards2026-case'],
  ['أرامكو: فيديوهات تعلّم مصغّر عن الشمول وسلامة الطرح (DaDeDo)','https://dadedo.com/works/workplace-inclusion-awareness-campaign-for-the-saudi-aramco-woman-development-diversity-department'],
- ['Shinnihonseiyaku: جوائز الغاية وملصقات الإعجاب بمبادرات الإدارات','https://corporate.shinnihonseiyaku.co.jp/en/company/sustainability/feature02']
+ ['Shinnihonseiyaku: جوائز الغاية وملصقات الإعجاب بمبادرات الإدارات','https://corporate.shinnihonseiyaku.co.jp/en/company/sustainability/feature02'],
+ ['وزارة البيئة والمياه والزراعة: تسمية 2027 «عام الماء» وأهدافه','https://www.mewa.gov.sa/ar/MediaCenter/News/Pages/saudi-year-of-water-2027.aspx']
 ];
 const BANK_ROWS=[
 // ===== التقدير والتحفيز =====
@@ -2919,9 +2995,23 @@ BANK_ROWS.push(
 ['b157','مقابلات البقاء',3,'q','برنامج مستمر','','all','s',1,'ح','S2 O13','محادثات مع الموظفين المتميزين لمعرفة ما يبقيهم وما قد يدفعهم للمغادرة، قبل أن يفكروا بها.','تحليل الإجابات واستخراج عوامل البقاء المشتركة',-1],
 ['b158','مراجعة الثلاثين والتسعين يوماً',2,'q','برنامج مستمر','','all','s',1,'ر','O4 S2','استبانة قصيرة للموظف الجديد بعد 30 و90 يوماً عن رحلة التحاقه، تُصلح بها التجربة للقادمين.','تحليل الإجابات المفتوحة ورصد نقاط الألم المتكررة',-1],
 ['b159','تقييم الفعالية برمز سريع',2,'q','برنامج مستمر','','all','s',1,'ر','O4 O6','رمز QR في نهاية كل فعالية وتقييم في دقيقة بثلاثة أسئلة، تُعرض نتيجته قبل مغادرة الحضور.','تلخيص التعليقات فوراً ومقارنة الفعالية بمثيلاتها',-1],
-['b160','مختبر لحظات الحقيقة',2,'q','ورشة','','all','m',1,'ح','S2 O13','ورشة ترسم رحلة الموظف من التوظيف حتى المغادرة، وتحدد أكثر اللحظات أثراً، وتختار ثلاثاً لتحسينها كل عام.','تحليل بيانات الاستبانات لتحديد اللحظات الأضعف',7]
+['b160','مختبر لحظات الحقيقة',2,'q','ورشة','','all','m',1,'ح','S2 O13','ورشة ترسم رحلة الموظف من التوظيف حتى المغادرة، وتحدد أكثر اللحظات أثراً، وتختار ثلاثاً لتحسينها كل عام.','تحليل بيانات الاستبانات لتحديد اللحظات الأضعف',7],
+// ===== عام الماء 2027 (row[14]=1) =====
+['b161','البصمة المائية للجهة',2,'q','تقرير','1,6,12','all','s',1,'ر','O8 S3','قياس استهلاك المياه في المبنى والمواقع وإعلانه خط أساس، ثم لوحة في المدخل تعرض الاستهلاك اليومي مقابل الهدف طوال عام الماء.','تحويل الفواتير والعدادات إلى لوحة حية، وتنبيه عند أي ارتفاع غير طبيعي',22,1],
+['b162','سفراء الماء',2,'t','برنامج مستمر','1','all','s',1,'ح','O8 O10','متطوع لكل طابق أو موقع يرصد التسربات والهدر، وينشر نصيحة أسبوعية، ويكرم في حصاد العام.','قائمة مهام أسبوعية لكل سفير ونصائح جاهزة للنشر',22,1],
+['b163','بلّغ عن تسرب',2,'z','منصة رقمية','','all','s',1,'ر','O13 O8','رمز QR على كل مغسلة وصنبور يبلغ به الموظف عن تسرب في ثوانٍ، وعداد علني بالتسربات المصلحة وزمن إصلاحها.','توجيه البلاغ آلياً لفريق الصيانة وقياس زمن الإصلاح',22,1],
+['b164','حكاية الماء في الجزيرة العربية',1,'z','فعالية داخلية','','all','s',1,'ح','S2 O5','جلسة مع مؤرخ عن الآبار والعيون والأفلاج وطرق حفظ الماء عند الأجداد، مع صور نادرة ومقتنيات تراثية كالقِرب والدلاء.','خريطة تفاعلية للعيون والآبار التاريخية في المملكة',22,1],
+['b165','زيارة محطة تحلية أو معالجة',0,'z','فعالية داخلية','','all','s',2,'ح','O5 S2','زيارة جماعية لمحطة تحلية أو معالجة مياه لرؤية رحلة الماء حتى يصل الصنبور، بالتنسيق مع الجهة المشغلة.','دليل الزيارة يشرح كل مرحلة بالأرقام الرسمية',22,1],
+['b166','تحدي أفكار الماء',4,'z','مسابقة','','all','m',1,'ه','S6 O8','مسابقة لأفكار الموظفين في خفض استهلاك المياه في الجهة أو في قطاعها، تنفذ الفكرة الفائزة وتُعرض في حصاد العام.','تقدير الأثر المائي لكل فكرة وفرز المكرر',22,1],
+['b167','مطبخ بلا هدر',2,'z','ورشة','','all','s',2,'ح','O5 O8','ورشة طبخ تعلم تقنيات توفير الماء في المطبخ، وتكشف الماء الخفي في الطعام: كم لتراً يحتاج صحن كبسة من المزرعة إلى السفرة.','حاسبة الماء الخفي لكل طبق يختاره الموظف',22,1],
+['b168','تحدي الأسرة المرشدة',3,'z','تحدٍّ ممتد','','all','s',2,'ه','S2 O8','أسر الموظفين تقارن فاتورة الماء المنزلية ثلاثة أشهر، وتحصل على أدوات ترشيد مجانية، وتكرم الأسر الأكثر خفضاً.','نصائح مخصصة لكل أسرة حسب حجمها ونمط استهلاكها',22,1],
+['b169','الماء في دقيقة',1,'z','رسالة دورية','','all','s',1,'ر','O1 O5','مقطع قصير أسبوعي بحقيقة رسمية عن الماء في المملكة (التحلية، الخزن، إعادة الاستخدام) وما يستطيع الموظف فعله.','كتابة المقاطع من المصادر الرسمية فقط مع ذكر المصدر',22,1],
+['b170','أبطال الماء الصغار',3,'z','ورشة','','all','s',1,'ح','S2','ورشة علمية لأبناء الموظفين عن دورة الماء بتجارب ممتعة، يخرج منها كل طفل بشهادة «بطل الماء» ومهمة في بيته.','قصة مصورة للأطفال عن قطرة ماء تسافر من البحر إلى البيت',22,1],
+['b171','حوار الأمن المائي',1,'z','لقاء قيادي','','all','s',1,'ه','S3 O5','لقاء مع خبير من قطاع المياه الوطني يشرح تحديات الأمن المائي في المملكة ودور كل جهة وكل فرد.','جمع أسئلة الموظفين مسبقاً وتلخيص اللقاء',22,1],
+['b172','ميثاق الماء في المواقع',2,'t','برنامج مستمر','','field','s',2,'ح','O8 S6','ميثاق لكل موقع ميداني لإعادة استخدام المياه وخفض الفاقد في العمليات، مع تكريم الموقع الأعلى تحسناً.','مقارنة استهلاك المواقع وتحديد أكبر فرص الخفض',22,1]
 );
-const BANK=BANK_ROWS.map(r=>({id:r[0],n:r[1],ax:CAL_AX[r[2]],k:r[3],ty:r[4],m:r[5]?r[5].split(',').map(Number):[],fit:r[6],sz:r[7],c:r[8],mode:r[9],kp:r[10]?r[10].split(' '):[],idea:r[11],ai:r[12],src:r[13]}));
+const BANK=BANK_ROWS.map(r=>({id:r[0],n:r[1],ax:CAL_AX[r[2]],k:r[3],ty:r[4],m:r[5]?r[5].split(',').map(Number):[],fit:r[6],sz:r[7],c:r[8],mode:r[9],kp:r[10]?r[10].split(' '):[],idea:r[11],ai:r[12],src:r[13],wy:!!r[14]}));
+
 
 /* ---------- EVENT BANK: library, filters, per-client tailoring (100+) ---------- */
 const BANK_FIT={all:'كل الجهات',field:'فرق ميدانية ومناوبات',tech:'جهات تقنية ورقمية',svc:'جهات خدمة عملاء',multi:'جنسيات متعددة'};
@@ -2931,7 +3021,7 @@ const BANK_MODE={'ح':'حضوري','ه':'هجين','ر':'رقمي'};
 // diagnosis dimensions (diag.js) -> the KPIs an event should move
 const BANK_DIMKP={'وضوح الاتجاه والقيم':['S3','O14'],'الثقة بالقيادة وتواصلها':['S5','O10'],'تدفّق المعلومات':['O1','O5','O12'],'الإصغاء وصوت الموظف':['S1','O13'],'التعاون بين الإدارات':['S4'],'التقدير والانتماء':['S2','O6'],'الجاهزية للتغيير':['S6'],'فاعلية القنوات والفعاليات':['O3','O2','O4']};
 const BANK_MIN=100;
-let bkF={q:'',ax:'',k:'',c:0,fit:'',mode:'',lim:24}, bkKey='', bkBusy=false, bkAI=null, bkClear=false;
+let bkF={q:'',ax:'',k:'',c:0,fit:'',mode:'',wy:false,lim:24}, bkKey='', bkBusy=false, bkAI=null, bkClear=false;
 const bkS=()=>S.bank||{};
 const bkKpName=c=>{ const k=ALLK().find(q=>q.c===c); return k?k.n:c; };
 function bankCtx(){
@@ -2954,6 +3044,7 @@ function bankScore(b,ctx){ let s=1; const r=[];
   b.kp.forEach(c=>{ if(ctx.wkp[c]){ s+=ctx.wkp[c]; r.push('يخدم '+bkKpName(c)); } });
   if(b.fit!=='all'){ s+=2; r.push('يناسب '+BANK_FIT[b.fit]); }
   if(b.k==='q') s+=0.5;
+  if(b.wy&&CAL_YEAR===2027){ s+=1; r.push('عام الماء 2027'); }
   return {s,r:[...new Set(r)].slice(0,2)}; }
 function bankExisting(){ const L=[], mine=new Set(); CAL.forEach(e=>L.push(calTpl(e.n)));
   Object.values(S.events||{}).filter(Boolean).forEach(e=>{ if(e.bank){ mine.add(e.bank); return; } if(e.name) L.push(e.name); if(e.occasion&&!/^(مستلهمة|من بنك)/.test(e.occasion)) L.push(e.occasion); });
@@ -2968,6 +3059,7 @@ function bankPropose(n,budget){
   const cap=Math.ceil(n*0.26), axc={}, take=[];
   // keep at least a few evaluation and foundation items so the year opens and closes properly
   const need={q:Math.min(8,Math.round(n*0.08)),t:Math.min(14,Math.round(n*0.12))};
+  if(CAL_YEAR===2027) pool.filter(x=>x.b.wy).slice(0,Math.min(10,Math.round(n*0.1))).forEach(x=>{ take.push(x); axc[x.b.ax]=(axc[x.b.ax]||0)+1; }); // Saudi Year of Water: guaranteed share
   ['q','t'].forEach(k=>pool.filter(x=>x.b.k===k).slice(0,need[k]).forEach(x=>{ if(!take.includes(x)){ take.push(x); axc[x.b.ax]=(axc[x.b.ax]||0)+1; } }));
   for(const x of pool){ if(take.length>=n) break; if(take.includes(x)) continue; if((axc[x.b.ax]||0)>=cap) continue; take.push(x); axc[x.b.ax]=(axc[x.b.ax]||0)+1; }
   for(const x of pool){ if(take.length>=n) break; if(!take.includes(x)) take.push(x); }
@@ -3017,14 +3109,14 @@ function bankCsv(){ const P=bkS().picks||{}, q=v=>'"'+String(v==null?'':v).repla
   Object.entries(P).map(([id,x])=>({b:BANK.find(q=>q.id===id),x})).filter(o=>o.b).sort((a,b)=>a.x.m-b.x.m).forEach(({b,x})=>{ const t=x.t||{}, s=BANK_SRC[b.src];
     L.push([CAL_MONTHS[x.m-1],t.n||b.n,t.idea||b.idea,b.ax,CAL_KIND[b.k],BANK_C[b.c],BANK_MODE[b.mode],b.kp.map(bkKpName).join(' / '),t.why||(x.r||[]).join('، '),b.ai,s?s[0]+' '+s[1]:'فكرة من كلتشر بلد',x.add?'نعم':'لا'].map(q).join(',')); });
   const a=h('a',{href:URL.createObjectURL(new Blob(['﻿'+L.join('\n')],{type:'text/csv;charset=utf-8'})),download:'بنك-الفعاليات-'+(p.name||'العميل')+'.csv'}); document.body.append(a); a.click(); a.remove(); }
-function bankChips(b){ return [h('span',{class:'chip'},b.ax),h('span',{class:'chip'},CAL_KIND[b.k]),h('span',{class:'chip'},BANK_C[b.c]),h('span',{class:'chip'},BANK_MODE[b.mode]),b.fit!=='all'?h('span',{class:'chip acc'},BANK_FIT[b.fit]):null,b.sz!=='s'?h('span',{class:'chip'},BANK_SZ[b.sz]):null]; }
+function bankChips(b){ return [b.wy?h('span',{class:'chip wyk'},'عام الماء 2027'):null,h('span',{class:'chip'},b.ax),h('span',{class:'chip'},CAL_KIND[b.k]),h('span',{class:'chip'},BANK_C[b.c]),h('span',{class:'chip'},BANK_MODE[b.mode]),b.fit!=='all'?h('span',{class:'chip acc'},BANK_FIT[b.fit]):null,b.sz!=='s'?h('span',{class:'chip'},BANK_SZ[b.sz]):null]; }
 function bankSrcEl(b){ const s=BANK_SRC[b.src]; return s?h('a',{class:'small',href:s[1],target:'_blank',rel:'noopener'},'المصدر: '+s[0]):h('span',{class:'small muted'},'فكرة من كلتشر بلد'); }
 function bankToggle(id){ const P={...(bkS().picks||{})}; if(P[id]){ if(P[id].add){ toast('هذه الفعالية في سجل الفعاليات. احذفها من هناك أولاً'); return; } delete P[id]; bankSave({picks:P},'أُزيلت من التخصيص'); }
   else { const b=BANK.find(q=>q.id===id), load=Array(13).fill(0); Object.values(P).forEach(x=>load[x.m]++); const cand=b.m.length?b.m:[1,2,3,4,5,6,7,8,9,10,11,12]; let m=cand[0]; cand.forEach(c=>{ if(load[c]<load[m]) m=c; });
     P[id]={m,r:['أضافها الموظف يدوياً']}; bankSave({picks:P},'أُضيفت إلى '+CAL_MONTHS[m-1]); } }
 function bankLib(){
   const P=bkS().picks||{}, q=gapNorm(bkF.q);
-  const L=BANK.filter(b=>(!bkF.ax||b.ax===bkF.ax)&&(!bkF.k||b.k===bkF.k)&&(!bkF.c||b.c===bkF.c)&&(!bkF.fit||b.fit===bkF.fit)&&(!bkF.mode||b.mode===bkF.mode)&&(!q||gapNorm(b.n+' '+b.idea+' '+b.ty).includes(q)));
+  const L=BANK.filter(b=>(!bkF.ax||b.ax===bkF.ax)&&(!bkF.k||b.k===bkF.k)&&(!bkF.c||b.c===bkF.c)&&(!bkF.fit||b.fit===bkF.fit)&&(!bkF.mode||b.mode===bkF.mode)&&(!bkF.wy||b.wy)&&(!q||gapNorm(b.n+' '+b.idea+' '+b.ty).includes(q)));
   const card=b=>h('div',{class:'bkcard'+(P[b.id]?' on':'')},
     h('div',{class:'row',style:'justify-content:space-between;gap:8px;align-items:flex-start'},h('b',null,b.n),
       h('button',{class:'btn sm'+(P[b.id]?'':' primary'),type:'button',onclick:()=>bankToggle(b.id)},P[b.id]?'✓ في التخصيص':'أضف للتخصيص')),
@@ -3081,7 +3173,7 @@ function bankPlan(){
 }
 function renderBank(){
   const v=$('#v-bank'); if(!v||v.hidden) return; const box=$('#bkBody'); if(!box) return;
-  const key=JSON.stringify([CBX.cid,(bkS().v||0),bkS().at||'',bkBusy,!!bkAI,bkAI&&bkAI.done,bkClear,!!smp,Object.keys(S.events||{}).length,prof().name||'',bkF.ax,bkF.k,bkF.c,bkF.fit,bkF.mode]);
+  const key=JSON.stringify([CBX.cid,(bkS().v||0),bkS().at||'',bkBusy,!!bkAI,bkAI&&bkAI.done,bkClear,!!smp,Object.keys(S.events||{}).length,prof().name||'',bkF.ax,bkF.k,bkF.c,bkF.fit,bkF.mode,bkF.wy]);
   if(key===bkKey) return; bkKey=key;
   const byAx=CAL_AX.map(a=>[a,BANK.filter(b=>b.ax===a).length]);
   const head=h('div',{class:'panel pghero'},
@@ -3090,7 +3182,7 @@ function renderBank(){
       h('div',null,h('b',null,String(BANK_SRC.length)),h('span',null,'مصدراً موثقاً')),
       h('div',null,h('b',null,'0'),h('span',null,'تكرار مع فعاليات التقويم الـ'+CAL.length)),
       h('div',null,h('b',null,String(BANK_MIN)),h('span',null,'فعالية على الأقل تُخصص لكل عميل'))),
-    h('div',{class:'row',style:'gap:6px'},...byAx.map(([a,n])=>h('span',{class:'chip'},a+' '+n))),
+    h('div',{class:'row',style:'gap:6px'},...byAx.map(([a,n])=>h('span',{class:'chip'},a+' '+n)),h('span',{class:'chip wyk'},'عام الماء 2027: '+BANK.filter(b=>b.wy).length+' فكرة')),
     h('p',{class:'small muted',style:'margin:0'},'المصادر: الفائزون بجوائز التواصل الداخلي 2025 و2026، وGreat Place To Work، ودراسات حالة CIPD في الشرق الأوسط، وبرامج منشورة لأرامكو وأدنوك وزين وبنك الخليج، وشركات عالمية. الأفكار بلا مصدر من ابتكار كلتشر بلد.'));
   const sel=(lab,val,opts,set)=>h('label',{class:'row small',style:'gap:6px'},lab,h('select',{onchange:e=>{ set(e.target.value); bkF.lim=24; bkKey=''; renderBank(); }},h('option',{value:''},'الكل'),...opts.map(([v2,t])=>h('option',{value:v2,selected:String(val)===String(v2)},t))));
   const search=h('input',{type:'search',placeholder:'ابحث في الأفكار…',value:bkF.q,style:'flex:1;min-width:180px',oninput:e=>{ bkF.q=e.target.value; bkF.lim=24; paintLib(); }});
@@ -3100,7 +3192,8 @@ function renderBank(){
       sel('النوع',bkF.k,Object.entries(CAL_KIND),x=>bkF.k=x),
       sel('التكلفة',bkF.c||'',Object.entries(BANK_C),x=>bkF.c=+x||0),
       sel('الصيغة',bkF.mode,Object.entries(BANK_MODE),x=>bkF.mode=x),
-      sel('الملاءمة',bkF.fit,Object.entries(BANK_FIT),x=>bkF.fit=x)),
+      sel('الملاءمة',bkF.fit,Object.entries(BANK_FIT),x=>bkF.fit=x),
+      h('button',{class:'btn sm'+(bkF.wy?' primary':''),type:'button','aria-pressed':bkF.wy?'true':'false',onclick:()=>{ bkF.wy=!bkF.wy; bkF.lim=24; bkKey=''; renderBank(); }},'عام الماء 2027 ('+BANK.filter(b=>b.wy).length+')')),
     h('div',{id:'bkLib',style:'display:flex;flex-direction:column;gap:10px'},...bankLib()));
   const src=h('details',{class:'panel'},h('summary',null,h('b',null,'المصادر ('+BANK_SRC.length+')')),h('ol',{class:'small'},...BANK_SRC.map(([t,u])=>h('li',null,h('a',{href:u,target:'_blank',rel:'noopener'},t),' · '+BANK.filter(b=>BANK_SRC[b.src]&&BANK_SRC[b.src][1]===u).length+' فكرة'))));
   box.replaceChildren(head,...bankPlan(),lib,src);
