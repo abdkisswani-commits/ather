@@ -202,6 +202,7 @@
 })();
 </script>
 </head><body>
+<script>(function(){var t=null;try{t=localStorage.getItem("cb_theme");}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
 <title>منصة أثر كلتشر بلد</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -895,6 +896,79 @@ body.on-start .navbtn{display:none!important}
 .guide .gfoot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 body.portal .howit,body.portal #navGuide{display:none!important}
 @media print{.pagetip,.pgnav,.navbtn,.howit{display:none!important} body{padding:0!important}}
+
+/* ===== v57 مظهر مستقبلي لطيف: light by default, soft gradient backdrop, glass panels, rounded friendly inputs ===== */
+:root[data-theme="light"]{
+  --bg:#F4F8F7; --surface:#FFFFFF; --surface-2:#EEF4F2; --fg:#13212C; --muted:#5E6E7C; --line:#DCE5E2;
+  --accent:#0E7A66; --accent-2:#14A388; --accent-soft:#E1F4EF; --accent-fg:#FFFFFF; --brand-red:#E31B23;
+  --glass:rgba(255,255,255,.78); --glass-line:rgba(14,122,102,.10);
+  --sh-1:0 1px 2px rgba(19,33,44,.04),0 6px 20px rgba(19,33,44,.06); --sh-2:0 2px 6px rgba(19,33,44,.05),0 16px 40px rgba(14,122,102,.10);
+  --r:16px; color-scheme:light}
+:root[data-theme="dark"]{--accent-2:#3FBFA4;--brand-red:#F2555B;--glass:rgba(22,32,43,.78);--glass-line:rgba(63,191,164,.14);--sh-1:0 6px 20px rgba(0,0,0,.25);--sh-2:0 16px 40px rgba(0,0,0,.35);--r:16px}
+html,body{background:var(--bg)}
+body{margin:0}
+/* soft living backdrop: brand teal + a touch of Culture Build red, very faint */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 520px at 100% -10%,color-mix(in srgb,var(--accent-2) 16%,transparent),transparent 70%),
+             radial-gradient(700px 480px at -10% 110%,color-mix(in srgb,var(--brand-red) 7%,transparent),transparent 70%),
+             radial-gradient(600px 400px at 40% 40%,color-mix(in srgb,var(--accent) 5%,transparent),transparent 70%)}
+/* glass header and side menu */
+/* no backdrop-filter on the header: it would trap the fixed side menu inside it */
+.top{background:var(--surface);border-bottom:1px solid var(--glass-line);box-shadow:0 1px 0 rgba(255,255,255,.6),0 6px 24px rgba(19,33,44,.04)}
+body::before{background:var(--glass)}
+@media (min-width:1100px){body:not(.on-start) .top nav.tabs{background:color-mix(in srgb,var(--surface) 94%,transparent);border-inline-end:1px solid var(--glass-line);box-shadow:-8px 0 30px rgba(19,33,44,.04)}}
+@media (max-width:1099.98px){body:not(.on-start) .top nav.tabs{background:var(--surface)}}
+.top nav.tabs a{border-radius:12px;transition:background .15s,color .15s}
+.top nav.tabs a[aria-current="page"]{background:linear-gradient(90deg,var(--accent-soft),color-mix(in srgb,var(--accent-soft) 40%,transparent));box-shadow:inset -3px 0 0 var(--accent)}
+.top nav.tabs .ng i{background:linear-gradient(135deg,var(--fg),color-mix(in srgb,var(--fg) 70%,var(--accent)))}
+.top nav.tabs .ng[data-g="exec"] i{background:linear-gradient(135deg,#FF4A50,var(--brand-red))}
+.top nav.tabs #navShow{background:linear-gradient(135deg,var(--accent-2),var(--accent));box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 30%,transparent)}
+/* panels and cards */
+.panel,.door,.howit li,details.panel{border-radius:var(--r);border:1px solid var(--glass-line);box-shadow:var(--sh-1);background:var(--surface)}
+.panel{padding:22px}
+.door{transition:transform .2s ease,box-shadow .2s ease}
+.door:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+.grid3 > .panel,.grid3 > div[class]{border-radius:var(--r)}
+h1{font-size:28px;letter-spacing:-.01em}
+.lead{line-height:1.8}
+/* buttons */
+.btn{border-radius:12px;padding:9px 16px;border-color:var(--line);background:var(--surface);transition:transform .12s ease,box-shadow .15s ease,border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent);box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 14%,transparent)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(135deg,var(--accent-2),var(--accent));border-color:transparent;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 28%,transparent)}
+.btn.primary:hover{box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 36%,transparent);transform:translateY(-1px)}
+.btn.ghost{box-shadow:none}
+.btn.sm{border-radius:10px}
+/* data entry: soft, roomy, glowing focus */
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=url],input[type=tel],input[type=search],input[type=password],select,textarea{
+  background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;transition:border-color .15s,box-shadow .15s,background .15s}
+textarea{min-height:80px;line-height:1.7}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent);background:var(--surface)}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
+select{appearance:none;-webkit-appearance:none;padding-inline-end:36px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:14px 50%,19px 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+input[type=checkbox],input[type=radio]{accent-color:var(--accent);width:18px;height:18px}
+input[type=range]{accent-color:var(--accent)}
+label.f{gap:6px;font-size:13.5px}
+/* chips, tables, details, banners */
+.chip{border-radius:999px;padding:3px 12px;background:color-mix(in srgb,currentColor 7%,transparent)}
+table{border-collapse:separate;border-spacing:0}
+th{background:var(--surface-2)}
+details > summary{cursor:pointer;border-radius:10px}
+.banner{border-radius:14px}
+.pagetip{border-radius:14px;background:linear-gradient(90deg,var(--accent-soft),color-mix(in srgb,var(--accent-soft) 35%,var(--surface)));border-color:var(--glass-line)}
+.pagetip b.q{background:linear-gradient(135deg,var(--accent-2),var(--accent))}
+.pgnav .stepchip{background:var(--surface);border:1px solid var(--glass-line);box-shadow:var(--sh-1)}
+.pgnav.bottom a.nx{background:linear-gradient(135deg,var(--accent-2),var(--accent));border-radius:12px;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 28%,transparent)}
+.guide .gbox{border-radius:20px}
+.navbtn{border-radius:12px;background:var(--surface)}
+/* theme switch in the menu */
+.top nav.tabs #navTheme{margin:8px 0 0;flex-direction:row;justify-content:center;font-size:13px;font-weight:600;padding:8px 14px;border-radius:10px;color:var(--muted)}
+.top nav.tabs #navTheme::after{content:none}
+.top nav.tabs > #navTheme{display:flex!important}
+body.portal .top nav.tabs > #navTheme{display:flex!important}
+@media (prefers-reduced-motion:reduce){.btn,.door{transition:none}.door:hover{transform:none}}
+@media print{body::after{display:none}}
 </style>
 
 <header class="top"><div class="wrap">
@@ -925,6 +999,7 @@ body.portal .howit,body.portal #navGuide{display:none!important}
     <a href="#" id="navAll">عرض كل الأقسام</a>
     <a href="#" id="navShow" title="عرض مبسّط للعميل في شرائح">▶ عرض للعميل</a>
     <a href="#" id="navGuide">؟ كيف أستخدم المنصة</a>
+    <a href="#" id="navTheme">الوضع الداكن</a>
   </nav>
 </div></header>
 
@@ -5933,6 +6008,12 @@ render(); boot();
     const b=$('[data-gclose]',gEl); if(b) b.focus(); }
   document.addEventListener('click',e=>{ const g=e.target.closest&&e.target.closest('#navGuide,[data-guide]'); if(!g) return; e.preventDefault(); openNav(false); openGuide(); });
   if(!window.__PORTAL&&!document.body.classList.contains('portal')&&!LS.get('cb_guide_seen')) setTimeout(()=>{ if(!document.getElementById('cbLogin')) openGuide(); },900);
+  /* theme switch: light is the default */
+  const thBtn=document.getElementById('navTheme');
+  const paintTh=()=>{ if(thBtn) thBtn.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀ الوضع الفاتح':'☾ الوضع الداكن'; };
+  paintTh();
+  document.addEventListener('click',e=>{ if(!(e.target.closest&&e.target.closest('#navTheme'))) return; e.preventDefault();
+    const d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',d); try{localStorage.setItem('cb_theme',d);}catch(x){} paintTh(); });
 })();
 
 </script>
