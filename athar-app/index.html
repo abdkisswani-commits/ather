@@ -202,7 +202,7 @@
 })();
 </script>
 </head><body>
-<script>(function(){var t=null;try{t=localStorage.getItem("cb_theme");}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light");})();</script>
+<script>(function(){var t=null;try{t=localStorage.getItem("cb_theme2");}catch(e){}document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark");})();</script>
 <title>منصة أثر كلتشر بلد</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -969,6 +969,72 @@ details > summary{cursor:pointer;border-radius:10px}
 body.portal .top nav.tabs > #navTheme{display:flex!important}
 @media (prefers-reduced-motion:reduce){.btn,.door{transition:none}.door:hover{transform:none}}
 @media print{body::after{display:none}}
+
+/* ===== v58 أسود لامع (Apple-inspired): pure black stage, glossy glass cards, pill buttons, big type. Default theme. ===== */
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#141416; --surface-2:#1D1D1F; --fg:#F5F5F7; --muted:#A1A1A6; --line:rgba(255,255,255,.12);
+  --accent:#2FD3B0; --accent-2:#5BE7C8; --accent-soft:rgba(47,211,176,.14); --accent-fg:#00140F; --brand-red:#FF3B41;
+  --ok:#30D158; --warn:#FFD60A; --bad:#FF453A;
+  --glass:rgba(22,22,24,.72); --glass-line:rgba(255,255,255,.09);
+  --sh-1:0 1px 0 rgba(255,255,255,.06) inset,0 20px 40px rgba(0,0,0,.45); --sh-2:0 1px 0 rgba(255,255,255,.1) inset,0 30px 60px rgba(0,0,0,.6);
+  --r:22px; color-scheme:dark}
+:root[data-theme="dark"] body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:.005em}
+/* the stage: deep black with a soft glossy glow at the top, like a product hero */
+:root[data-theme="dark"] body::after{background:
+  radial-gradient(1200px 600px at 50% -18%,rgba(255,255,255,.10),transparent 60%),
+  radial-gradient(800px 500px at 85% -10%,rgba(47,211,176,.14),transparent 65%),
+  radial-gradient(700px 500px at 0% 110%,rgba(255,59,65,.08),transparent 65%),#000}
+/* header and side menu: dark frosted bars with hairlines */
+:root[data-theme="dark"] .top{background:#000;border-bottom:1px solid rgba(255,255,255,.08);box-shadow:none}
+:root[data-theme="dark"] body::before{background:#000}
+@media (min-width:1100px){:root[data-theme="dark"] body:not(.on-start) .top nav.tabs{background:rgba(14,14,16,.92);border-inline-end:1px solid rgba(255,255,255,.08);box-shadow:none}}
+@media (max-width:1099.98px){:root[data-theme="dark"] body:not(.on-start) .top nav.tabs{background:#0E0E10}}
+:root[data-theme="dark"] .top nav.tabs a{color:#F5F5F7}
+:root[data-theme="dark"] .top nav.tabs a:hover{background:rgba(255,255,255,.06)}
+:root[data-theme="dark"] .top nav.tabs a[aria-current="page"]{background:linear-gradient(90deg,rgba(47,211,176,.20),rgba(47,211,176,.04));color:#FFFFFF;box-shadow:inset -3px 0 0 var(--accent)}
+:root[data-theme="dark"] .top nav.tabs a[aria-current="page"] small{color:#D2D2D7;opacity:1}
+:root[data-theme="dark"] .top nav.tabs .ng i{background:linear-gradient(180deg,#FFFFFF,#C7C7CC);color:#000}
+:root[data-theme="dark"] .top nav.tabs .ng[data-g="exec"] i{background:linear-gradient(180deg,#FF6B70,#E31B23);color:#fff}
+:root[data-theme="dark"] .top nav.tabs #navShow{background:linear-gradient(180deg,#FFFFFF,#E8E8ED);color:#000;border-radius:980px;box-shadow:0 8px 24px rgba(255,255,255,.12)}
+:root[data-theme="dark"] .top nav.tabs #navGuide{border-color:rgba(255,255,255,.16);border-radius:980px}
+/* type: large, tight, with the silver gradient Apple uses on hero titles */
+:root[data-theme="dark"] h1{font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1.2;background:linear-gradient(180deg,#FFFFFF 30%,#A1A1A6);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme="dark"] #v-start .hero h1{font-size:56px}
+:root[data-theme="dark"] h2{letter-spacing:-.01em}
+:root[data-theme="dark"] .lead{color:#A1A1A6;font-size:16px}
+/* glossy glass cards */
+:root[data-theme="dark"] .panel,:root[data-theme="dark"] .door,:root[data-theme="dark"] .howit li,:root[data-theme="dark"] details.panel{
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025)) ,#0B0B0C;border:1px solid rgba(255,255,255,.09);box-shadow:var(--sh-1);border-radius:var(--r)}
+:root[data-theme="dark"] .door:hover{box-shadow:var(--sh-2);border-color:rgba(255,255,255,.18)}
+/* pill buttons */
+:root[data-theme="dark"] .btn{border-radius:980px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#F5F5F7;padding:9px 18px}
+:root[data-theme="dark"] .btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);box-shadow:none}
+:root[data-theme="dark"] .btn.primary{background:linear-gradient(180deg,#5BE7C8,#22B897);color:#00140F;border-color:transparent;font-weight:700;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 26px rgba(47,211,176,.28)}
+:root[data-theme="dark"] .btn.primary:hover{box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 14px 32px rgba(47,211,176,.38)}
+:root[data-theme="dark"] .btn.ghost{background:transparent;border-color:transparent;color:#A1A1A6}
+/* data entry: dark wells with a bright focus ring */
+:root[data-theme="dark"] input[type=text],:root[data-theme="dark"] input[type=number],:root[data-theme="dark"] input[type=date],:root[data-theme="dark"] input[type=email],:root[data-theme="dark"] input[type=url],:root[data-theme="dark"] input[type=tel],:root[data-theme="dark"] input[type=search],:root[data-theme="dark"] input[type=password],:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{
+  background-color:#1C1C1E;border:1px solid rgba(255,255,255,.12);color:#F5F5F7;border-radius:12px}
+:root[data-theme="dark"] input:focus,:root[data-theme="dark"] select:focus,:root[data-theme="dark"] textarea:focus{background-color:#232326;border-color:var(--accent);box-shadow:0 0 0 4px rgba(47,211,176,.22)}
+:root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#6E6E73}
+:root[data-theme="dark"] select option{background:#1C1C1E;color:#F5F5F7}
+/* chips, tips, strips */
+:root[data-theme="dark"] .chip{background:rgba(255,255,255,.06)}
+:root[data-theme="dark"] .pagetip{background:linear-gradient(90deg,rgba(47,211,176,.14),rgba(47,211,176,.04));border:1px solid rgba(47,211,176,.25);color:#F5F5F7}
+:root[data-theme="dark"] .pagetip strong{color:var(--accent-2)}
+:root[data-theme="dark"] .pagetip b.q{background:var(--accent);color:#00140F}
+:root[data-theme="dark"] .pgnav .stepchip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#D2D2D7;box-shadow:none}
+:root[data-theme="dark"] .pgnav.bottom{border-top-color:rgba(255,255,255,.08)}
+:root[data-theme="dark"] .pgnav.bottom a.nx{background:linear-gradient(180deg,#FFFFFF,#E8E8ED);color:#000;border-radius:980px;box-shadow:0 10px 26px rgba(255,255,255,.12)}
+:root[data-theme="dark"] .howit li i,:root[data-theme="dark"] .guide li i{background:linear-gradient(180deg,#FFFFFF,#C7C7CC);color:#000}
+:root[data-theme="dark"] .howit li:nth-child(n+3) i,:root[data-theme="dark"] .guide li:nth-child(n+3) i{background:linear-gradient(180deg,#FF6B70,#E31B23);color:#fff}
+:root[data-theme="dark"] .guide{background:rgba(0,0,0,.7)}
+:root[data-theme="dark"] .guide .gbox{background:linear-gradient(180deg,#1C1C1E,#111113);border:1px solid rgba(255,255,255,.1)}
+:root[data-theme="dark"] .navbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:#F5F5F7;border-radius:980px}
+:root[data-theme="dark"] th{background:#1C1C1E}
+:root[data-theme="dark"] .banner{background:#1C1C1E}
+:root[data-theme="dark"] ::selection{background:rgba(47,211,176,.35)}
+@media (max-width:640px){:root[data-theme="dark"] h1{font-size:28px}:root[data-theme="dark"] #v-start .hero h1{font-size:40px}}
 </style>
 
 <header class="top"><div class="wrap">
@@ -999,7 +1065,7 @@ body.portal .top nav.tabs > #navTheme{display:flex!important}
     <a href="#" id="navAll">عرض كل الأقسام</a>
     <a href="#" id="navShow" title="عرض مبسّط للعميل في شرائح">▶ عرض للعميل</a>
     <a href="#" id="navGuide">؟ كيف أستخدم المنصة</a>
-    <a href="#" id="navTheme">الوضع الداكن</a>
+    <a href="#" id="navTheme">الوضع الفاتح</a>
   </nav>
 </div></header>
 
@@ -6010,10 +6076,10 @@ render(); boot();
   if(!window.__PORTAL&&!document.body.classList.contains('portal')&&!LS.get('cb_guide_seen')) setTimeout(()=>{ if(!document.getElementById('cbLogin')) openGuide(); },900);
   /* theme switch: light is the default */
   const thBtn=document.getElementById('navTheme');
-  const paintTh=()=>{ if(thBtn) thBtn.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀ الوضع الفاتح':'☾ الوضع الداكن'; };
+  const paintTh=()=>{ if(thBtn) thBtn.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀ الوضع الفاتح':'● الوضع الأسود'; };
   paintTh();
   document.addEventListener('click',e=>{ if(!(e.target.closest&&e.target.closest('#navTheme'))) return; e.preventDefault();
-    const d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',d); try{localStorage.setItem('cb_theme',d);}catch(x){} paintTh(); });
+    const d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',d); try{localStorage.setItem('cb_theme2',d);}catch(x){} paintTh(); });
 })();
 
 </script>
