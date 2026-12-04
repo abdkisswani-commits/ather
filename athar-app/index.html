@@ -942,7 +942,7 @@ h1{font-size:28px;letter-spacing:-.01em}
 .btn.ghost{box-shadow:none}
 .btn.sm{border-radius:10px}
 /* data entry: soft, roomy, glowing focus */
-input[type=text],input[type=number],input[type=date],input[type=email],input[type=url],input[type=tel],input[type=search],input[type=password],select,textarea{
+input:is([type=text],:not([type])),input[type=number],input[type=date],input[type=email],input[type=url],input[type=tel],input[type=search],input[type=password],select,textarea{
   background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;transition:border-color .15s,box-shadow .15s,background .15s}
 textarea{min-height:80px;line-height:1.7}
 input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
@@ -1015,7 +1015,7 @@ body.portal .top nav.tabs > #navTheme{display:flex!important}
 :root[data-theme="dark"] .btn.primary:hover{box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 14px 32px rgba(47,211,176,.38)}
 :root[data-theme="dark"] .btn.ghost{background:transparent;border-color:transparent;color:#A1A1A6}
 /* data entry: dark wells with a bright focus ring */
-:root[data-theme="dark"] input[type=text],:root[data-theme="dark"] input[type=number],:root[data-theme="dark"] input[type=date],:root[data-theme="dark"] input[type=email],:root[data-theme="dark"] input[type=url],:root[data-theme="dark"] input[type=tel],:root[data-theme="dark"] input[type=search],:root[data-theme="dark"] input[type=password],:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{
+:root[data-theme="dark"] input:is([type=text],:not([type])),:root[data-theme="dark"] input[type=number],:root[data-theme="dark"] input[type=date],:root[data-theme="dark"] input[type=email],:root[data-theme="dark"] input[type=url],:root[data-theme="dark"] input[type=tel],:root[data-theme="dark"] input[type=search],:root[data-theme="dark"] input[type=password],:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{
   background-color:#1C1C1E;border:1px solid rgba(255,255,255,.12);color:#F5F5F7;border-radius:12px}
 :root[data-theme="dark"] input:focus,:root[data-theme="dark"] select:focus,:root[data-theme="dark"] textarea:focus{background-color:#232326;border-color:var(--accent);box-shadow:0 0 0 4px rgba(47,211,176,.22)}
 :root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#6E6E73}
@@ -1063,7 +1063,7 @@ body.portal .top nav.tabs > #navTheme{display:flex!important}
 :root[data-theme="dark"] .top nav.tabs #navShow{background:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(240,240,245,1) 50%,rgba(214,214,220,1) 51%,#EDEDF2);box-shadow:inset 0 1px 0 #fff,0 10px 28px rgba(255,255,255,.16)}
 :root[data-theme="dark"] .btn.ghost{background:transparent;box-shadow:none;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* data entry: recessed glass wells */
-:root[data-theme="dark"] input[type=text],:root[data-theme="dark"] input[type=number],:root[data-theme="dark"] input[type=date],:root[data-theme="dark"] input[type=email],:root[data-theme="dark"] input[type=url],:root[data-theme="dark"] input[type=tel],:root[data-theme="dark"] input[type=search],:root[data-theme="dark"] input[type=password],:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{
+:root[data-theme="dark"] input:is([type=text],:not([type])),:root[data-theme="dark"] input[type=number],:root[data-theme="dark"] input[type=date],:root[data-theme="dark"] input[type=email],:root[data-theme="dark"] input[type=url],:root[data-theme="dark"] input[type=tel],:root[data-theme="dark"] input[type=search],:root[data-theme="dark"] input[type=password],:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{
   background-color:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 2px 6px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.06)}
 :root[data-theme="dark"] input:focus,:root[data-theme="dark"] select:focus,:root[data-theme="dark"] textarea:focus{background-color:rgba(255,255,255,.09);box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 0 0 4px rgba(47,211,176,.25),0 0 24px rgba(47,211,176,.25)}
 /* tips and chips as glass too */
@@ -1076,7 +1076,7 @@ body.portal .top nav.tabs > #navTheme{display:flex!important}
 /* ===== v60 مركز القيادة + رحلة بخطوة واحدة ===== */
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #v-start .hero{padding-bottom:0}
-#v-start .hero .lead{display:none}
+#v-start .hero .lead{margin:4px auto 0}
 .cc{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:8px 0 6px}
 .cc-hi{margin:0;font-size:15px;color:var(--accent);font-weight:600}
 .cc-q{margin:0;font-size:clamp(30px,4.6vw,52px);line-height:1.2;font-weight:700;letter-spacing:-.02em}
@@ -1233,6 +1233,15 @@ label.f.obc-lit,fieldset.obc-lit{animation:obcLit 1.6s ease}
 .presback-x{border:0;background:rgba(0,0,0,.15);color:#00140F;width:26px;height:26px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer}
 .presback:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media print{.presback{display:none}}
+/* v63 audit fixes */
+main a:not([class]):not(.pgnav a){color:var(--accent)}
+:root[data-theme="dark"] main a:not([class]):not(.pgnav a){color:#5BE7C8}
+:root[data-theme="dark"] main a:not([class]):not(.pgnav a):hover{color:#9FF3E0}
+@media (max-width:560px){.cyear{grid-template-columns:1fr!important}}
+main input:not([type]){font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+details:not([open]){gap:0!important;row-gap:0!important}
+.uxscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:560px){.uxscroll>table{min-width:640px}.uxscroll,.tblwrap{margin-inline:-4px;padding-bottom:4px;background:linear-gradient(to left,transparent 92%,rgba(47,211,176,.10))}}
 </style>
 
 <header class="top"><div class="wrap">
@@ -6583,6 +6592,25 @@ render(); boot();
   },true);
   new MutationObserver(()=>paint()).observe(document.body,{childList:true});
   window.addEventListener('load',paint); paint();
+})();
+/* v63 text polish: «لـال…» → «لل…», and keep ® beside its English name in RTL text */
+(function(){
+  'use strict';
+  const fix=root=>{ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let n;
+    while((n=w.nextNode())){ const t=n.nodeValue; if(t.indexOf('لـال')<0&&t.indexOf('®')<0) continue;
+      const v=t.replace(/لـال/g,'لل').replace(/®(?!‎)/g,'®‎'); if(v!==t) n.nodeValue=v; } };
+  let tm=0; const run=()=>{ if(tm) return; tm=setTimeout(()=>{ tm=0; const m=document.querySelector('main'); if(m) fix(m); },120); };
+  new MutationObserver(run).observe(document.querySelector('main')||document.body,{childList:true,subtree:true,characterData:true});
+  window.addEventListener('hashchange',run); run();
+})();
+/* v63 wide tables scroll sideways on phones instead of squeezing their columns */
+(function(){
+  'use strict';
+  const wrap=()=>{ document.querySelectorAll('main table').forEach(t=>{ const p=t.parentElement; if(!p||p.classList.contains('tblwrap')||p.classList.contains('uxscroll')) return;
+    const d=document.createElement('div'); d.className='uxscroll'; p.insertBefore(d,t); d.append(t); }); };
+  let tm=0; const run=()=>{ if(tm) return; tm=setTimeout(()=>{ tm=0; wrap(); },100); };
+  new MutationObserver(run).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
+  window.addEventListener('hashchange',run); run();
 })();
 
 </script>
