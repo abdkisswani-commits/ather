@@ -266,7 +266,7 @@ window.EVT.push({
   ['أمانة منطقة الجوف: عن المنطقة ومعالمها','https://amanataljouf.gov.sa/about-alamanah.php?lang=en','قلعة مارد وقصر كاف ومرجع العمارة الشمالية'],
   ['دليل الهويات المعمارية للمملكة (2022): النجدي الشمالي','','الشرفات المسننة والطرمة والشريط المثلث وألوان RAL']
  ],
- aerial:'rm-aerial', detail:'rm-detail', tour:'rm-tour',
+ aerial:'rm-aerial', detail:'rm-detail', tour:'rm-tour', prod:'rm-production',
  mods:[
  {id:'rm-gate', name:'بوابة الطرمة', en:'TURMAH GATE', W:700,D:350,H:520, cap:'استقبال 40 ضيفًا في الدقيقة', staff:2, days:2, panel:[570,198,400,132],
   desc:'برجان مسننان على قاعدة حجرية، وطرمة خشبية بارزة، وباب نجدي داكن بإطار، وهلال نحاسي، وفوانيس وسجادة سدو. لوحة الشعار المشترك فوق الباب.',

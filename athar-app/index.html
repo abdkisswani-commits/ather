@@ -6699,7 +6699,7 @@ const SRC_W=1536; /* عرض الصور الأصلية التي قيست عليه
 /* ---------- البيانات ---------- */
 let DP=null;
 function data(){ if(window.EVT&&window.REG) return Promise.resolve(); if(DP) return DP;
-  DP=new Promise((ok,no)=>{ const s=E('script',{src:'/x3d/data.js?v=2'}); s.onload=()=>ok(); s.onerror=()=>{ DP=null; no(new Error('data')); }; document.head.append(s); }); return DP; }
+  DP=new Promise((ok,no)=>{ const s=E('script',{src:'/x3d/data.js?v=3'}); s.onload=()=>ok(); s.onerror=()=>{ DP=null; no(new Error('data')); }; document.head.append(s); }); return DP; }
 const X=()=>window.__x3d||{};
 const cli=()=>{ try{ return (X().prof&&X().prof())||{}; }catch(e){ return {}; } };
 const cid=()=>(window.CBX&&window.CBX.cid)||'';
@@ -6893,6 +6893,7 @@ async function open3d(src,key){
     parts.push(E('details',{class:'x3d-det',open:regOn&&R?true:null},E('summary',null,'الهوية الإقليمية (اختيارية)'),
       E('p',{class:'x3d-hint'},s.region?'هذا التصميم المرجعي مبني على هوية '+((window.REG[s.region]||{}).name||'')+'.':'لا تُطبَّق إلا إذا تطلّب سياق المشروع ذلك (منطقة العميل أو مناسبة تراثية).'),
       rsel, R?E('div',null,E('div',{class:'x3d-sw'},...R.colors.map(c=>E('span',{title:'RAL '+c[0]+' · '+c[2],style:'background:'+c[1]}))),E('ul',{class:'x3d-mat'},...R.feats.slice(0,5).map(f=>E('li',null,f))),E('p',{class:'x3d-hint'},'المصدر: دليل الهويات المعمارية للمملكة (2022). تُولَّد صور المحطات بهذه الهوية عند طلبها.')):null));
+    if(s.prod) parts.push(E('p',{class:'x3d-note'},E('a',{href:'/x3d/'+s.prod+'.pdf',target:'_blank',rel:'noopener'},'لوحات الإنتاج من نموذج SketchUp (PDF، A3)'),' — مخططات وواجهات وجدول خامات بمعيار NWC لكل الوحدات ومخطط القاعة.'));
     parts.push(E('details',{class:'x3d-det'},E('summary',null,'مصادر التنفيذات السعودية ('+AR(s.refs.length)+')'),E('ul',{class:'x3d-mat'},...s.refs.map(r=>E('li',null,r[1]?E('a',{href:r[1],target:'_blank',rel:'noopener'},r[0]):E('b',null,r[0]),E('small',null,' · '+r[2]))))));
     parts.push(E('p',{class:'x3d-hint'},(LS.get(logoKey())?'شعار '+(cl.name||'العميل')+' يظهر مع هوية الفعالية على اللوحات.':'ارفع شعار العميل ليظهر مع هوية الفعالية على لوحات المحطات.')+' استخدم الأسهم للتنقل بين المحطات.'));
     side.replaceChildren(...parts.filter(Boolean));
