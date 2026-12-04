@@ -1228,6 +1228,11 @@ label.f.obc-lit,fieldset.obc-lit{animation:obcLit 1.6s ease}
 .obc-in input{width:auto!important}.obc>*{min-width:0}
 
 .pagetip b.q{line-height:0;padding:0}.pagetip b.q svg{display:block}
+.presback{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%);z-index:8000;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:12px 14px 12px 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;color:#00140F;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 50%,rgba(255,255,255,0) 51%),linear-gradient(180deg,#6AF0D2,#17A585);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(47,211,176,.4)}
+.presback-x{border:0;background:rgba(0,0,0,.15);color:#00140F;width:26px;height:26px;border-radius:50%;font-size:16px;line-height:1;cursor:pointer}
+.presback:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media print{.presback{display:none}}
 </style>
 
 <header class="top"><div class="wrap">
@@ -1257,7 +1262,7 @@ label.f.obc-lit,fieldset.obc-lit{animation:obcLit 1.6s ease}
     <a href="#awards" data-tab="awards" data-g="exec"><span class="nl">جوائز بيئة العمل</span><small>جاهزية العميل لكل جائزة</small></a>
     <a href="#" id="navAll">عرض كل الأقسام</a>
     <a href="#" id="navShow" title="عرض مبسّط للعميل في شرائح">▶ عرض للعميل</a>
-    <a href="#" id="navGuide">؟ كيف أستخدم المنصة</a>
+    <a href="#" id="navGuide">كيف أستخدم المنصة؟</a>
     <a href="#" id="navTheme">الوضع الفاتح</a>
   </nav>
 </div></header>
@@ -4975,7 +4980,7 @@ document.addEventListener('click',e=>{ const d=e.target.closest('.door'); if(!d)
   if(d.id==='doorNew'){ setMode('new'); S.newClient=true; obDirty=false; obKey=''; location.hash='#onboard'; return; }
   startMode=d.id==='doorCur'?(startMode==='cur'?null:'cur'):(startMode==='diag'?null:'diag'); renderStart(); });
 document.addEventListener('click',e=>{ if(e.target.id!=='navAll') return; e.preventDefault(); setMode('cur'); route(); toast('تظهر الآن كل الأقسام: التهيئة والتنفيذ'); });
-window.__ux={clientRows:()=>clientRows(),stages:()=>stages(),events:()=>S.events||{},anS:()=>(typeof anS==='function'?anS():(S.annual||{})),setMode:m=>setMode(m),route:()=>route()};
+window.__ux={clientRows:()=>clientRows(),stages:()=>stages(),events:()=>S.events||{},anS:()=>(typeof anS==='function'?anS():(S.annual||{})),setMode:m=>setMode(m),route:()=>route(),presShow:i=>presShow(i)};
 /* ---------- client switching ---------- */
 document.addEventListener('change',e=>{ if(e.target.id==='clientPick') CBX.switchTo(e.target.value); });
 document.addEventListener('click',e=>{ if(e.target.id==='clientNew'){ setMode('new'); S.newClient=true; obDirty=false; obKey=''; if(location.hash==='#onboard') render(); else location.hash='#onboard'; } });
@@ -6552,6 +6557,32 @@ render(); boot();
   let tm=0; const tick=()=>{ if(tm) return; tm=setTimeout(()=>{ tm=0; try{ sync(); }catch(e){ console.error(e); } },60); };
   window.addEventListener('hashchange',tick); tick();
   new MutationObserver(tick).observe($('main')||document.body,{childList:true,subtree:true});
+})();
+/* v63 العرض للعميل: after «افتح هذا القسم بالتفصيل», a floating button returns to the same slide */
+(function(){
+  'use strict';
+  let back=null;
+  const KEY='cb_pres_back';
+  const get=()=>{ try{ return JSON.parse(sessionStorage.getItem(KEY)||'null'); }catch(e){ return null; } };
+  const set=v=>{ try{ v?sessionStorage.setItem(KEY,JSON.stringify(v)):sessionStorage.removeItem(KEY); }catch(e){} };
+  function paint(){
+    const b=get(), inPres=!!document.getElementById('presOv');
+    if(!b||inPres){ if(back){ back.remove(); back=null; } return; }
+    if(!back){ back=document.createElement('button'); back.type='button'; back.className='presback';
+      back.addEventListener('click',()=>{ const v=get(); set(null); paint(); if(v&&window.__ux&&window.__ux.presShow) window.__ux.presShow(v.i); });
+      const x=document.createElement('button'); x.type='button'; x.className='presback-x'; x.setAttribute('aria-label','إخفاء زر العودة'); x.textContent='×';
+      x.addEventListener('click',e=>{ e.stopPropagation(); set(null); paint(); });
+      back.append(document.createElement('span'), x); document.body.append(back); }
+    back.firstChild.textContent='↩ العودة إلى العرض (الشريحة '+(b.i+1)+')';
+  }
+  document.addEventListener('click',e=>{
+    const ov=document.getElementById('presOv'); if(!ov||!ov.contains(e.target)) return;
+    const btn=e.target.closest('button'); if(!btn||!/افتح هذا القسم بالتفصيل/.test(btn.textContent)) return;
+    const m=(ov.querySelector('.ptop .small')||{}).textContent||''; const n=parseInt(String(m).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),10);
+    if(n>0) set({i:n-1}); setTimeout(paint,50);
+  },true);
+  new MutationObserver(()=>paint()).observe(document.body,{childList:true});
+  window.addEventListener('load',paint); paint();
 })();
 
 </script>
