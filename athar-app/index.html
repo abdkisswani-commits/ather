@@ -54,7 +54,7 @@
       f.addEventListener('submit', async e => {
         e.preventDefault(); st.textContent = '…';
         const r = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: inp.value.trim().replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, d => d.charCodeAt(0) - 0x6F0) }) });
-        if (r.ok) { d.remove(); loginResolve(); } else { st.textContent = 'كلمة المرور غير صحيحة'; inp.select(); }
+        if (r.ok) { d.remove(); loginResolve(); } else if (r.status === 503) { st.textContent = 'كلمة المرور غير مضبوطة على الخادم بعد. أضف APP_PASSWORD في Cloudflare ثم أعد النشر.'; } else { st.textContent = 'كلمة المرور غير صحيحة'; inp.select(); }
       });
     };
     if (document.body) mk(); else document.addEventListener('DOMContentLoaded', mk);
