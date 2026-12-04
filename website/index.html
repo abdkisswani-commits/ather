@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كلتشر بلد</title>
+<meta name="description" content="كلتشر بلد: شركة سعودية متخصصة في الثقافة المؤسسية والتواصل المؤسسي والتحول المؤسسي. من الاستراتيجية إلى الممارسة.">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="كلتشر بلد | من الاستراتيجية إلى الممارسة">
+<meta property="og:description" content="شركة سعودية متخصصة في الثقافة المؤسسية والتواصل المؤسسي والتحول المؤسسي.">
+<meta property="og:image" content="https://www.culturebuildsa.com/img/og.jpg">
+<meta property="og:url" content="https://www.culturebuildsa.com/">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CultureBuildKSA">
+<link rel="canonical" href="https://www.culturebuildsa.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a confident consultancy landing site
+   IDEA the company profile as a film: black and white frames from inside organisations, one red thread running through them
+   PICTURE full-height monochrome photographs from the profile, each band paired with its chapter; the seven red dots of the logo become the seven stages
+   COLOUR black ground #050505, white ink, Culture Build red #E31B23 as the only hue
+   TYPE Alexandria 200 over 800 (thin line, heavy line, as in the profile) + IBM Plex Sans Arabic
+   LAYOUT laptop: text column on the right, photo on the left, as in the profile; phone: photo strip then text */
+:root{color-scheme:dark;--bg:#050505;--bg2:#0d0d0e;--card:#131314;--line:#262628;--ink:#f4f4f5;--mute:#a3a3a8;--red:#E31B23;--red2:#ff3b42;--gut:max(5vw,16px,env(safe-area-inset-left,0px));--gutr:max(5vw,16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4.4vw,56px)}
+h2 .t{display:block;font-weight:200}
+h2 .b{display:block;font-weight:800}
+h2 .b em{font-style:normal;color:var(--red)}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.lead{color:#d4d4d8;font-size:clamp(17px,1.5vw,19px);max-width:60ch}
+.mute{color:var(--mute)}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:var(--gut);padding-right:var(--gutr);position:relative}
+.tag{display:inline-block;background:var(--red);color:#fff;font:700 14px/1 "IBM Plex Sans Arabic";padding:9px 16px;border-radius:99px;margin-bottom:22px}
+.tag.w{background:#fff;color:#111}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:99px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;border:0;font-family:inherit;font-size:16px;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--red2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;border:1px solid #3a3a3d}
+.btn.ghost:hover{border-color:#fff;background:transparent}
+.dots{display:inline-flex;gap:5px;direction:ltr}
+.dots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--red);transition:background .3s}
+.dots i.on{background:var(--red)}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(5,5,5,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1b1b1d}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#050505;z-index:60}
+.nav{display:flex;align-items:center;gap:24px;height:72px;padding-left:var(--gut);padding-right:var(--gutr);max-width:1340px;margin-inline:auto}
+.nav .logo img{height:34px;width:auto}
+.nav nav{display:flex;gap:22px;margin-inline-start:auto;font-size:15px}
+.nav nav a{text-decoration:none;color:#c9c9ce;white-space:nowrap}
+.nav nav a:hover,.nav nav a.cur{color:#fff}
+.nav .btn{min-height:42px;padding:8px 18px;font-size:15px}
+.menu{display:none;background:none;border:1px solid #333;color:#fff;border-radius:12px;width:44px;height:44px;font-size:20px;cursor:pointer;margin-inline-start:auto}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(100svh - 72px,900px);position:relative;overflow:hidden}
+.hero .txt{padding-block:clamp(48px,8vw,110px);padding-right:var(--gutr);padding-left:clamp(16px,3vw,48px);display:flex;flex-direction:column;justify-content:center;z-index:2}
+.hero h1{font-size:clamp(54px,8.4vw,118px);font-weight:800;line-height:1.02}
+.hero h1 small{display:block;font-size:.34em;font-weight:300;margin-top:14px;line-height:1.35}
+.hero h1 small b{font-weight:300;color:var(--red)}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 34px}
+.pills span{border:1px solid #333;border-radius:99px;padding:7px 16px;font-size:15px;color:#ddd}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ph{position:relative}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,#050505 0%,rgba(5,5,5,0) 38%),linear-gradient(to top,#050505 0%,rgba(5,5,5,0) 30%)}
+.hero .stamp{position:absolute;bottom:28px;left:var(--gut);z-index:3;font-size:14px;color:#bbb;display:flex;gap:12px;align-items:center}
+/* chapter split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center}
+.split .ph{border-radius:22px;overflow:hidden;aspect-ratio:4/5;position:relative;background:#111}
+.split .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.split .ph.color img{filter:none}
+.split .ph figcaption{position:absolute;bottom:0;inset-inline:0;padding:18px 20px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:14px;color:#ddd}
+.split.rev{grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}
+.split.rev .ph{order:-1}
+.stack>*+*{margin-top:22px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.list li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.list li .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:700 13px/30px Alexandria;text-align:center}
+.list li b{display:block;font-weight:700}
+.list li span{color:var(--mute);font-size:15px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card h3{margin-bottom:8px}
+.card p{color:var(--mute);font-size:15.5px}
+.card .k{font:800 15px Alexandria;color:var(--red);display:block;margin-bottom:14px}
+.quote{font:300 clamp(20px,2.2vw,26px)/1.5 Alexandria}
+.quote::before{content:"«";color:var(--red);margin-inline-end:4px}
+.quote::after{content:"»";color:var(--red);margin-inline-start:4px}
+.sep{height:1px;background:linear-gradient(to left,transparent,#2a2a2c,transparent)}
+.redband{background:linear-gradient(100deg,#7a0a0e 0%,#2a0204 55%,#050505 100%)}
+.redband::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 46px);pointer-events:none}
+/* compare */
+.cmp{width:100%;border-collapse:separate;border-spacing:0 8px}
+.cmp th{font:700 15px "IBM Plex Sans Arabic";text-align:start;padding:6px 18px;color:var(--mute)}
+.cmp th:last-child{color:#fff}
+.cmp td{padding:16px 18px;background:var(--card);border-block:1px solid var(--line);vertical-align:top}
+.cmp td:first-child{border-inline-start:1px solid var(--line);border-start-start-radius:14px;border-end-start-radius:14px;color:var(--mute)}
+.cmp td:last-child{border-inline-end:1px solid var(--line);border-start-end-radius:14px;border-end-end-radius:14px;background:#1d0a0b;border-color:#4a1215;font-weight:500}
+/* tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 28px}
+.tabs button{font:500 16px "IBM Plex Sans Arabic";color:#ccc;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:11px 22px;cursor:pointer;min-height:46px}
+.tabs button[aria-selected=true]{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.tabs button:focus-visible,.stg button:focus-visible,.chips button:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+/* stages */
+.stg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:40px;position:relative}
+.stg::before{content:"";position:absolute;top:27px;inset-inline:7%;height:2px;background:rgba(255,255,255,.25)}
+.stg button{position:relative;background:none;border:0;color:#fff;cursor:pointer;font-family:inherit;padding:0 4px 8px;text-align:center}
+.stg .c{display:block;margin:0 auto 12px;width:56px;height:56px;border-radius:50%;background:#1a0405;border:2px solid var(--red);font:800 17px/52px Alexandria;transition:background .25s,transform .25s}
+.stg button[aria-selected=true] .c,.stg button:hover .c{background:var(--red);transform:scale(1.08)}
+.stg b{display:block;font-size:17px}
+.stg small{display:block;color:#d9a9ab;font-size:13px;direction:ltr}
+.stgd{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:24px 28px}
+.stgd .big{font:800 64px/1 Alexandria;color:var(--red)}
+.stgd h3{font-size:24px;margin-bottom:6px}
+/* axes */
+.axes{counter-reset:ax}
+.axes .card{position:relative}
+.axes .card::before{counter-increment:ax;content:counter(ax,decimal-leading-zero);position:absolute;top:20px;inset-inline-end:22px;font:800 30px Alexandria;color:#2c2c2f}
+/* maturity stairs */
+.stairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;margin-top:34px}
+.stairs div{background:linear-gradient(180deg,#2a0507,#120203);border:1px solid #44100f;border-radius:16px 16px 6px 6px;padding:18px;display:flex;flex-direction:column;justify-content:flex-start}
+.stairs div:nth-child(1){height:170px}.stairs div:nth-child(2){height:215px}.stairs div:nth-child(3){height:260px}.stairs div:nth-child(4){height:305px;background:linear-gradient(180deg,var(--red),#7a0a0e);border-color:var(--red)}
+.stairs b{font:800 22px Alexandria}
+.stairs small{color:#e0a4a6;font-size:13px;direction:ltr;text-align:end}
+.stairs span{font-size:15px;color:#ddd;margin-top:auto}
+/* cycle */
+.cyc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:cy}
+.cyc div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.cyc div:not(:last-child)::after{content:"←";position:absolute;inset-inline-end:-14px;top:50%;transform:translateY(-50%);color:var(--red);font-weight:700;z-index:2;background:var(--bg);width:20px;text-align:center}
+.cyc b{font:700 21px Alexandria;display:block;margin-bottom:6px}
+/* chain */
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chain span{border:1px solid #3b3b3e;border-radius:12px;padding:8px 14px;font-size:15px;background:#0e0e0f}
+.chain i{color:var(--red);font-style:normal}
+.evt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.evt div{padding:20px;background:var(--card)}
+.evt div+div{border-inline-start:1px solid var(--line)}
+.evt div:last-child{background:#1d0a0b}
+.evt small{display:block;color:var(--mute);font-size:14px;margin-bottom:4px}
+.evt b{font:700 18px Alexandria}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.figs div{border-top:2px solid var(--red);padding-top:16px}
+.figs b{display:block;font:800 clamp(30px,3.2vw,46px)/1 Alexandria;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs span{color:var(--mute);font-size:15px}
+/* dashboard */
+.dash{border-radius:20px;overflow:hidden;border:1px solid #2b2b2e;box-shadow:0 30px 80px rgba(227,27,35,.12)}
+.dash img{width:100%}
+.dash-wrap{overflow-x:auto}
+.dash-wrap .dash{min-width:640px}
+/* clients */
+.clients{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.client{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.client:hover{transform:translateY(-4px);border-color:#4a1215}
+.client .lg{background:#f2f2f2;height:110px;display:flex;align-items:center;justify-content:center;padding:12px;border-bottom:2px solid var(--red)}
+.client .lg img{max-height:86px;width:auto;mix-blend-mode:multiply}
+.client div:last-child{padding:16px 18px}
+.client b{display:block;font-size:16px;line-height:1.5}
+.client span{color:var(--mute);font-size:14px}
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.team .card{padding:22px 20px;background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.12)}
+.team .card::before{content:"";display:block;width:44px;height:3px;background:var(--red);border-radius:3px;margin-bottom:16px}
+.team b{display:block;font:700 19px Alexandria}
+.team span{color:#ccc;font-size:15px}
+/* contact */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.chips button{font:500 15px "IBM Plex Sans Arabic";background:#0f0f10;color:#ddd;border:1px solid #333;border-radius:99px;padding:10px 16px;cursor:pointer;min-height:44px;text-align:start}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.answer{margin-top:16px;background:#140506;border:1px solid #4a1215;border-radius:18px;padding:20px 22px}
+.answer h3{margin-bottom:6px}
+.form{display:grid;gap:12px;margin-top:8px}
+.form label{display:grid;gap:6px;font-size:15px;color:#ccc}
+.form input,.form textarea{font:16px "IBM Plex Sans Arabic";background:#0e0e0f;border:1px solid #333;border-radius:14px;padding:12px 14px;color:#fff;width:100%}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(227,27,35,.25)}
+.form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ok{background:#0f2a1c;border:1px solid #1f6b44;border-radius:14px;padding:12px 16px;font-size:15px}
+.info{display:grid;gap:10px}
+.info a,.info div{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;flex-wrap:wrap}
+.info small{color:var(--mute);font-size:14px}
+.info b{direction:ltr;unicode-bidi:isolate;font-weight:500}
+footer{border-top:1px solid #1b1b1d;padding-block:34px calc(34px + env(safe-area-inset-bottom,0px));padding-left:var(--gut);padding-right:var(--gutr)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:14px}
+footer img{height:30px;width:auto}
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+@keyframes rv{from{transform:translateY(28px);opacity:.25}to{transform:none;opacity:1}}
+.split .ph img{animation:zm linear both;animation-timeline:view()}
+@keyframes zm{from{transform:scale(1.12)}to{transform:scale(1)}}
+}
+.hero h1{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .pills,.hero .acts{animation:up .9s .15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+}
+@media (max-width:1100px){.nav nav{display:none}.menu{display:block}.nav nav.open{display:flex;position:absolute;top:72px;inset-inline:0;flex-direction:column;background:#070707;padding:12px var(--gutr) 20px var(--gut);border-bottom:1px solid #222;gap:0}.nav nav.open a{padding:13px 0;border-bottom:1px solid #1a1a1a;font-size:17px}.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+.hero{grid-template-columns:minmax(0,1fr);min-height:0}
+.hero .ph{height:min(62vh,520px);order:-1}
+.hero .ph::after{background:linear-gradient(to top,#050505 0%,rgba(5,5,5,0) 55%)}
+.hero .txt{padding:0 var(--gutr) 56px var(--gut);margin-top:-110px}
+.hero .stamp{display:none}
+.split,.split.rev{grid-template-columns:minmax(0,1fr)}
+.split .ph,.split.rev .ph{order:-1;aspect-ratio:16/11}
+.g4,.clients{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:minmax(0,1fr)}
+.stg{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:22px}
+.stg::before{display:none}
+.cyc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cyc div::after{display:none}
+.team{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+body{font-size:16px}
+.nav .btn{display:none}
+.g4,.axes{grid-template-columns:minmax(0,1fr)}
+.stairs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stairs div{height:auto!important;min-height:150px}
+.evt{grid-template-columns:minmax(0,1fr)}
+.evt div+div{border-inline-start:0;border-top:1px solid var(--line)}
+.figs{grid-template-columns:minmax(0,1fr)}
+.stgd{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px}
+.stgd .big{font-size:44px}
+.form .two{grid-template-columns:minmax(0,1fr)}
+.cmp,.cmp tbody,.cmp tr,.cmp td{display:block}
+.cmp thead{display:none}
+.cmp tr{margin-bottom:10px}
+.cmp td{border-radius:0!important;border:1px solid var(--line)!important;font-size:15px}
+.cmp td:first-child{border-radius:14px 14px 0 0!important;border-bottom:0!important}
+.cmp td:first-child::before{content:"الطريقة المعتادة: ";color:#777}
+.cmp td:last-child{border-radius:0 0 14px 14px!important;border-color:#4a1215!important}
+.cmp td:last-child::before{content:"مع كلتشر بلد: ";color:var(--red2)}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top" aria-label="كلتشر بلد"><img src="img/logo-dark.png" alt="كلتشر بلد" width="117" height="34"></a>
+    <span class="dots" aria-hidden="true" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <nav id="nav">
+      <a href="#about">من نحن</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#method">كيف نعمل</a>
+      <a href="#measure">ماذا نقيس</a>
+      <a href="#athar">منصة أثر</a>
+      <a href="#work">أعمالنا</a>
+      <a href="#team">الفريق</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <a class="btn" href="#contact">لنبدأ من التحدي</a>
+    <button class="menu" id="menu" aria-label="القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="txt">
+    <h1>كلتشر بلد<small>من الاستراتيجية <b>إلى الممارسة.</b></small></h1>
+    <div class="pills"><span>الثقافة المؤسسية</span><span>التواصل المؤسسي</span><span>التحول المؤسسي</span></div>
+    <p class="lead">نقرأ المنظمة من الداخل، ونربط استراتيجيتها بقراراتها وتواصلها وسلوك فرقها، ثم نقيس الأثر طوال العام.</p>
+    <div class="acts" style="margin-top:30px"><a class="btn" href="#contact">ما الذي يشغلكم؟</a><a class="btn ghost" href="#method">منهجيتنا في سبع مراحل</a></div>
+  </div>
+  <div class="ph"><img src="img/hero.jpg" alt="رجل يقف أمام شعاع ضوء يدخل من باب مفتوح" fetchpriority="high"></div>
+  <div class="stamp"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>الرياض · المملكة العربية السعودية</div>
+</section>
+
+<section class="band" id="challenge">
+  <div class="wrap split">
+    <div class="stack rv">
+      <span class="tag">التحدي</span>
+      <h2><span class="t">الخطة واضحة.</span><span class="b"><em>فلماذا يختلف الواقع؟</em></span></h2>
+      <p class="lead">الاستراتيجية واضحة، والقيم معلنة، والخطط معتمدة. ومع ذلك، لا تسير الأمور دائمًا كما خُطط لها:</p>
+      <ul class="list">
+        <li><span class="n">1</span><div><b>قرارات تتأخر بين الإدارات.</b></div></li>
+        <li><span class="n">2</span><div><b>فرق تفهم الأولويات بطرق مختلفة.</b></div></li>
+        <li><span class="n">3</span><div><b>رسائل تصل، ولا يظهر أثرها في العمل.</b></div></li>
+      </ul>
+      <p class="mute">مواقف تبدو منفصلة، لكنها أحيانًا تعود إلى جذر مشترك: الثقافة المؤسسية، أو التواصل، أو طريقة إدارة التغيير. ومن هنا يبدأ عمل كلتشر بلد.</p>
+    </div>
+    <figure class="ph" style="margin:0"><img src="img/challenge.jpg" alt="موظف منهك أمام مكتب مزدحم ورسم بياني صاعد" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap split rev">
+    <div class="stack rv">
+      <span class="tag">الأساس</span>
+      <h2><span class="t">ما التواصل المؤسسي؟</span><span class="b"><em>علاقتها بموظفيها.</em></span></h2>
+      <p class="lead">كيف تتحدث المؤسسة مع موظفيها، وكيف تبني ولاءهم، وكيف توصل قراراتها بلغة بسيطة تُظهر مصلحتهم ومصلحة العمل معًا.</p>
+      <div class="grid g3">
+        <div class="card"><h3>قرارات مفهومة</h3><p>لغة مباشرة، لا أوامر ونواهٍ.</p></div>
+        <div class="card"><h3>رسالة يومية</h3><p>أخبار ونصائح خارج إطار العمل.</p></div>
+        <div class="card"><h3>مناسبات تجمعنا</h3><p>التأسيس، الوطني، رمضان، والأيام العالمية.</p></div>
+      </div>
+    </div>
+    <figure class="ph" style="margin:0"><img src="img/moments.jpg" alt="ممر مكتبي بباب أحمر" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <span class="tag">من واقع العمل</span>
+    <h2 class="rv"><span class="t">مواقف صغيرة.</span><span class="b"><em>تقول الكثير.</em></span></h2>
+    <div class="grid g3" style="margin-top:36px">
+      <div class="card rv"><p class="quote" style="color:#fff">اجتماع عن مشروعك، ولم يخبرك به أحد.</p></div>
+      <div class="card rv"><p class="quote" style="color:#fff">باب المدير مفتوح للجميع… فمن يجرؤ على الدخول؟</p></div>
+      <div class="card rv"><p class="quote" style="color:#fff">القيم على الجدار، والسلوك في مكان آخر.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about" style="background:var(--bg2)">
+  <div class="wrap split">
+    <div class="stack rv">
+      <span class="tag">من نحن</span>
+      <h2><span class="t">نقرأ المنظمة</span><span class="b"><em>من الداخل.</em></span></h2>
+      <p class="lead">كلتشر بلد شركة متخصصة في الثقافة المؤسسية والتواصل والتحول المؤسسي. ندرس كيف تعمل المنظمات من الداخل، ونبحث في العلاقة بين استراتيجياتها وقراراتها وتواصلها وسلوك فرقها.</p>
+      <ul class="list">
+        <li><span class="n">1</span><div><b>نشخّص</b><span>التحديات ونفهم أسبابها.</span></div></li>
+        <li><span class="n">2</span><div><b>نطوّر</b><span>الحلول بالتعاون مع المنظمة.</span></div></li>
+        <li><span class="n">3</span><div><b>ننفّذ ونتابع</b><span>التشغيل والنتائج، عند الحاجة.</span></div></li>
+      </ul>
+      <p class="mute">الثقافة والتواصل والتحول مجالات مترابطة؛ فبعض التحديات يحتاج إلى العمل على أكثر من جانب في الوقت نفسه.</p>
+    </div>
+    <figure class="ph" style="margin:0"><img src="img/about.jpg" alt="امرأة تتأمل جدارًا من الملاحظات" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split rev">
+    <div class="stack rv">
+      <span class="tag">لماذا لا يبقى الأثر؟</span>
+      <h2><span class="t">تنتهي الفعالية.</span><span class="b"><em>ولا يتغير شيء.</em></span></h2>
+      <p class="lead">كثير من الجهات تحتفل بالمناسبات بطريقة عشوائية: فعالية ورسالة، ثم يُنسى كل شيء بعد أيام.</p>
+      <div style="overflow-x:auto">
+      <table class="cmp">
+        <thead><tr><th>الطريقة المعتادة</th><th>مع كلتشر بلد</th></tr></thead>
+        <tbody>
+          <tr><td>فعاليات تُختار حسب التقويم.</td><td>فعاليات تُختار حسب قيم المؤسسة.</td></tr>
+          <tr><td>رسائل منفصلة.</td><td>رسائل يكمل بعضها بعضًا.</td></tr>
+          <tr><td>أثر ينتهي بانتهاء اليوم.</td><td>أثر يستمر مع الموظف بعد الفعالية.</td></tr>
+          <tr><td>استبيان رضا بعد الفعالية فقط.</td><td>قياس مستمر طوال العام.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <figure class="ph" style="margin:0"><img src="img/fade.jpg" alt="قاعة فعاليات فارغة بعد انتهاء الحدث" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap">
+    <span class="tag">ما يميزنا</span>
+    <h2 class="rv"><span class="t">بدأنا من حيث</span><span class="b"><em>انتهى الآخرون.</em></span></h2>
+    <p class="lead" style="margin-top:18px">خبرة الموارد البشرية، والتشخيص المؤسسي، والتنفيذ الفعلي، في فريق واحد. خطة مبنية على التشخيص، تُقاس وتُعدَّل باستمرار.</p>
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card rv"><span class="k">جهات التشخيص</span><p>تقيس الوضع المؤسسي وتمنح التقييم. والتنفيذ يبقى على المؤسسة.</p></div>
+      <div class="card rv"><span class="k">وكالات الإعلان والفعاليات</span><p>تنفّذ فعاليات وحملات. غالبًا دون تشخيص أو قياس للأثر.</p></div>
+      <div class="card rv" style="background:#1d0a0b;border-color:#4a1215"><span class="k">كلتشر بلد</span><p style="color:#eee">نقيس طوال الوقت، ونعدّل الخطة بناءً على ما نراه. لهذا لا نترك التواصل المؤسسي للصدفة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <span class="tag">خدماتنا</span>
+    <h2 class="rv"><span class="t">متى تحتاج</span><span class="b"><em>إلى كلتشر بلد؟</em></span></h2>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" id="t-cul" aria-controls="p-cul" aria-selected="true">الثقافة المؤسسية</button>
+      <button role="tab" id="t-com" aria-controls="p-com" aria-selected="false">التواصل المؤسسي</button>
+      <button role="tab" id="t-chg" aria-controls="p-chg" aria-selected="false">التحول المؤسسي</button>
+    </div>
+    <div role="tabpanel" id="p-cul" aria-labelledby="t-cul" class="split">
+      <div class="stack">
+        <h3 style="font-size:clamp(24px,2.6vw,34px);font-weight:300">القيم واضحة. <b style="font-weight:800">وتطبيقها يختلف من إدارة إلى أخرى،</b></h3>
+        <p class="lead">أو تظهر تحديات في الثقة والانتماء والسلوك داخل بيئة العمل. ندرس الثقافة القائمة لنفهم أسباب ذلك، ونطوّر البرامج المناسبة لمعالجتها.</p>
+        <ul class="list">
+          <li><span class="n">1</span><b>تقييم صحة الثقافة المؤسسية</b></li>
+          <li><span class="n">2</span><b>برامج الثقافة والسلوك المؤسسي</b></li>
+          <li><span class="n">3</span><b>دعم القيادات في تطبيق القيم والممارسات</b></li>
+          <li><span class="n">4</span><b>قياس الثقة والانتماء والتوجهات الداخلية</b></li>
+        </ul>
+      </div>
+      <figure class="ph" style="margin:0"><img src="img/culture.jpg" alt="موظفة تحمل ملفًا أحمر في ممر" loading="lazy"></figure>
+    </div>
+    <div role="tabpanel" id="p-com" aria-labelledby="t-com" class="split" hidden>
+      <div class="stack">
+        <h3 style="font-size:clamp(24px,2.6vw,34px);font-weight:300">رسائل كثيرة. <b style="font-weight:800">وفهم مختلف.</b></h3>
+        <p class="lead">حين تتعدد الرسائل والقنوات، أو تختلف الفرق في فهم القرارات والأولويات، أو تحتاج القيادات إلى تواصل أوضح مع الموظفين. نطوّر استراتيجيات التواصل وأنظمته، ونحدد الرسائل والمسؤوليات، وندعم تشغيل التواصل الداخلي والخارجي.</p>
+        <ul class="list">
+          <li><span class="n">1</span><b>استراتيجيات التواصل المؤسسي</b></li>
+          <li><span class="n">2</span><b>السردية والرسائل المؤسسية</b></li>
+          <li><span class="n">3</span><b>التواصل القيادي</b></li>
+          <li><span class="n">4</span><b>تشغيل التواصل الداخلي وإدارة المحتوى</b></li>
+          <li><span class="n">5</span><b>حوكمة التواصل</b></li>
+        </ul>
+      </div>
+      <figure class="ph" style="margin:0"><img src="img/comms.jpg" alt="ميكروفون أحمر أمام جمهور" loading="lazy"></figure>
+    </div>
+    <div role="tabpanel" id="p-chg" aria-labelledby="t-chg" class="split" hidden>
+      <div class="stack">
+        <h3 style="font-size:clamp(24px,2.6vw,34px);font-weight:300">التغيير يبدأ بقرار. <b style="font-weight:800">وينجح بالناس.</b></h3>
+        <p class="lead">حين تعتمد المنظمة استراتيجية جديدة، أو تمر بإعادة هيكلة، أو تغيّر طريقة عملها، وتحتاج إلى مساعدة الموظفين على فهم التغيير والمشاركة فيه. نقيّم جاهزيتها للتغيير، ونطوّر برامج التواصل والمشاركة، ونتابع التحديات التي تظهر أثناء التنفيذ.</p>
+        <ul class="list">
+          <li><span class="n">1</span><b>تشخيص الجاهزية للتغيير</b></li>
+          <li><span class="n">2</span><b>برامج التواصل والمشاركة خلال التحول</b></li>
+          <li><span class="n">3</span><b>مبادرات الثقافة والتغيير السلوكي</b></li>
+          <li><span class="n">4</span><b>متابعة التنفيذ وقياس النتائج</b></li>
+        </ul>
+      </div>
+      <figure class="ph" style="margin:0"><img src="img/change.jpg" alt="موظفون يعبرون مكتبًا زجاجيًا" loading="lazy"></figure>
+    </div>
+    <p class="mute" style="margin-top:30px">وضمن المجالات الثلاثة، نصمم الحملات واللقاءات والفعاليات والتجارب المؤسسية وفق أهداف محددة.</p>
+  </div>
+</section>
+
+<section class="band redband" id="method">
+  <div class="wrap" style="position:relative">
+    <span class="tag w">كيف نعمل</span>
+    <h2 class="rv"><span class="t">سبع مراحل مترابطة.</span><span class="b">بالنطاق الذي تحتاجه.</span></h2>
+    <p class="lead" style="margin-top:18px;color:#eee">قد تتشابه المشكلات في ظاهرها، بينما تختلف أسبابها من منظمة إلى أخرى. لذلك نبدأ بفهم الواقع قبل تحديد ما يحتاج إلى تغيير.</p>
+    <div class="stg" role="tablist" id="stg"></div>
+    <div class="stgd" id="stgd" aria-live="polite"></div>
+    <p style="margin-top:22px;color:#ddd;font-size:15.5px">لا تحتاج كل المشروعات إلى المراحل السبع بالنطاق نفسه. نحدد معكم ما يتطلبه المشروع، وما يستطيع فريقكم تنفيذه، وأين تحتاجون إلى دعمنا.</p>
+  </div>
+</section>
+
+<section class="band" id="diagnose">
+  <div class="wrap split">
+    <div class="stack rv">
+      <span class="tag">المرحلة الأولى · التشخيص</span>
+      <h2><span class="t">قبل أي حل…</span><span class="b"><em>نسمع المؤسسة.</em></span></h2>
+      <p class="lead">لا نصل بخطة جاهزة. نبدأ بتقييم صحة الثقافة المؤسسية، على مستويين:</p>
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="card"><span class="k">01</span><h3>نجلس</h3><p>مقابلات مع القيادة والأقسام والموظفين، مع شريك متخصص في الموارد البشرية.</p></div>
+        <div class="card"><span class="k">02</span><h3>نسأل</h3><p>استبيانات تصل إلى كل الإدارات، وتُحلَّل إجاباتها رقميًا.</p></div>
+      </div>
+      <p class="mute">من البيانات إلى القرار: لا يتوقف التقييم عند نتيجة استبيان؛ تتسلّم القيادة تقريرًا يحدد نقطة البداية للقياس، ويحوّل النتائج إلى أولويات واضحة:</p>
+      <div class="chain"><span>مؤشر صحة الثقافة</span><span>خريطة حرارية لكل إدارة</span><span>تحليل الأسباب الجذرية</span><span>خارطة طريق لتعزيز الثقافة</span></div>
+    </div>
+    <figure class="ph" style="margin:0"><img src="img/diagnose.jpg" alt="مقابلة تشخيصية وتدوين ملاحظات" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band" id="measure" style="background:var(--bg2)">
+  <div class="wrap">
+    <span class="tag">ماذا نقيس؟ · تقييم صحة الثقافة المؤسسية</span>
+    <h2 class="rv"><span class="t">ثمانية محاور</span><span class="b"><em>تقيس صحة الثقافة.</em></span></h2>
+    <p class="lead" style="margin-top:18px">نقيس العوامل التي تؤثر مباشرة في طريقة عمل الناس وأداء المؤسسة، ثم ما يحيط بهم: العدالة، والتغيير، والأدوات، والقيم.</p>
+    <div class="grid g4 axes" style="margin-top:34px" id="axes"></div>
+    <div class="sep" style="margin-block:56px"></div>
+    <div class="split" style="align-items:end">
+      <div class="stack">
+        <span class="tag">مستويات النضج</span>
+        <h2><span class="t">أربعة مستويات</span><span class="b"><em>لنضج الثقافة.</em></span></h2>
+        <p class="lead">نحدد أين تقف ثقافة المؤسسة اليوم، وما الذي تحتاجه لتصعد إلى المستوى التالي.</p>
+      </div>
+      <div class="stairs">
+        <div><small>Emerging</small><b>ناشئة</b><span>ثقافة متفرقة وتفاعلية.</span></div>
+        <div><small>Developing</small><b>نامية</b><span>اتساق أساسي وممارسات متفاوتة.</span></div>
+        <div><small>Accelerating</small><b>متسارعة</b><span>ارتباط قوي وقدرة متزايدة على التكيّف.</span></div>
+        <div><small>Leading</small><b>رائدة</b><span style="color:#fff">ثقافة عالية الأداء ومبتكرة ومستدامة.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split rev">
+    <div class="stack rv">
+      <span class="tag">خطة مرنة</span>
+      <h2><span class="t">خطة سنوية.</span><span class="b"><em>تُقاس وتُعدَّل.</em></span></h2>
+      <p class="lead">نبني الخطة على التشخيص، ونقسّمها إلى أرباع وأشهر، فتبقى مرنة للتعديل أثناء التشغيل.</p>
+      <div class="cyc">
+        <div><b>نشخّص</b><span class="mute">نفهم الوضع الحالي.</span></div>
+        <div><b>نصمّم</b><span class="mute">خطة سنوية، ربع سنوية، وشهرية.</span></div>
+        <div><b>نشغّل</b><span class="mute">رسائل وفعاليات وتجارب شهرية.</span></div>
+        <div><b>نقيس ونعدّل</b><span class="mute">ونعود إلى التصميم.</span></div>
+      </div>
+      <p class="mute">النتيجة: نبرة موحدة ولغة واحدة، لا تتأثر بتغيّر الأشخاص، وتقارير واضحة وشفافة في نهاية العام.</p>
+    </div>
+    <figure class="ph" style="margin:0"><img src="img/plan.jpg" alt="يد تثبت بطاقة حمراء على لوحة تخطيط" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap split">
+    <div class="stack rv">
+      <span class="tag">التشغيل</span>
+      <h2><span class="t">المناسبة يوم واحد.</span><span class="b"><em>وأثرها يستمر.</em></span></h2>
+      <p class="lead">لكل مؤسسة قيمها. نربط كل فعالية ورسالة بقيمة منها، فيتحول اليوم الواحد إلى تجربة يعيشها الموظف بعده.</p>
+      <div class="evt">
+        <div><small>المناسبة</small><b>اليوم العالمي لحماية البيانات</b></div>
+        <div><small>التفعيل</small><b>ورشة توعوية بالأمن السيبراني</b></div>
+        <div><small>القيمة</small><b>الأمن والخصوصية</b></div>
+      </div>
+      <p class="mute">يشمل التشغيل: تقويم التواصل، ورسائل القيادة، ورسائل يومية للموظفين، وتجارب شهرية.</p>
+    </div>
+    <figure class="ph" style="margin:0"><img src="img/operate.jpg" alt="متحدث على مسرح أمام شاشة أمن سيبراني" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band" id="athar">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="stack rv">
+        <span><span class="tag">منصتنا</span> <span class="tag w">منصة أثر</span></span>
+        <h2><span class="t">ما لا يُقاس،</span><span class="b"><em>لا يمكن تحسينه.</em></span></h2>
+        <p class="lead">منصة أثر من كلتشر بلد تتابع كل فعالية ورسالة من بطاقتها حتى نتيجتها، وتحسب أثرها على خمسة مستويات بدل الاكتفاء باستبيان رضا بعد الفعالية.</p>
+        <div class="chain"><span>الوصول</span><i>←</i><span>التفاعل</span><i>←</i><span>الإدراك</span><i>←</i><span>السلوك</span><i>←</i><span>النتيجة المؤسسية</span></div>
+        <ul class="list" style="grid-template-columns:repeat(2,minmax(0,1fr))" id="athf"></ul>
+        <p style="font-weight:700">نقيس طوال العام، <span style="color:var(--red2)">ونعدّل الخطة بناءً على ما نراه.</span></p>
+      </div>
+      <figure class="ph color" style="margin:0"><img src="img/athar.jpg" alt="رجل بنظارة حمراء تنعكس عليها لوحات بيانات" loading="lazy"></figure>
+    </div>
+    <div style="margin-top:64px" class="rv">
+      <h2 style="font-size:clamp(26px,3.2vw,40px)"><span class="t">لوحات معلومات</span><span class="b"><em>تتحدث بالأرقام.</em></span></h2>
+      <p class="mute" style="margin:10px 0 22px">لوحة الإدارة العليا بثمانية مؤشرات استراتيجية، ولوحة إدارة التواصل الداخلي بأثر كل فعالية على خمسة مستويات. عرض توضيحي ببيانات افتراضية؛ تُحدَّث اللوحتان تلقائيًا مع كل استبيان وملاحظة تُدخل في المنصة.</p>
+      <div class="dash-wrap"><div class="dash"><img src="img/dash.jpg" alt="لوحتا معلومات منصة أثر: الإدارة العليا وإدارة التواصل الداخلي" loading="lazy"></div></div>
+      <div class="grid g4" style="margin-top:22px">
+        <div class="card"><h3>تُدخل البيانات</h3><p>حضور واستبيان نبض وملاحظة المدير من شاشة واحدة.</p></div>
+        <div class="card"><h3>يُحسب الأثر</h3><p>مؤشر من 100 لكل فعالية على خمسة مستويات.</p></div>
+        <div class="card"><h3>يتضح القرار</h3><p>توسيع أو تكرار أو تعديل أو إيقاف.</p></div>
+        <div class="card"><h3>تتعدّل الخطة</h3><p>ينعكس ما تعلّمناه على التقويم الربعي والشهري.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap split">
+    <div class="stack rv">
+      <span class="tag">الأثر</span>
+      <h2><span class="t">هل أصبحت المؤسسة</span><span class="b"><em>أوضح للجميع؟</em></span></h2>
+      <p class="lead">أوضح لنفسها وللآخرين؟ هذا هو السؤال الذي نجيب عنه في نهاية كل عام، بالأرقام لا بالانطباعات.</p>
+      <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="card"><h3>نتائج واضحة</h3><p>لوحة نتائج تتابعها القيادة باستمرار.</p></div>
+        <div class="card"><h3>تغيّر السلوك</h3><p>متابعة الممارسات اليومية، لا الشعارات.</p></div>
+        <div class="card"><h3>الثقة والانتماء</h3><p>مؤشر للثقافة والثقة يُقارن عبر الفترات.</p></div>
+        <div class="card"><h3>الارتباط بالأداء</h3><p>ربط التواصل بنتائج العمل.</p></div>
+      </div>
+      <p style="font:700 20px Alexandria">أقرب. أكثر اتساقًا. <span style="color:var(--red2)">أوضح.</span></p>
+    </div>
+    <figure class="ph" style="margin:0"><img src="img/impact.jpg" alt="موظفة تبتسم أمام رسم بياني صاعد" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split rev">
+    <div class="stack rv">
+      <span><span class="tag">قصة نجاح</span> <span class="tag w">اسمنت اليمامة</span></span>
+      <h2><span class="t">يوم رياضي لساعتين؟</span><span class="b"><em>صار ستة أشهر.</em></span></h2>
+      <p class="lead">بدل احتفال واحد، بنينا تحديًا يمتد ستة أشهر من يوليو إلى ديسمبر: من يحافظ على معدل 10,000 خطوة يوميًا يتنافس على هدايا قيّمة.</p>
+      <p class="mute">أكثر المتنافسين التزامًا كان موظفًا في المصنع عمره قرابة الستين. هذه هي الروح التي صنعها التحدي: منافسة وتواصل وتحفيز.</p>
+      <div class="figs" id="figs">
+        <div><b data-to="83.9" data-d="1">83.9</b><span>مليون خطوة للجميع</span></div>
+        <div><b data-to="2.74" data-d="2">2.74</b><span>مليون خطوة للمتصدر</span></div>
+        <div><b data-to="10000" data-d="0">10,000</b><span>خطوة هدفًا يوميًا</span></div>
+      </div>
+    </div>
+    <figure class="ph" style="margin:0"><img src="img/yamama.jpg" alt="عامل في موقع صناعي يرتدي خوذة حمراء" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band" style="background:var(--bg2)">
+  <div class="wrap split">
+    <div class="stack rv">
+      <span class="tag">الحوكمة</span>
+      <h2><span class="t">يتغيّر الأشخاص.</span><span class="b"><em>وتبقى المنظومة.</em></span></h2>
+      <p class="lead">حين تتوحد النبرة واللغة، وتتضح المسؤوليات، لا يتأثر التواصل المؤسسي بتغيّر من يديره.</p>
+      <ul class="list">
+        <li><span class="n">1</span><div><b>سياسات واضحة</b><span>من يتحدث، ومتى، وبأي لغة.</span></div></li>
+        <li><span class="n">2</span><div><b>مسارات اعتماد</b><span>صلاحيات محددة تختصر التأخير.</span></div></li>
+        <li><span class="n">3</span><div><b>خطة للأزمات</b><span>استجابة جاهزة قبل أن تحتاجها.</span></div></li>
+      </ul>
+    </div>
+    <figure class="ph" style="margin:0"><img src="img/gov.jpg" alt="تسليم ملف أحمر بين يدين" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <span class="tag">من أعمالنا</span>
+    <h2 class="rv"><span class="t">جهات عملنا معها،</span><span class="b"><em>ونفخر بها.</em></span></h2>
+    <div class="clients" style="margin-top:36px" id="clients"></div>
+  </div>
+</section>
+
+<section class="band redband" id="team">
+  <div class="wrap" style="position:relative">
+    <span class="tag w">الفريق</span>
+    <h2 class="rv"><span class="t">خبرات متعددة.</span><span class="b">فريق واحد.</span></h2>
+    <p class="lead" style="margin:18px 0 34px;color:#eee">يجمع فريقنا خبرات في الاستراتيجية والثقافة المؤسسية والتواصل والتصميم والتقنية.</p>
+    <div class="team" id="teamg"></div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap split" style="align-items:start">
+    <div class="stack">
+      <span class="tag">تواصل معنا</span>
+      <h2><span class="t">لنبدأ</span><span class="b"><em>من التحدي.</em></span></h2>
+      <p class="lead">شاركونا ما يشغلكم، لنكتشف معًا ما وراءه. اختاروا أقرب موقف لما تعيشونه:</p>
+      <div class="chips" id="chips"></div>
+      <div class="answer" id="answer"></div>
+      <form class="form" id="form" novalidate>
+        <div class="two">
+          <label>الاسم<input id="f-name" autocomplete="name" required></label>
+          <label>الجهة<input id="f-org" autocomplete="organization"></label>
+        </div>
+        <label>رقم الجوال أو البريد<input id="f-contact" required></label>
+        <label>ما الذي يشغلكم؟<textarea id="f-msg" rows="3"></textarea></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">إرسال عبر واتساب</button><a class="btn ghost" id="mail" href="mailto:Ark@Culturebuildsa.com">أو عبر البريد</a></div>
+        <div class="ok" id="ok" hidden></div>
+      </form>
+    </div>
+    <div class="stack">
+      <figure class="split ph" style="margin:0;display:block;aspect-ratio:16/10;border-radius:22px;overflow:hidden"><img src="img/contact.jpg" alt="يد تمسك عصا تتابع حمراء" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 30%"></figure>
+      <div class="info">
+        <a href="tel:+966535357333"><small>الهاتف</small><b>+966 53 535 7333</b></a>
+        <a href="mailto:Ark@Culturebuildsa.com"><small>البريد الإلكتروني</small><b>Ark@Culturebuildsa.com</b></a>
+        <a href="https://x.com/CultureBuildKSA"><small>إكس</small><b>@CultureBuildKSA</b></a>
+        <div><small>العنوان</small><span>مركز المرسلات 7164، طريق أبو بكر الصديق، الدور الثاني، الرياض</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-dark.png" alt="كلتشر بلد" width="103" height="30">
+    <span>الثقافة المؤسسية · التواصل المؤسسي · التحول المؤسسي</span>
+    <span>© <span id="yr">2026</span> كلتشر بلد. جميع الحقوق محفوظة.</span>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const STG=[['التشخيص','Discover','دراسة الواقع وتحديد الفجوات والأولويات.'],['التصميم','Design','تطوير الحلول والأنظمة وأطر العمل.'],['التشغيل','Operate','تنفيذ الخطط وإدارة العمل اليومي.'],['القياس','Measure','متابعة المؤشرات وتحليل البيانات.'],['الحوكمة','Govern','تحديد المسؤوليات والصلاحيات وتنظيم الإجراءات.'],['الأثر','Impact','تقييم النتائج والتغيرات في السلوك والممارسات.'],['توسيع الأثر','Amplify','مبادرات وتجارب مؤسسية تدعم التغيير وتوسّع نطاقه.']];
+const AX=[['القيادة والمساءلة','هل يوفّر القادة التوجيه والدعم والمساءلة؟'],['تجربة الموظف وجودة الحياة','هل الموظفون مرتبطون ومتحفزون وقادرون على الأداء؟'],['التواصل والثقة','هل يتواصل الناس بانفتاح ويطرحون مخاوفهم وأفكارهم؟'],['التعاون والأداء','هل تعمل الفرق معًا بفاعلية أم في جزر منعزلة؟'],['العدالة والنمو','هل يرى الموظفون الأداء والتقدير والتطوير عادلًا؟'],['الابتكار والتغيير','هل المؤسسة جاهزة للتكيّف والابتكار وتبنّي التقنية؟'],['بيئة العمل والتقنية','هل تمكّن الأنظمة والإجراءات والأدوات الناس من أداء عملهم؟'],['الشمول والنزاهة والخدمة العامة','هل تدعم الثقافة العدالة والأخلاقيات وجودة الخدمة العامة؟']];
+const ATH=[['بطاقة لكل فعالية','تربطها بقيمة مؤسسية وهدف وسلوك مستهدف'],['نبض قبل وبعد','يقيس الفهم والقناعة ونية التطبيق'],['متابعة سلوكية','ملاحظة المدير المباشر بعد 30 يومًا'],['مؤشر أثر مركّب','من 100، وقرار: توسيع أو تكرار أو تعديل أو إيقاف'],['لوحتان للمتابعة','للإدارة العليا ولفريق التواصل الداخلي'],['خطة تنفيذ حيّة','مراحل ومهام ومسؤوليات تُتابع أسبوعيًا']];
+const CL=[['mewa','وزارة البيئة والمياه والزراعة','فعالية يوم التأسيس'],['gib','بنك الخليج الدولي','اليوم الوطني 94 في الخبر والرياض وجدة'],['moe','وزارة الطاقة','فعالية توعوية في اليوم الوطني'],['hsbc','HSBC','اليوم الوطني 94'],['mwan','المركز الوطني لإدارة النفايات','أسبوع البيئة'],['sirc','الشركة السعودية الاستثمارية لإعادة التدوير','اليوم السنوي'],['mawani','الهيئة العامة للموانئ','معرض Break Bulk 2025 في دبي'],['ncec','المركز الوطني للرقابة على الالتزام البيئي','إطلاق البرنامج التدريبي السنوي']];
+const TM=[['هيام العويمر','المؤسِّسة والرئيسة التنفيذية'],['زياد غصن','قائد التحول المؤسسي وإدارة البرامج'],['شيرين يعقوب','مديرة المشاريع والتنفيذ المؤسسي'],['Ezekiel Love','قائد الذكاء الاستراتيجي'],['زين حبجوكة','رئيسة إدارة البرامج'],['عبدالرحمن الكسواني',''],['زكريا','']];
+const CH=[['قرارات تتأخر بين الإدارات','التواصل المؤسسي','نبدأ بحوكمة التواصل: من يقرر، ومن يُبلَّغ، ومتى. ثم نبني مسارات اعتماد تختصر التأخير.'],['الفرق تفهم الأولويات بطرق مختلفة','التواصل المؤسسي','نوحّد السردية والرسائل المؤسسية، وندعم القيادات بتواصل قيادي واضح ومنتظم.'],['القيم على الجدار والسلوك في مكان آخر','الثقافة المؤسسية','نقيّم صحة الثقافة على ثمانية محاور، ونصمم برامج سلوك تربط القيم بالعمل اليومي.'],['ثقة وانتماء أقل مما نتوقع','الثقافة المؤسسية','نقيس الثقة والانتماء والتوجهات الداخلية، ونحدد الأسباب الجذرية لكل إدارة.'],['استراتيجية جديدة أو إعادة هيكلة','التحول المؤسسي','نشخّص الجاهزية للتغيير، ونبني برامج تواصل ومشاركة تساعد الموظفين على فهمه والمشاركة فيه.'],['فعاليات كثيرة ولا أثر يبقى','منصة أثر','نربط كل فعالية بقيمة، ونقيس أثرها على خمسة مستويات، ونعدّل الخطة بناءً على النتائج.']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* stages */
+const stg=$('#stg'),stgd=$('#stgd');
+stg.innerHTML=STG.map((s,i)=>`<button role="tab" id="sg${i}" aria-selected="${i?'false':'true'}"><span class="c">0${i+1}</span><b>${s[0]}</b><small>${s[1]}</small></button>`).join('');
+const showStg=i=>{stg.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));const s=STG[i];stgd.innerHTML=`<div class="big">0${i+1}</div><div><h3>${s[0]} <span style="font-weight:300;color:#d9a9ab;font-size:17px">(${s[1]})</span></h3><p style="color:#ddd">${s[2]}</p></div>`};
+stg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showStg(+b.id.slice(2))});
+stg.addEventListener('keydown',e=>{const c=[...stg.children].findIndex(b=>b.getAttribute('aria-selected')==='true');let n=c;if(e.key==='ArrowLeft')n=Math.min(6,c+1);if(e.key==='ArrowRight')n=Math.max(0,c-1);if(n!==c){showStg(n);stg.children[n].focus()}});
+showStg(0);
+
+$('#axes').innerHTML=AX.map(a=>`<div class="card"><h3 style="padding-inline-end:40px">${a[0]}</h3><p>${a[1]}</p></div>`).join('');
+$('#athf').innerHTML=ATH.map((a,i)=>`<li><span class="n">${i+1}</span><div><b>${a[0]}</b><span>${a[1]}</span></div></li>`).join('');
+$('#clients').innerHTML=CL.map(c=>`<article class="client rv"><div class="lg"><img src="img/logo-${c[0]}.jpg" alt="شعار ${c[1]}" loading="lazy"></div><div><b>${c[1]}</b><span>${c[2]}</span></div></article>`).join('');
+$('#teamg').innerHTML=TM.map(t=>`<div class="card"><b>${t[0]}</b>${t[1]?`<span>${t[1]}</span>`:''}</div>`).join('');
+
+/* service tabs */
+const tabs=$('#tabs');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})});
+
+/* challenge picker */
+const chips=$('#chips'),ans=$('#answer');let pick=5;
+chips.innerHTML=CH.map((c,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${c[0]}</button>`).join('');
+const showCh=i=>{pick=i;chips.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const c=CH[i];ans.innerHTML=`<small class="mute">نقطة البداية المقترحة: <b style="color:var(--red2)">${c[1]}</b></small><h3>${c[0]}</h3><p style="color:#ddd">${c[2]}</p>`;$('#f-msg').value='التحدي: '+c[0]};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showCh(+b.dataset.i)});
+showCh(5);
+
+/* form: opens WhatsApp with the message */
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#f-name').value.trim(),c=$('#f-contact').value.trim(),ok=$('#ok');
+if(!n||!c){ok.hidden=false;ok.style.background='#2a0a0b';ok.style.borderColor='#6b1f22';ok.textContent='يرجى كتابة الاسم ووسيلة التواصل.';return}
+const t=`مرحبًا كلتشر بلد،\nالاسم: ${n}\nالجهة: ${$('#f-org').value.trim()||'-'}\nالتواصل: ${c}\n${$('#f-msg').value.trim()}`;
+const url='https://wa.me/966535357333?text='+encodeURIComponent(t);
+ok.hidden=false;ok.style.background='';ok.style.borderColor='';ok.innerHTML='رسالتكم جاهزة. <a href="'+esc(url)+'" style="color:#7ee2a8;font-weight:700">افتحوا واتساب لإرسالها</a> أو اتصلوا بنا على <span dir="ltr">+966 53 535 7333</span>.';
+const m=$('#mail');m.href='mailto:Ark@Culturebuildsa.com?subject='+encodeURIComponent('تواصل من الموقع: '+n)+'&body='+encodeURIComponent(t);
+});
+
+/* menu */
+const menu=$('#menu'),nav=$('#nav');
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}});
+
+/* seven dots track scroll progress; nav highlights section */
+const dots=[...document.querySelectorAll('#dots i')];
+const ids=['about','services','method','measure','athar','work','contact'];
+const secs=ids.map(id=>document.getElementById(id));
+const onScroll=()=>{const y=scrollY+innerHeight*.4;let cur=-1;secs.forEach((s,i)=>{if(s.offsetTop<=y)cur=i});dots.forEach((d,i)=>d.classList.toggle('on',i<=cur));nav.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',cur>=0&&a.getAttribute('href')==='#'+ids[cur]))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* count up once in view */
+const figs=document.querySelectorAll('#figs b');
+const fmt=(v,d)=>d?v.toFixed(d):Math.round(v).toLocaleString('en-US');
+if(matchMedia('(prefers-reduced-motion:no-preference)').matches&&'IntersectionObserver' in window){
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);const el=en.target,to=+el.dataset.to,d=+el.dataset.d,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1400),e=1-(1-k)**3;el.textContent=fmt(to*e,d);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+figs.forEach(f=>io.observe(f));}
+$('#yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
