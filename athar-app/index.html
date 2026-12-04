@@ -48,7 +48,9 @@
       d.innerHTML = '<form><img alt="" src="' + logo + '"><h1>منصة أثر</h1><p>أدخل كلمة مرور الفريق</p><input type="password" autocomplete="current-password" required><button type="submit">دخول</button><span role="status"></span></form>';
       document.body.appendChild(d);
       const f = d.querySelector('form'), inp = d.querySelector('input'), st = d.querySelector('span');
-      inp.focus();
+      /* iOS (especially the installed app) won't raise the keyboard for a field focused by script and then tapped,
+         so only autofocus with a real mouse; on touch the user's own tap focuses it */
+      if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) inp.focus();
       f.addEventListener('submit', async e => {
         e.preventDefault(); st.textContent = '…';
         const r = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password: inp.value }) });
