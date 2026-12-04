@@ -1242,6 +1242,47 @@ main input:not([type]){font:inherit;color:var(--fg);background:var(--bg);border:
 details:not([open]){gap:0!important;row-gap:0!important}
 .uxscroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (max-width:560px){.uxscroll>table{min-width:640px}.uxscroll,.tblwrap{margin-inline:-4px;padding-bottom:4px;background:linear-gradient(to left,transparent 92%,rgba(47,211,176,.10))}}
+/* v64 alignment pass: every control on a line shares one height and centre */
+:root{--ctl-h:44px;--ctl-h-sm:36px}
+input:is([type=text],:not([type]),[type=number],[type=date],[type=email],[type=url],[type=tel],[type=search],[type=password]),select{height:var(--ctl-h);min-height:var(--ctl-h);box-sizing:border-box}
+/* label + control on one line: never let the label text wrap above its control */
+label.row{flex-wrap:nowrap;white-space:nowrap}
+label.row>:is(input,select){min-width:0;white-space:normal}
+/* filter rows mixing small buttons and selects: compact, matching height */
+.row:has(>.btn.sm) :is(select,input:not([type=checkbox]):not([type=radio])),
+.row:has(>.btn.sm) .btn.sm,.row:has(>label.row>select) .btn.sm{height:var(--ctl-h-sm);min-height:var(--ctl-h-sm);box-sizing:border-box;padding-block:0;display:inline-flex;align-items:center}
+.row:has(>.btn.sm) select{padding-block:0}
+/* rows that hold labelled fields and a button: button matches field height */
+.row:has(>label.row>:is(select,input)) > .btn:not(.sm),.row:has(>input[type=search]) > .btn:not(.sm){height:var(--ctl-h);min-height:var(--ctl-h);box-sizing:border-box;padding-block:0;display:inline-flex;align-items:center}
+/* number fields: hide the native spinner, use our own stepper */
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.nstep{position:relative;display:inline-flex;align-items:center;vertical-align:middle;max-width:100%}
+.nstep.blk{display:flex;width:100%}
+.nstep>input[type=number]{padding-inline-end:34px!important;width:100%}
+.nstep-b{position:absolute;inset-inline-end:5px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px}
+.nstep-b button{width:24px;height:16px;padding:0;border:0;border-radius:6px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);cursor:pointer;display:grid;place-items:center}
+.nstep-b button:hover{background:color-mix(in srgb,var(--accent) 24%,transparent)}
+.nstep-b button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.nstep-b svg{width:10px;height:10px;display:block}
+:root[data-theme="dark"] .nstep-b button{background:rgba(47,211,176,.14);color:#5BE7C8}
+td .nstep>input[type=number]{padding-inline-start:8px}
+/* onboarding chat: send, skip and the answer box share one height */
+.obc-in input,.obc-in .cc-go,.obc-in .obc-skip{height:46px;min-height:46px;box-sizing:border-box;padding-block:0;display:inline-flex;align-items:center}
+.obc-in input{display:block}
+@media print{.nstep-b{display:none}}
+input[type=month],input[type=time],input[type=week],input[type=datetime-local]{font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;height:var(--ctl-h);min-height:var(--ctl-h);box-sizing:border-box}
+:root[data-theme="dark"] input[type=month]{background-color:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#F5F5F7;color-scheme:dark}
+/* segmented control beside a button: same outer height */
+.seg button{min-height:36px}
+.row:has(>.seg) > .btn{height:44px;min-height:44px;box-sizing:border-box;padding-block:0;display:inline-flex;align-items:center}
+.seg{align-items:center;box-sizing:border-box;min-height:44px}
+/* labels holding two controls may wrap, but each control keeps a usable width */
+label.row:has(>:is(input,select)~:is(input,select)){flex-wrap:wrap;white-space:normal;row-gap:8px}
+label.row:has(>:is(input,select)~:is(input,select))>:is(input,select){min-width:140px}
+label.row>select{min-width:120px}
+.task select.st{min-width:104px}
+@media (max-width:560px){label.row:has(>:is(input,select)~:is(input,select))>:is(input,select){flex-basis:100%}}
 </style>
 
 <header class="top"><div class="wrap">
@@ -6611,6 +6652,44 @@ render(); boot();
   let tm=0; const run=()=>{ if(tm) return; tm=setTimeout(()=>{ tm=0; wrap(); },100); };
   new MutationObserver(run).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
   window.addEventListener('hashchange',run); run();
+})();
+
+/* v64 custom stepper for number fields (replaces the browser's own arrows, keeps the field itself) */
+(function(){
+  const up='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 6.5 5 3.5 8 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const dn='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function step(inp,dir){
+    if(inp.disabled||inp.readOnly)return;
+    if(inp.value===''){inp.value=inp.min!==''?inp.min:0;}
+    else{try{dir>0?inp.stepUp():inp.stepDown();}catch(e){const st=parseFloat(inp.step)||1;inp.value=(parseFloat(inp.value)||0)+dir*st;}}
+    inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  function wrap(inp){
+    if(inp.closest('.nstep')||inp.dataset.nstep)return;
+    inp.dataset.nstep='1';
+    const w=document.createElement('span');w.className='nstep';
+    const st=inp.getAttribute('style')||'';
+    const m=st.match(/(?:^|;)\s*width\s*:\s*([^;]+)/);
+    if(m){w.style.width=m[1].trim();}
+    else{const cs=getComputedStyle(inp);if(cs.display==='block'||inp.closest('label.f,.field,.grid,.g2,.g3'))w.classList.add('blk');}
+    const fl=st.match(/(?:^|;)\s*flex\s*:\s*([^;]+)/);if(fl)w.style.flex=fl[1].trim();
+    inp.parentNode.insertBefore(w,inp);w.appendChild(inp);
+    const b=document.createElement('span');b.className='nstep-b';
+    b.innerHTML='<button type="button" tabindex="-1" aria-label="زيادة">'+up+'</button><button type="button" tabindex="-1" aria-label="إنقاص">'+dn+'</button>';
+    const [bu,bd]=b.querySelectorAll('button');
+    let t=null;const hold=(d)=>{step(inp,d);t=setTimeout(function r(){step(inp,d);t=setTimeout(r,70)},400)};
+    const stop=()=>{clearTimeout(t);t=null};
+    for(const [btn,d] of [[bu,1],[bd,-1]]){
+      btn.addEventListener('pointerdown',e=>{e.preventDefault();hold(d)});
+      ['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,stop));
+      btn.addEventListener('click',e=>{e.preventDefault();if(e.detail===0)step(inp,d)});
+    }
+    w.appendChild(b);
+  }
+  function scan(root){(root||document).querySelectorAll('input[type=number]').forEach(wrap)}
+  let q=false;
+  new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;scan()})}).observe(document.documentElement,{childList:true,subtree:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>scan());else scan();
 })();
 
 </script>
