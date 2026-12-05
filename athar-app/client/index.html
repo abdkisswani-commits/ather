@@ -16,6 +16,8 @@
 #cbLogin input{height:44px;border:1px solid #D5DCE3;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;text-align:center}
 #cbLogin button{height:44px;border:0;border-radius:10px;background:#0E6E5C;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 #cbLogin span{min-height:18px;color:#B42318;font-size:13px}
+/* v66: Arabic must never get letter-spacing (Safari splits letters and overlaps them, worst in SVG RTL text) */
+html,body,body *{letter-spacing:0!important}svg text,svg tspan{letter-spacing:0!important;word-spacing:0!important}
 </style>
 <script>/* منصة أثر – طبقة التشغيل المستقل: بيانات مشتركة، ذكاء اصطناعي، Jotform، تنزيل. */
 (function () {
@@ -64,6 +66,7 @@
     const j = await r.json().catch(() => ({}));
     const pc = j.portal && j.portal.cid;
     if ((pc || null) !== (PORTAL || null)) { LS.set('cb_portal', pc || null); if (pc) LS.set('cb_client', pc); location.reload(); return; }
+    if (j.portal && !window.__CLIENT_APP) { location.replace('/client/' + (location.hash || '')); return; }
     window.__PORTAL_NAME = j.portal ? j.portal.name : '';
     loginResolve();
   }).catch(showLogin);
