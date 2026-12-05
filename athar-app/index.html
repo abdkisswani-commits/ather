@@ -5061,6 +5061,32 @@ buildLooks(); route();
   CBX.onSwitch(()=>{ Object.assign(S,{events:{},responses:[],observations:[],pulse:[],plan:{},settings:{},manual:{},targets:{},study:{},gov:{},sport:{},partners:{},awards:{},annual:{},contract:{},cfgReady:false,newClient:false}); applyTargets(); obDirty=stDirty=ctDirty=gvDirty=cpDirty=false; stKey=obKey=gvKey=''; subscribe(); route(); });
   subscribe();
 })();
+/* ---------- pinned «رابط العميل» button: open, copy and send the client's private link from anywhere ---------- */
+(function(){
+if(window.__CLIENT_APP||PORTAL||!window.__STANDALONE) return;
+const wrap=document.querySelector('header.top .wrap'); if(!wrap||document.getElementById('cbShare')) return;
+const btn=h('button',{type:'button',id:'cbShare',class:'cbshare',title:'رابط المشاركة مع العميل'},h('span',{'aria-hidden':'true'},'🔗'),h('span',{class:'t'},'رابط العميل'));
+const brand=wrap.querySelector('.brand'); if(brand) brand.after(btn); else wrap.append(btn);
+let dlg=null, sig='', tm=0;
+function body(){
+  if(CBX.cid==='demo'||!prof().name) return h('div',null,h('p',{style:'margin:0'},'اختر عميلاً أولاً من «الرئيسية» أو من قائمة العملاء، ثم افتح هذا الزر لتنشئ رابطه الخاص وترسله.'),
+    h('a',{class:'btn primary',href:'#start',style:'align-self:flex-start;margin-top:12px'},'اختيار العميل'));
+  return portalPanel()||h('p',{class:'muted'},'يحمّل…');
+}
+function draw(){ if(!dlg) return; const s=JSON.stringify([CBX.cid,prof().name,ptCache]); if(s===sig) return; sig=s; dlg.querySelector('.cbsbody').replaceChildren(body()); }
+function close(){ if(!dlg) return; dlg.remove(); dlg=null; clearInterval(tm); }
+function open(){ if(dlg) return; if(ptCache===null) ptLoad();
+  dlg=h('div',{class:'cbsdlg',role:'dialog','aria-modal':'true','aria-label':'رابط المشاركة مع العميل'},
+    h('div',{class:'cbsbox'},h('div',{class:'cbshead'},h('b',null,'رابط المشاركة مع '+(prof().name&&CBX.cid!=='demo'?prof().name:'العميل')),h('button',{type:'button',class:'btn ghost','aria-label':'إغلاق',onclick:close},'×')),
+      h('div',{class:'cbsbody'})));
+  dlg.addEventListener('click',e=>{ if(e.target===dlg) close(); });
+  document.body.append(dlg); sig=''; draw(); tm=setInterval(draw,700); }
+btn.addEventListener('click',open);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+const paint=()=>{ const n=prof().name; btn.querySelector('.t').textContent=n&&CBX.cid!=='demo'?'رابط '+n:'رابط العميل'; };
+paint(); setInterval(paint,1500);
+})();
+
 })();
 </script>
 <script>
@@ -7017,4 +7043,15 @@ var qrcode=function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,h
 })();
 </script>
 
+<style>
+.cbshare{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;margin-inline-start:12px;border-radius:999px;border:1px solid var(--accent,#2FD3B0);background:transparent;color:var(--accent,#2FD3B0);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.cbshare:hover{background:var(--accent,#2FD3B0);color:#04140f}
+.cbshare .t{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.cbshare .t{display:none}.cbshare{padding:0 10px;margin-inline-start:6px}}
+.cbsdlg{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+.cbsbox{width:min(760px,100%);max-height:88vh;overflow:auto;background:var(--surface,#111);color:var(--fg,#fff);border:1px solid var(--line,#333);border-radius:20px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:14px}
+.cbshead{display:flex;justify-content:space-between;align-items:center;gap:12px}.cbshead b{font-size:18px}
+.cbsbody>div{display:flex;flex-direction:column}.cbsbody .panel{margin:0;box-shadow:none}
+
+</style>
 </body></html>
