@@ -1,0 +1,66 @@
+/* أثر – بوابة العميل */
+body.capp .clientbar,body.capp #navAll,body.capp #navShow,body.capp #navGuide,body.capp .pbadge,body.capp .howit{display:none!important}
+body.capp #v-diag .dgsteps,body.capp #v-diag .dghead,body.capp #dgPick,body.capp #dgNew,body.capp #v-study #benchWrap,body.capp #v-study #gapWrap{display:none!important}
+body.capp nav.tabs .ng em{display:none}
+body.capp nav.tabs a[data-tab="diag"],body.capp main a.btn[href="#diag"]{display:flex!important}
+body.capp .cph{display:none}
+body.capp .brand b::after{content:" – بوابة العميل";font-weight:600;color:var(--muted);font-size:.8em}
+.cbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-inline-start:6px;border-radius:999px;background:var(--brand-red,#E31B23);color:#fff;font-size:12px;font-style:normal;font-weight:700;vertical-align:middle}
+.cprev{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:#8A5A00;background:#FFF4D6;border:1px solid #F1D38A;border-radius:999px;padding:3px 10px;margin-inline-start:8px}
+#cMy,#cInbox,#cReports{display:flex;flex-direction:column;gap:20px}
+.chero{display:flex;gap:20px;align-items:stretch;justify-content:space-between;flex-wrap:wrap;padding:28px;border-radius:var(--r,16px);background:linear-gradient(135deg,var(--accent-soft,#E1F4EF),var(--surface,#fff) 70%);border:1px solid var(--line);box-shadow:var(--sh-1)}
+.chero>div{flex:1 1 380px;min-width:0}
+.chero .kick{margin:0;color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.02em}
+.chero h1{margin:4px 0 8px;font-size:clamp(26px,4vw,36px);line-height:1.25}.chero h1 span{color:var(--accent)}
+.chero .lead{margin:0;max-width:62ch}
+.cnext{flex:0 1 240px;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2,#14A388));color:#fff!important;text-decoration:none;box-shadow:var(--sh-2)}
+.cnext small{opacity:.85}.cnext b{font-size:20px}.cnext span{font-size:13px;opacity:.9}
+.cwait{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:14px;background:#FFF6F6;border:1px solid #F6C9CB;color:inherit;text-decoration:none}
+.cwait>b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand-red,#E31B23);color:#fff;font-size:20px;flex:none}
+.cwait div{display:flex;flex-direction:column;flex:1;min-width:0}.cwait span{color:var(--muted);font-size:13px}.cwait em{font-style:normal;font-weight:700;color:var(--brand-red,#E31B23);white-space:nowrap}
+.cjour{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cjour a{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:inherit;text-decoration:none;height:100%;box-sizing:border-box}
+.cjour a:hover{border-color:var(--accent)}
+.cjour i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--surface-2,#EEF4F2);color:var(--muted);font-style:normal;font-weight:700;font-size:13px}
+.cjour span{font-size:12px;color:var(--muted)}
+.cjour .js-done i{background:var(--accent);color:#fff}.cjour .js-done span{color:var(--accent)}
+.cjour .js-part a{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft,#E1F4EF)}.cjour .js-part i{background:var(--accent-soft);color:var(--accent)}
+.cstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.cstat{display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1)}
+.cstat b{font-size:26px;line-height:1.2;color:var(--fg)}.cstat span{font-size:13px;color:var(--muted)}.cstat small{font-size:12px;color:var(--accent)}
+.clist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.clist li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.clist li:last-child{border-bottom:0}
+.clist span{color:var(--muted);font-size:13px}
+.capc{display:flex;flex-direction:column;gap:14px;border-inline-start:4px solid var(--brand-red,#E31B23)}
+.capf{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.capf label{flex:1 1 180px}
+.cok{display:flex;flex-direction:column;gap:4px;border-inline-start:4px solid var(--accent)}
+.csyn{display:flex;flex-direction:column;gap:6px}.csyn h3{margin:6px 0 0;font-size:16px;color:var(--accent)}.csyn p{margin:0}
+.rpdoc{display:flex;flex-direction:column;gap:14px}.rpdoc h3{margin:8px 0 0}
+.rphead{display:flex;align-items:center;gap:16px;padding-bottom:12px;border-bottom:3px solid var(--brand-red,#E31B23)}
+.rphead img{height:34px}.rphead div{display:flex;flex-direction:column}.rphead b{font-size:20px}.rphead span{color:var(--muted)}
+@media print{
+  body.cprint header.top,body.cprint .navscrim,body.cprint .pagetip,body.cprint .pgnav,body.cprint .noprint,body.cprint #cReports>div:first-child,body.cprint footer{display:none!important}
+  body.cprint main.wrap{padding:0!important;margin:0!important;max-width:none!important}
+  body.cprint .rpdoc{box-shadow:none!important;border:0!important}
+  body.cprint::after,body.cprint::before{display:none!important}
+}
+@media (max-width:640px){.chero{padding:20px}.cwait{flex-wrap:wrap}.cnext{flex-basis:100%}}
+
+body.capp #v-my>.pgnav:not(.bottom){display:none}
+body.capp #v-my>.pgnav a:first-child{visibility:hidden}
+html body.capp header.top nav.tabs>#navGuide,html body.capp header.top nav.tabs>#navShow,html body.capp header.top nav.tabs>#navAll{display:none!important}
+body.capp #dgBody>.row>p.small{display:none}
+.csub{margin:0;font-size:14px;color:var(--muted)}
+.cmore summary{cursor:pointer;font-weight:700;color:var(--accent);padding:6px 0}
+.cjour{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+body.capp .cint{display:none!important}
+body.capp #v-targets>:not(#cTargets):not(.pgnav):not(.pagetip):not(.cph){display:none!important}
+#cTargets{display:flex;flex-direction:column;gap:20px}
+nav.tabs a .cbadge{position:absolute;inset-inline-end:14px;top:12px}nav.tabs a[data-tab="inbox"]{position:relative}
+body.capp #looks,body.capp #lookNote,body.capp #adoptLook,body.capp #cpBody tr:has(input),body.capp #cpBody .btn.primary,body.capp #cpBody input,body.capp #cpBody textarea{display:none!important}
+body.capp #newEventBtn,body.capp #evCalBar,body.capp #eventForm,body.capp #colWrap,body.capp #duePanel,body.capp #v-events>details,body.capp #homeStats>:nth-child(n+3){display:none!important}
+:root[data-theme="dark"] .cwait{background:rgba(227,27,35,.10);border-color:rgba(255,90,95,.35)}
+:root[data-theme="dark"] .cwait strong{color:#fff}
+:root[data-theme="dark"] .cnext{color:#04140f!important}
+:root[data-theme="dark"] .cprev{background:rgba(255,196,0,.12);border-color:rgba(255,196,0,.35);color:#FFD66B}
+:root[data-theme="dark"] .capc{border-inline-start-color:#FF4D55}
