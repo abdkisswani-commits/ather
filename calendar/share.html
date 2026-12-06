@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>إرسال ملف منصة أثر 2027 – كلتشر بلد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#f4f4f2;font:17px/1.6 Tajawal,Tahoma,sans-serif;padding:20px}
+.box{max-width:420px;width:100%;text-align:center}
+img{width:100%;border-radius:12px;margin-bottom:16px}
+h1{font-size:24px;margin:0 0 6px}
+p{color:#b9bcc1;margin:0 0 18px}
+button,a.b{display:block;width:100%;font:inherit;font-size:19px;font-weight:800;padding:16px;border-radius:12px;border:0;background:#E31B23;color:#fff;cursor:pointer;text-decoration:none;margin-bottom:10px}
+a.s{background:#2a2e33}
+#st{min-height:1.6em;color:#9fe3b8}
+</style></head>
+<body><div class="box">
+<img src="s-01.jpg" alt="منصة أثر 2027">
+<h1>Culture-Build - ATHAR-2027 - 01.pdf</h1>
+<p>اضغط الزر، ثم اختر واتساب والمحادثة التي فتحتها للتو. سيصل الملف كمستند مرفق.</p>
+<button id="go">إرفاق الملف في واتساب</button>
+<a class="b s" href="Culture-Build-ATHAR-2027-01.pdf" download="Culture-Build - ATHAR-2027 - 01.pdf">تنزيل الملف بدلًا من ذلك</a>
+<div id="st" role="status"></div>
+</div>
+<script>
+{
+const st=document.getElementById('st');let file=null;
+const load=fetch('Culture-Build-ATHAR-2027-01.pdf').then(r=>r.blob()).then(b=>{file=new File([b],'Culture-Build - ATHAR-2027 - 01.pdf',{type:'application/pdf'})}).catch(()=>{});
+document.getElementById('go').addEventListener('click',async()=>{
+ if(!file){st.textContent='لحظة، يجري تجهيز الملف…';await load}
+ if(!file){st.textContent='تعذر تجهيز الملف. استخدم زر التنزيل.';return}
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file]});st.textContent='تم.'}catch(e){if(e.name!=='AbortError')st.textContent='لم تكتمل المشاركة. جرّب مرة أخرى أو نزّل الملف.'}
+ }else st.textContent='هذا المتصفح لا يدعم إرفاق الملفات. افتح الرابط من جوال، أو نزّل الملف وأرفقه يدويًا.';
+});
+}
+</script>
+</body></html>
