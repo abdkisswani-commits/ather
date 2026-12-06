@@ -1,0 +1,8 @@
+.cbshare{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;margin-inline-start:12px;border-radius:999px;border:1px solid var(--accent,#2FD3B0);background:transparent;color:var(--accent,#2FD3B0);font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.cbshare:hover{background:var(--accent,#2FD3B0);color:#04140f}
+.cbshare .t{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.cbshare .t{display:none}.cbshare{padding:0 10px;margin-inline-start:6px}}
+.cbsdlg{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+.cbsbox{width:min(760px,100%);max-height:88vh;overflow:auto;background:var(--surface,#111);color:var(--fg,#fff);border:1px solid var(--line,#333);border-radius:20px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:14px}
+.cbshead{display:flex;justify-content:space-between;align-items:center;gap:12px}.cbshead b{font-size:18px}
+.cbsbody>div{display:flex;flex-direction:column}.cbsbody .panel{margin:0;box-shadow:none}
