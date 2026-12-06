@@ -54,7 +54,7 @@
     const medal=n=>n===0?'🥇':n===1?'🥈':n===2?'🥉':String(n+1);
     box.innerHTML='<div class="fx-dphead"><div><h2>الإدارات: النبض والحضور</h2><p class="small muted">النبض من سؤال «إدارتك» الاختياري في رابط نبض الأسبوع (آخر 4 أسابيع). الحضور يسجّله منسق كل إدارة من رابطه الخاص. لا يظهر نبض إدارة أجاب منها أقل من 5 موظفين.</p></div></div>'
       +(L.length?'<div class="tblw fx-dptbl"><table class="tbl"><thead><tr><th>الترتيب</th><th>الإدارة</th><th>نسبة الحضور</th><th>مؤشر النبض</th>'+WQ.map(w=>'<th>'+w[1]+'</th>').join('')+'<th>إجابات النبض</th></tr></thead><tbody>'
-        +L.map((x,i)=>'<tr><td class="n">'+(x.rate!=null||x.idx!=null?medal(i):'—')+'</td><td><b>'+esc(x.d)+'</b>'+(links[x.d]?'':' <small class="muted">بلا رابط منسق</small>')+'</td><td class="n">'+(x.rate==null?'—':Math.round(x.rate)+'%')+'</td>'+cell(x.idx)+x.q.map(cell).join('')+'<td class="n">'+x.n+(x.n&&!x.ok?' <small class="muted">(أقل من 5)</small>':'')+'</td></tr>').join('')
+        +L.map((x,i)=>'<tr><td class="n">'+(x.rate!=null||x.idx!=null?medal(i):'—')+'</td><td><b>'+esc(x.d)+'</b>'+(links[x.d]||isPortal()?'':' <small class="muted">بلا رابط منسق</small>')+'</td><td class="n">'+(x.rate==null?'—':Math.round(x.rate)+'%')+'</td>'+cell(x.idx)+x.q.map(cell).join('')+'<td class="n">'+x.n+(x.n&&!x.ok?' <small class="muted">(أقل من 5)</small>':'')+'</td></tr>').join('')
         +'</tbody></table></div>'
         +'<p class="small muted fx-dpnote">'+(nDeptAnswers?nDeptAnswers+' إجابة حدّدت إدارتها في آخر 4 أسابيع'+(hidden?'، و'+hidden+' إدارات لم تبلغ 5 إجابات بعد':'')+'.':'لم تصل إجابات تحدّد إدارتها بعد. يظهر سؤال «إدارتك» في رابط النبض تلقائياً بعد إضافة الإدارات في «الحوكمة».')+'</p>'
         :'<p class="small muted">أضف الإدارات ومنسقيها في صفحة «الحوكمة» لتظهر هنا.</p>');
