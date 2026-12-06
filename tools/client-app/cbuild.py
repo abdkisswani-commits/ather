@@ -104,7 +104,7 @@ rep('<h1>سجل الفعاليات</h1><p class="lead">كل فعالية تبد�
 # ---- client layer
 css = open(os.path.join(H, 'client.css'), encoding='utf8').read()
 js = open(os.path.join(H, 'client.js'), encoding='utf8').read()
-rep('  subscribe();\n})();\n})();\n</script>', '  subscribe();\n})();\n' + js + '\n})();\n</script>')
+rep('  subscribe();\n})();\n', '  subscribe();\n})();\n' + js + '\n')
 k = s.rindex('</body></html>'); s = s[:k] + '<style>\n' + css + '\n</style>\n' + s[k:]
 rep('<a class="brand" href="#start" style="text-decoration:none;color:inherit"><img class="lg lg-ink" alt="Culture Build"><img class="lg lg-white" alt="Culture Build"><b>منصة أثر</b>',
     '<a class="brand" href="#my" style="text-decoration:none;color:inherit"><img class="lg lg-ink" alt="Culture Build"><img class="lg lg-white" alt="Culture Build"><b>أثر</b>')
@@ -124,7 +124,13 @@ hook = "window.__PORTAL_NAME = j.portal ? j.portal.name : '';"
 if 'location.replace(\'/client/\'' not in m:
     assert hook in m
     m = m.replace(hook, "if (j.portal && !window.__CLIENT_APP) { location.replace('/client/' + (location.hash || '')); return; }\n    " + hook, 1)
-    open(os.path.join(A, 'index.html'), 'w', encoding='utf8').write(m)
+# ---- main app: pinned «رابط العميل» button in the header (copy / email / WhatsApp the client's private link)
+if 'id:\'cbShare\'' not in m:
+    sj = open(os.path.join(H, 'share.js'), encoding='utf8').read(); sc = open(os.path.join(H, 'share.css'), encoding='utf8').read()
+    mk = '  subscribe();\n})();\n})();\n</script>'; assert mk in m
+    m = m.replace(mk, '  subscribe();\n})();\n' + sj + '\n})();\n</script>', 1)
+    k = m.rindex('</body></html>'); m = m[:k] + '<style>\n' + sc + '\n</style>\n' + m[k:]
+open(os.path.join(A, 'index.html'), 'w', encoding='utf8').write(m)
 
 # ---- worker: /c/<token> opens the client app; the client may also record its approvals
 w = open(os.path.join(A, '_worker.js'), encoding='utf8').read()

@@ -64,6 +64,7 @@
     const j = await r.json().catch(() => ({}));
     const pc = j.portal && j.portal.cid;
     if ((pc || null) !== (PORTAL || null)) { LS.set('cb_portal', pc || null); if (pc) LS.set('cb_client', pc); location.reload(); return; }
+    if (j.portal && !window.__CLIENT_APP) { location.replace('/client/' + (location.hash || '')); return; }
     window.__PORTAL_NAME = j.portal ? j.portal.name : '';
     loginResolve();
   }).catch(showLogin);
