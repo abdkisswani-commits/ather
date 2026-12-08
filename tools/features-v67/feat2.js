@@ -108,6 +108,7 @@
     ['hs','ساعات موفّرة أسبوعياً لكل موظف مكتبي','McKinsey: 8.8 ساعات أسبوعياً في البحث عن المعلومات',0.5],
     ['cost','تكلفة البرنامج السنوية (ريال)','من «الخطة والميزانية» إن وُجدت',null]];
   let rCid=null, rSave=null, rSig='';
+  window.__fxRoi=v=>calc(v);
   function calc(v){
     const hc=v.hc, ann=v.sal!=null?v.sal*12:null, day=ann!=null?ann/240:null, hour=ann!=null?ann/(46*40):null, pc=x=>x==null?null:x/100;
     const ok=x=>x!=null&&isFinite(x);
