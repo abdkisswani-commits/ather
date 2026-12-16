@@ -16,6 +16,26 @@
 #cbLogin input{height:44px;border:1px solid #D5DCE3;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;text-align:center}
 #cbLogin button{height:44px;border:0;border-radius:10px;background:#0E6E5C;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 #cbLogin span{min-height:18px;color:#B42318;font-size:13px}
+
+#v-weekend .wk{display:flex;flex-direction:column;gap:20px}
+#v-weekend .wk-top{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#v-weekend .wk-k{display:flex;flex-direction:column;gap:6px}
+#v-weekend .wk-k b{font-size:1.15rem}
+#v-weekend .wk-k span{opacity:.75;font-size:.9rem;display:flex;flex-wrap:wrap;gap:6px}
+#v-weekend .wk-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(127,127,127,.35);border-radius:999px;padding:2px 10px;font-size:.8rem}
+#v-weekend .wk-chip i{width:8px;height:8px;border-radius:50%}
+#v-weekend .wk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:820px){#v-weekend .wk-grid{grid-template-columns:1fr 1fr}}
+#v-weekend .wk-pg{margin:0;border-radius:16px;overflow:hidden;border:1px solid rgba(127,127,127,.25);background:rgba(127,127,127,.06)}
+#v-weekend .wk-pg img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+#v-weekend .wk-pg figcaption{padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+#v-weekend .wk-pg figcaption span{font-size:.82rem;opacity:.7}
+#v-weekend .wk-ops ol{margin:10px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#v-weekend .wk-ops li{border-top:2px solid var(--accent,#E31B23);padding-top:8px;font-size:.92rem}
+#v-weekend .wk-ops li b{display:block;margin-bottom:4px}
+@media(max-width:820px){#v-weekend .wk-top,#v-weekend .wk-ops ol{grid-template-columns:1fr 1fr}}
+.wk-strip{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:10px 0}
+.wk-strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block}
 </style>
 <script>/* منصة أثر – طبقة التشغيل المستقل: بيانات مشتركة، ذكاء اصطناعي، Jotform، تنزيل. */
 (function () {
@@ -1313,6 +1333,7 @@ html,body,body *{letter-spacing:0!important}svg text,svg tspan{letter-spacing:0!
     <span class="ng" data-g="exec"><i>+</i>إضافات</span>
     <a href="#partners" data-tab="partners" data-g="exec"><span class="nl">شركاء أثر</span><small>جهات تشاركنا الفعاليات</small></a>
     <a href="#awards" data-tab="awards" data-g="exec"><span class="nl">جوائز بيئة العمل</span><small>جاهزية العميل لكل جائزة</small></a>
+    <a href="#weekend" data-tab="weekend" data-g="exec"><span class="nl">فسحة</span><small>ملف أسبوعي للعروض والمباريات والويكند</small></a>
     <a href="#" id="navAll">عرض كل الأقسام</a>
     <a href="#" id="navShow" title="عرض مبسّط للعميل في شرائح">▶ عرض للعميل</a>
     <a href="#" id="navGuide">كيف أستخدم المنصة؟</a>
@@ -1417,6 +1438,24 @@ html,body,body *{letter-spacing:0!important}svg text,svg tspan{letter-spacing:0!
     <div id="awBody" style="display:flex;flex-direction:column;gap:20px"></div>
   </section>
 
+
+  <section class="view" id="v-weekend" hidden>
+    <div><h1>فسحة: الملف الأسبوعي للموظفين</h1><p class="lead">مجلة رقمية من 8 صفحات تصل لموظفي الجهة كل أربعاء: عروض مختارة، وخطط ويكند جاهزة بالتوقيت والتكلفة، وأجندة المدينة يوماً بيوم، ومباريات الويكند المحلية والعالمية. تصدر بهوية العميل وشعاره، والنموذج أدناه بهوية كلتشر بلد كمثال.</p></div>
+    <div class="wk">
+      <div class="wk-top">
+        <div class="panel wk-k"><b>كل أربعاء 10 ص</b><span>واتساب · بريد · الشاشات الداخلية</span></div>
+        <div class="panel wk-k"><b>8 صفحات</b><span>صور جاهزة 1080×1350 + ملف PDF</span></div>
+        <div class="panel wk-k"><b>4 فئات</b><span><span class="wk-chip"><i style="background:#E9E9EC"></i>للجميع</span><span class="wk-chip"><i style="background:#F2B544"></i>عائلي</span><span class="wk-chip"><i style="background:#F48FB8"></i>لها</span><span class="wk-chip"><i style="background:#4AA8FF"></i>للشباب</span></span></div>
+        <div class="panel wk-k"><b>هوية العميل</b><span>الألوان والخط والشعار تتبدل لكل جهة</span></div>
+      </div>
+      <div class="wk-grid"><figure class="wk-pg"><a href="/weekend/p1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/weekend/p1.jpg" alt="الغلاف"></a><figcaption><b>01 · الغلاف</b><span>صورة المدينة، تواريخ الويكند، الجو، وأرقام العدد</span></figcaption></figure><figure class="wk-pg"><a href="/weekend/p2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/weekend/p2.jpg" alt="اختيار الأسبوع"></a><figcaption><b>02 · اختيار الأسبوع</b><span>أبرز ثلاث فعاليات بصور وقصص قصيرة</span></figcaption></figure><figure class="wk-pg"><a href="/weekend/p3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/weekend/p3.jpg" alt="محفظة العروض"></a><figcaption><b>03 · محفظة العروض</b><span>9 قسائم بخصم وطريقة استفادة وتاريخ انتهاء</span></figcaption></figure><figure class="wk-pg"><a href="/weekend/p4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/weekend/p4.jpg" alt="خطط جاهزة (1)"></a><figcaption><b>04 · خطط جاهزة (1)</b><span>ويكند العائلة وويكند المغامرة</span></figcaption></figure><figure class="wk-pg"><a href="/weekend/p5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/weekend/p5.jpg" alt="خطط جاهزة (2)"></a><figcaption><b>05 · خطط جاهزة (2)</b><span>ويكندها للموظفات وويكند الهدوء</span></figcaption></figure><figure class="wk-pg"><a href="/weekend/p6.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/weekend/p6.jpg" alt="أجندة المدينة"></a><figcaption><b>06 · أجندة المدينة</b><span>الخميس والجمعة والسبت يوماً بيوم</span></figcaption></figure><figure class="wk-pg"><a href="/weekend/p7.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/weekend/p7.jpg" alt="مباريات الويكند"></a><figcaption><b>07 · مباريات الويكند</b><span>دوري روشن والدوريات الأوروبية بتوقيت السعودية، ومباراة الأسبوع</span></figcaption></figure><figure class="wk-pg"><a href="/weekend/p8.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/weekend/p8.jpg" alt="قبل الخميس"></a><figcaption><b>08 · قبل الخميس</b><span>قائمة تخطيط، تصويت للعدد الجاي، «قريباً في جهتكم»</span></figcaption></figure></div>
+      <div class="panel wk-ops"><h2>التشغيل الأسبوعي</h2>
+        <ol><li><b>الأحد</b>جمع الفعاليات والعروض وجدول المباريات من مصادرها الرسمية، والتحقق من التواريخ والأسعار</li><li><b>الاثنين</b>بناء العدد لكل مدينة وعميل بهوية الجهة، ومراجعة جودة داخلية</li><li><b>الثلاثاء</b>اعتماد منسق الجهة</li><li><b>الأربعاء 10 ص</b>الإرسال للموظفين، وجمع ردود التصويت لتوجيه العدد التالي</li></ol>
+        <p class="pmeta">التنوع إلزامي في كل عدد: نشاط عائلي، ونشاط للموظفات، ونشاط للشباب، وخيار مجاني واحد على الأقل. العروض عامة منشورة من مصادرها وليست اتفاقيات، ولا تتكرر فعاليات تقويم أثر داخل الملف بل يُشار إليها في «قريباً في جهتكم».</p>
+        <p><a class="btn primary" href="/weekend/fusha-issue-01.pdf" target="_blank" rel="noopener">افتح العدد الأول (PDF)</a></p>
+      </div>
+    </div>
+  </section>
   <section class="view" id="v-annual" hidden>
     <div><h1>الخطة السنوية والميزانية</h1><p class="lead">يختار العميل من التقويم الفعاليات التي سينفذها، ويقدّر ميزانية كل منها، ثم يعتمد صاحب الصلاحية الخطة والميزانية، فتنتقل الفعاليات المعتمدة إلى سجل الفعاليات للتنفيذ والقياس.</p></div>
     <div id="anBody" style="display:flex;flex-direction:column;gap:20px"></div>
@@ -1785,7 +1824,7 @@ function renderTargets(){
 const CLEVELS=[['local','محلي'],['regional','إقليمي'],['intl','دولي']];
 const SECTORS=['حكومي','شبه حكومي','خاص','غير ربحي'];
 const CHANNELS=['البريد الإلكتروني','الشبكة الداخلية (إنترانت)','تطبيق داخلي للجوال','مجموعات المراسلة','الشاشات الرقمية','لقاءات القيادة','اجتماعات الإدارات','النشرة الدورية','منصات التواصل المؤسسي (Teams وغيرها)'];
-const EXEC_TABS=['cal','annual','partners','awards','events','dash','plan'];
+const EXEC_TABS=['cal','annual','partners','awards','weekend','events','dash','plan'];
 const prof=()=>(S.clients||{})[CBX.cid]||(CBX.cid==='demo'?{name:'جهة تجريبية (نموذج)'}:{});
 const signed=()=>true;
 window.__isClient=()=>{ const p=prof(); return CBX.cid==='demo'||p.kind!=='prospect'; };
@@ -1870,6 +1909,11 @@ function presSlides(){
       h('div',{class:'ppil'},...PG_PILLARS.map(x=>h('span',{style:'--c:'+x.c},x.n))),
       note(h('b',null,(tk?'الباقة المعتمدة: ':'الباقة الموصى بها: ')+tt.n+'. '),tt.inc.slice(0,2).join('، ')+'.'),
       h('p',{class:'pmeta'},'شبكة من '+PG_PILLARS.reduce((a,x)=>a+x.p.length,0)+' شريكاً محتملاً في تسعة محاور، و«محفظة أثر» يصرف منها الموظف لدى أي شريك ويكسب نقاطاً بمشاركته في فعاليات الثقافة.'))}); }
+  out.push({k:'weekend',g:'القيمة المضافة',t:'فسحة: ملف أسبوعي لموظفيكم',b:h('div',null,
+      h('div',{class:'wk-strip'},...[1,2,3,4,5,6,7,8].map(i=>h('img',{src:'/weekend/p'+i+'.jpg',alt:'',loading:'lazy'}))),
+      h('div',{class:'pgrid'},stat('كل أربعاء','يصل الموظفين قبل الويكند'),stat('8 صفحات','عروض وخطط وأجندة ومباريات'),stat('4 فئات','للعائلة وللموظفات وللشباب وللجميع')),
+      note('مجلة رقمية بهوية جهتكم: عروض مختارة بتاريخ انتهائها، وخطط ويكند جاهزة بالتوقيت والتكلفة، وتصويت أسبوعي يوجّه العدد التالي.'),
+      h('p',{class:'pmeta'},'تصل عبر واتساب والبريد والشاشات، وتعزز الانتماء وتوازن الحياة والعمل خارج الدوام.'))});
   if(typeof AW!=='undefined'){ const E=tr(awEval); if(E) out.push({k:'awards',g:'القيمة المضافة',t:'الطريق إلى جوائز أفضل بيئة عمل',b:h('div',null,
       h('div',{class:'pgrid'},...AW.map(a=>stat(AW_ST[E.st[a.k]][1],a.n))),
       note('نقيس جاهزيتكم من مؤشرات التشخيص ونقارنها بشروط كل جائزة المنشورة، ونتقدم حين تتجاوزون العتبة بهامش أمان.'),
@@ -2250,7 +2294,7 @@ function tabName(k){ if(k==='start') return startMode?(startMode==='diag'?'ال�
   if(k==='home') return 'رحلة العميل'; const a=document.querySelector('nav.tabs a[data-tab="'+k+'"]'); return a?(a.querySelector('.nl')||a).textContent.replace(/^\d+\s*/,'').trim():k; }
 window.__pgPrev=()=>{ const pv=prevTab('diag'); return pv?h('a',{class:'btn ghost',href:'#'+pv},'→ رجوع إلى '+tabName(pv)):null; };
 /* ---------- routing ---------- */
-const TABS=['start','home','onboard','study','diag','targets','gov','cal','bank','annual','partners','awards','events','dash','plan'];
+const TABS=['start','home','onboard','study','diag','targets','gov','cal','bank','annual','partners','awards','weekend','events','dash','plan'];
 function route(){ if(location.hash==='#collect'){ location.replace('#events'); setTimeout(()=>{ try{ buildCollect(); }catch(e){} const w=document.getElementById('colWrap'); if(w) w.scrollIntoView({block:'start'}); },300); return; } if(location.hash==='#comp'||location.hash.startsWith('#cp-')){ location.replace('#dash'); setTimeout(()=>{ const w=document.getElementById('cpWrap'); if(w){ w.open=true; w.scrollIntoView({block:'start'}); } },300); return; } let t=(location.hash||'#start').slice(1); if(!TABS.includes(t)) t='start'; if(PORTAL&&['start','onboard','diag','bank'].includes(t)){ location.replace('#home'); return; } document.body.classList.toggle('on-start',t==='start'); if(t==='start'){ /* keep mode until a door is chosen */ } paintMode();
   TABS.forEach(x=>{$('#v-'+x).hidden=x!==t;}); $$('nav.tabs a').forEach(a=>a.toggleAttribute('aria-current',false)); const a=$(`nav.tabs a[data-tab="${t}"]`); if(a) a.setAttribute('aria-current','page');
   if(t!=='onboard') S.newClient=false; applyGate(t); trackNav(t); pageNav(t); if(t==='events') buildCollect(); render(); window.scrollTo(0,0);}
@@ -6291,7 +6335,7 @@ render(); boot();
   /* which step each page belongs to, and a one-line "what do I do here" tip */
   const STEP={onboard:[1,'اعرف العميل'],study:[1,'اعرف العميل'],diag:[1,'اعرف العميل'],targets:[2,'حدّد الأهداف'],gov:[2,'حدّد الأهداف'],
     cal:[3,'خطّط السنة'],bank:[3,'خطّط السنة'],annual:[3,'خطّط السنة'],events:[4,'نفّذ وقِس الأثر'],dash:[4,'نفّذ وقِس الأثر'],plan:[4,'نفّذ وقِس الأثر'],
-    partners:[0,'إضافات'],awards:[0,'إضافات']};
+    partners:[0,'إضافات'],awards:[0,'إضافات'],weekend:[0,'إضافات']};
   const TIP={
     home:'هذه خريطة العميل. اضغط <strong>ابدأ</strong> على أول مرحلة لم تكتمل، وستأخذك المنصة خطوة بخطوة.',
     onboard:'اكتب بيانات العميل الأساسية وموقعه الإلكتروني ثم احفظ. المنصة تبحث عن منافسيه وتكمل الباقي.',
@@ -6306,7 +6350,8 @@ render(); boot();
     dash:'النتائج تظهر هنا تلقائياً بعد جمع البيانات، فلا تحتاج إلى إدخال شيء.',
     plan:'تابع المهام: ما المطلوب، ومن المسؤول، ومتى الموعد.',
     partners:'اطّلع على الشركاء المقترحين ومستويات الشراكة المتاحة.',
-    awards:'اعرف مدى جاهزية العميل لكل جائزة من جوائز بيئة العمل وما ينقصه.'};
+    awards:'اعرف مدى جاهزية العميل لكل جائزة من جوائز بيئة العمل وما ينقصه.',
+    weekend:'استعرض مكونات «فسحة» الثمانية وافتح العدد الأول، واعرضه على العميل كخدمة إضافية.'};
 
   function decorate(){
     const t=(location.hash||'#start').slice(1).split(/[?&]/)[0];
@@ -6390,6 +6435,7 @@ render(); boot();
     {k:'plan',  l:'خطة التنفيذ',                d:'المهام والمسؤولون والمواعيد.', w:['مهام','مهمه','مسؤول','موعد','جدول','تنفيذ'], run:()=>go('plan')},
     {k:'partners',l:'شركاء أثر',                d:'جهات تشاركنا الفعاليات ومستويات الشراكة.', w:['شريك','شركاء','رعايه','راعي'], run:()=>go('partners')},
     {k:'awards',l:'جوائز بيئة العمل',           d:'جاهزية العميل لكل جائزة وما ينقصه.', w:['جائزه','جوائز','افضل بيئه','gptw','top employer'], run:()=>go('awards')},
+    {k:'weekend',l:'فسحة: الملف الأسبوعي',      d:'عروض وخطط ويكند أسبوعية لموظفي الجهة.', w:['ويكند','ويكندك','فسحة','فسحه','مباريات','دوري','عروض','خصومات','نهايه الاسبوع','نشره اسبوعيه'], run:()=>go('weekend')},
     {k:'show',  l:'عرض المنصة على العميل',      d:'شرائح بسيطة تشرح الرحلة والقيمة.', w:['عرض','اعرض','شرائح','عرض تقديمي','قدم','اقناع'], run:()=>{ const a=$('#navShow'); if(a) a.click(); }}
   ];
   I.forEach(x=>x.n=x.w.map(norm));
@@ -6470,7 +6516,7 @@ render(); boot();
     {n:'اعرف العميل',s:'الاستقبال · الدراسة · التشخيص',tabs:[['onboard','الاستقبال'],['study','الدراسة المعيارية'],['diag','التشخيص']]},
     {n:'حدّد الأهداف',s:'المستهدفات · الحوكمة',tabs:[['targets','المؤشرات والمستهدفات'],['gov','الحوكمة']]},
     {n:'خطّط السنة',s:'التقويم · البنك · الميزانية',tabs:[['cal','التقويم السنوي'],['bank','بنك الفعاليات'],['annual','الخطة والميزانية']]},
-    {n:'نفّذ وقِس الأثر',s:'الفعاليات · اللوحات · المهام',tabs:[['events','سجل الفعاليات'],['dash','اللوحات'],['plan','خطة التنفيذ'],['partners','شركاء أثر'],['awards','جوائز بيئة العمل']]}];
+    {n:'نفّذ وقِس الأثر',s:'الفعاليات · اللوحات · المهام',tabs:[['events','سجل الفعاليات'],['dash','اللوحات'],['plan','خطة التنفيذ'],['partners','شركاء أثر'],['awards','جوائز بيئة العمل'],['weekend','فسحة']]}];
   let jKey='';
   function paintJourney(){
     const v=$('#v-home'), box=$('#journey'); if(!v||v.hidden||!box) return;
@@ -6508,7 +6554,7 @@ render(); boot();
   }
   document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a.jf-sec'); if(!a) return; e.preventDefault(); const h=$('#jfAll'); if(h) h.scrollIntoView({behavior:'smooth',block:'start'}); });
   document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('.jf a[href^="#"]:not(.jf-sec)'); if(!a) return; const k=a.getAttribute('href').slice(1);
-    if(['cal','bank','annual','events','dash','plan','partners','awards'].includes(k)) T(()=>setMode('cur')); });
+    if(['cal','bank','annual','events','dash','plan','partners','awards','weekend'].includes(k)) T(()=>setMode('cur')); });
 
   let tm=0; const tick=()=>{ if(tm) return; tm=setTimeout(()=>{ tm=0; T(buildCC); T(paintClients); T(paintJourney); },80); };
   window.addEventListener('hashchange',tick); window.addEventListener('load',tick); tick();
