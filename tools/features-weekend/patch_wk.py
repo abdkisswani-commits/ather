@@ -1,5 +1,5 @@
 import sys
-# Adds the «ويكندك» tab, view, presentation slide and search entry. Additive only.
+# Adds the «فسحة» (formerly ويكندك) tab, view, presentation slide and search entry. Additive only.
 # Usage: python3 patch_wk.py path/to/index.html  (images live in athar-app/weekend/)
 p=sys.argv[1] if len(sys.argv)>1 else 'athar-app/index.html'; s=open(p,encoding='utf8').read()
 def rep(old,new,cnt=1):
@@ -8,27 +8,27 @@ def rep(old,new,cnt=1):
 # 1 nav
 rep('''<a href="#awards" data-tab="awards" data-g="exec"><span class="nl">جوائز بيئة العمل</span><small>جاهزية العميل لكل جائزة</small></a>''',
 '''<a href="#awards" data-tab="awards" data-g="exec"><span class="nl">جوائز بيئة العمل</span><small>جاهزية العميل لكل جائزة</small></a>
-    <a href="#weekend" data-tab="weekend" data-g="exec"><span class="nl">ويكندك</span><small>ملف أسبوعي للعروض والويكند</small></a>''')
+    <a href="#weekend" data-tab="weekend" data-g="exec"><span class="nl">فسحة</span><small>ملف أسبوعي للعروض والمباريات والويكند</small></a>''')
 # 2 view
 AUD=[('للجميع','#E9E9EC'),('عائلي','#F2B544'),('لها','#F48FB8'),('للشباب','#4AA8FF')]
-comps=[('الغلاف','صورة المدينة، تواريخ الويكند، الجو، وأرقام العدد'),('اختيار الأسبوع','أبرز ثلاث فعاليات بصور وقصص قصيرة'),('محفظة العروض','9 قسائم بخصم وطريقة استفادة وتاريخ انتهاء'),('خطط جاهزة (1)','ويكند العائلة وويكند المغامرة'),('خطط جاهزة (2)','ويكندها للموظفات وويكند الهدوء'),('أجندة المدينة','الخميس والجمعة والسبت يوماً بيوم'),('قبل الخميس','قائمة تخطيط، تصويت للعدد الجاي، «قريباً في جهتكم»')]
+comps=[('الغلاف','صورة المدينة، تواريخ الويكند، الجو، وأرقام العدد'),('اختيار الأسبوع','أبرز ثلاث فعاليات بصور وقصص قصيرة'),('محفظة العروض','9 قسائم بخصم وطريقة استفادة وتاريخ انتهاء'),('خطط جاهزة (1)','ويكند العائلة وويكند المغامرة'),('خطط جاهزة (2)','ويكندها للموظفات وويكند الهدوء'),('أجندة المدينة','الخميس والجمعة والسبت يوماً بيوم'),('مباريات الويكند','دوري روشن والدوريات الأوروبية بتوقيت السعودية، ومباراة الأسبوع'),('قبل الخميس','قائمة تخطيط، تصويت للعدد الجاي، «قريباً في جهتكم»')]
 cards=''.join(f'<figure class="wk-pg"><a href="/weekend/p{i+1}.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/weekend/p{i+1}.jpg" alt="{t}"></a><figcaption><b>{i+1:02d} · {t}</b><span>{d}</span></figcaption></figure>' for i,(t,d) in enumerate(comps))
 aud=''.join(f'<span class="wk-chip"><i style="background:{c}"></i>{a}</span>' for a,c in AUD)
 view=f'''
   <section class="view" id="v-weekend" hidden>
-    <div><h1>ويكندك: الملف الأسبوعي للموظفين</h1><p class="lead">مجلة رقمية من 7 صفحات تصل لموظفي الجهة كل أربعاء: عروض مختارة، وخطط ويكند جاهزة بالتوقيت والتكلفة، وأجندة المدينة يوماً بيوم. تصدر بهوية العميل وشعاره، والنموذج أدناه بهوية كلتشر بلد كمثال.</p></div>
+    <div><h1>فسحة: الملف الأسبوعي للموظفين</h1><p class="lead">مجلة رقمية من 8 صفحات تصل لموظفي الجهة كل أربعاء: عروض مختارة، وخطط ويكند جاهزة بالتوقيت والتكلفة، وأجندة المدينة يوماً بيوم، ومباريات الويكند المحلية والعالمية. تصدر بهوية العميل وشعاره، والنموذج أدناه بهوية كلتشر بلد كمثال.</p></div>
     <div class="wk">
       <div class="wk-top">
         <div class="panel wk-k"><b>كل أربعاء 10 ص</b><span>واتساب · بريد · الشاشات الداخلية</span></div>
-        <div class="panel wk-k"><b>7 صفحات</b><span>صور جاهزة 1080×1350 + ملف PDF</span></div>
+        <div class="panel wk-k"><b>8 صفحات</b><span>صور جاهزة 1080×1350 + ملف PDF</span></div>
         <div class="panel wk-k"><b>4 فئات</b><span>{aud}</span></div>
         <div class="panel wk-k"><b>هوية العميل</b><span>الألوان والخط والشعار تتبدل لكل جهة</span></div>
       </div>
       <div class="wk-grid">{cards}</div>
       <div class="panel wk-ops"><h2>التشغيل الأسبوعي</h2>
-        <ol><li><b>الأحد</b>جمع الفعاليات والعروض من مصادرها الرسمية، والتحقق من التواريخ والأسعار</li><li><b>الاثنين</b>بناء العدد لكل مدينة وعميل بهوية الجهة، ومراجعة جودة داخلية</li><li><b>الثلاثاء</b>اعتماد منسق الجهة</li><li><b>الأربعاء 10 ص</b>الإرسال للموظفين، وجمع ردود التصويت لتوجيه العدد التالي</li></ol>
+        <ol><li><b>الأحد</b>جمع الفعاليات والعروض وجدول المباريات من مصادرها الرسمية، والتحقق من التواريخ والأسعار</li><li><b>الاثنين</b>بناء العدد لكل مدينة وعميل بهوية الجهة، ومراجعة جودة داخلية</li><li><b>الثلاثاء</b>اعتماد منسق الجهة</li><li><b>الأربعاء 10 ص</b>الإرسال للموظفين، وجمع ردود التصويت لتوجيه العدد التالي</li></ol>
         <p class="pmeta">التنوع إلزامي في كل عدد: نشاط عائلي، ونشاط للموظفات، ونشاط للشباب، وخيار مجاني واحد على الأقل. العروض عامة منشورة من مصادرها وليست اتفاقيات، ولا تتكرر فعاليات تقويم أثر داخل الملف بل يُشار إليها في «قريباً في جهتكم».</p>
-        <p><a class="btn primary" href="/weekend/weekendak-issue-01.pdf" target="_blank" rel="noopener">افتح العدد الأول (PDF)</a></p>
+        <p><a class="btn primary" href="/weekend/fusha-issue-01.pdf" target="_blank" rel="noopener">افتح العدد الأول (PDF)</a></p>
       </div>
     </div>
   </section>
@@ -52,7 +52,7 @@ css='''
 #v-weekend .wk-ops li{border-top:2px solid var(--accent,#E31B23);padding-top:8px;font-size:.92rem}
 #v-weekend .wk-ops li b{display:block;margin-bottom:4px}
 @media(max-width:820px){#v-weekend .wk-top,#v-weekend .wk-ops ol{grid-template-columns:1fr 1fr}}
-.wk-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:10px 0}
+.wk-strip{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:10px 0}
 .wk-strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;display:block}
 '''
 i=s.find('</style>'); assert i>0; s=s[:i]+css+s[i:]
@@ -61,18 +61,18 @@ rep("const EXEC_TABS=['cal','annual','partners','awards','events','dash','plan']
 rep("const TABS=['start','home','onboard','study','diag','targets','gov','cal','bank','annual','partners','awards','events','dash','plan'];","const TABS=['start','home','onboard','study','diag','targets','gov','cal','bank','annual','partners','awards','weekend','events','dash','plan'];")
 # 4 step map + tip
 rep("partners:[0,'إضافات'],awards:[0,'إضافات']};","partners:[0,'إضافات'],awards:[0,'إضافات'],weekend:[0,'إضافات']};")
-rep("awards:'اعرف مدى جاهزية العميل لكل جائزة من جوائز بيئة العمل وما ينقصه.'};","awards:'اعرف مدى جاهزية العميل لكل جائزة من جوائز بيئة العمل وما ينقصه.',\n    weekend:'استعرض مكونات «ويكندك» السبعة وافتح العدد الأول، واعرضه على العميل كخدمة إضافية.'};")
+rep("awards:'اعرف مدى جاهزية العميل لكل جائزة من جوائز بيئة العمل وما ينقصه.'};","awards:'اعرف مدى جاهزية العميل لكل جائزة من جوائز بيئة العمل وما ينقصه.',\n    weekend:'استعرض مكونات «فسحة» الثمانية وافتح العدد الأول، واعرضه على العميل كخدمة إضافية.'};")
 # 5 search
-rep("run:()=>go('awards')},","run:()=>go('awards')},\n    {k:'weekend',l:'ويكندك: الملف الأسبوعي',      d:'عروض وخطط ويكند أسبوعية لموظفي الجهة.', w:['ويكند','ويكندك','عروض','خصومات','نهايه الاسبوع','نشره اسبوعيه'], run:()=>go('weekend')},")
+rep("run:()=>go('awards')},","run:()=>go('awards')},\n    {k:'weekend',l:'فسحة: الملف الأسبوعي',      d:'عروض وخطط ويكند أسبوعية لموظفي الجهة.', w:['ويكند','ويكندك','فسحة','فسحه','مباريات','دوري','عروض','خصومات','نهايه الاسبوع','نشره اسبوعيه'], run:()=>go('weekend')},")
 # 6 journey
-rep("['partners','شركاء أثر'],['awards','جوائز بيئة العمل']]}];","['partners','شركاء أثر'],['awards','جوائز بيئة العمل'],['weekend','ويكندك']]}];")
+rep("['partners','شركاء أثر'],['awards','جوائز بيئة العمل']]}];","['partners','شركاء أثر'],['awards','جوائز بيئة العمل'],['weekend','فسحة']]}];")
 # 7
 rep("if(['cal','bank','annual','events','dash','plan','partners','awards'].includes(k))","if(['cal','bank','annual','events','dash','plan','partners','awards','weekend'].includes(k))")
 # 8 presentation slide
 old="  if(typeof AW!=='undefined'){ const E=tr(awEval); if(E) out.push({k:'awards'"
-new='''  out.push({k:'weekend',g:'القيمة المضافة',t:'ويكندك: ملف أسبوعي لموظفيكم',b:h('div',null,
-      h('div',{class:'wk-strip'},...[1,2,3,4,5,6,7].map(i=>h('img',{src:'/weekend/p'+i+'.jpg',alt:'',loading:'lazy'}))),
-      h('div',{class:'pgrid'},stat('كل أربعاء','يصل الموظفين قبل الويكند'),stat('7 صفحات','عروض وخطط وأجندة المدينة'),stat('4 فئات','للعائلة وللموظفات وللشباب وللجميع')),
+new='''  out.push({k:'weekend',g:'القيمة المضافة',t:'فسحة: ملف أسبوعي لموظفيكم',b:h('div',null,
+      h('div',{class:'wk-strip'},...[1,2,3,4,5,6,7,8].map(i=>h('img',{src:'/weekend/p'+i+'.jpg',alt:'',loading:'lazy'}))),
+      h('div',{class:'pgrid'},stat('كل أربعاء','يصل الموظفين قبل الويكند'),stat('8 صفحات','عروض وخطط وأجندة ومباريات'),stat('4 فئات','للعائلة وللموظفات وللشباب وللجميع')),
       note('مجلة رقمية بهوية جهتكم: عروض مختارة بتاريخ انتهائها، وخطط ويكند جاهزة بالتوقيت والتكلفة، وتصويت أسبوعي يوجّه العدد التالي.'),
       h('p',{class:'pmeta'},'تصل عبر واتساب والبريد والشاشات، وتعزز الانتماء وتوازن الحياة والعمل خارج الدوام.'))});
 '''+old
