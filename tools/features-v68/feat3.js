@@ -96,7 +96,7 @@
         const M=[]; for(const id of peers) M.push(await metricsOf(id));
         const own=await metricsOf(cid), avg=k=>{ const x=M.map(m=>m[k]).filter(z=>z!=null); return {n:x.length,v:x.length>=3?mean(x):null}; };
         B={sector:sec,peers:peers.length,pulse:{own:own.pulse,...avg('pulse')},att:{own:own.att,...avg('att')}};
-        bCache={cid,B}; bAt=now();
+        if(sec){ bCache={cid,B}; bAt=now(); }
         const pub={sector:sec,pulse:B.pulse.v!=null?{own:B.pulse.own,v:B.pulse.v,n:B.pulse.n}:null,att:B.att.v!=null?{own:B.att.own,v:B.att.v,n:B.att.n}:null};
         const old=await doc(P(cid)+'config/bench'); const rd=x=>x==null?null:Math.round(x);
         const k=o=>JSON.stringify([o.sector,o.pulse&&[rd(o.pulse.own),rd(o.pulse.v),o.pulse.n],o.att&&[rd(o.att.own),rd(o.att.v),o.att.n]]);
