@@ -1,0 +1,30 @@
+/* v72 هامش ربح العقد */
+.fx-mg .fx-wphead,.fx-mgr .fx-wphead{align-items:flex-start}
+.fx-mgk{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+.fx-mgk .fx-tile{flex:1 1 170px;min-width:150px}
+.fx-mgk .fx-tile.big b{font-size:28px}
+.fx-mgk .fx-tile.ok b{color:var(--ok)}
+.fx-mgk .fx-tile.warn b,.fx-mgk .fx-tile.mid b{color:var(--warn)}
+.fx-mgk .fx-tile.bad b,.fx-mgk .fx-tile.low b{color:var(--bad)}
+.fx-mgr .fx-mgk{flex:0 0 auto}
+.fx-mgr .fx-mgk .fx-tile{flex:0 0 190px}
+.fx-ins.bad{background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.fx-mgmiss{color:var(--warn);margin:8px 0 0}
+.fx-mgd{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.fx-mgd>summary{cursor:pointer;padding:12px 0;font-weight:600;list-style-position:inside}
+.fx-mgd[open]{padding-bottom:14px}
+.fx-mgf{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fx-mgtw{overflow-x:auto}
+.fx-mgt td small{display:block;font-size:12px;margin-top:2px}
+.fx-mgt td.num{white-space:nowrap}
+.fx-mgt input{width:100%;min-width:90px;max-width:150px;height:var(--ctl-h-sm,36px);box-sizing:border-box}
+.fx-mgo{list-style:none;margin:0 0 10px;padding:0}
+.fx-mgo li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.fx-mgo li span{flex:1}
+.fx-mgo:empty{display:none}
+.fx-mgof{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;align-items:end;gap:12px}
+.fx-mgfoot{margin:12px 0 0}
+.fx-mgc{display:block;font-size:12px;color:var(--ok);margin-top:4px}
+.fx-mgc.warn{color:var(--warn)}
+.fx-mgc.bad{color:var(--bad)}
+@media (max-width:640px){.fx-mgof{grid-template-columns:1fr}.fx-mgr .fx-mgk .fx-tile{flex:1 1 140px}}
