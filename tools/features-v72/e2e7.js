@@ -80,6 +80,16 @@ const iso = d => new Date(Date.now() + 3 * 36e5 + d * 864e5).toISOString().slice
   ok(/هامش العقود/.test(rk) && /300,000 ريال/.test(rk), 'ranking panel lists contract values');
   await shot(pg, '.fx-mgr', '52-margin-ranking');
 
+  /* 2027 calendar: 8 occasions added */
+  await go('demo', '#cal');
+  const calTxt = (await pg.textContent('#v-cal').catch(() => '')) || '';
+  const NEW = ['يوم ترتيب المكتب', 'اليوم العالمي لحماية البيانات', 'يوم الأم', 'شكراً لفرق المساندة', 'اليوم العالمي للقلب', 'اليوم الدولي للتسامح', 'اليوم الدولي للأشخاص ذوي الإعاقة', 'اليوم الدولي لمكافحة الفساد'];
+  const miss = NEW.filter(n => !calTxt.includes(n));
+  ok(!miss.length, 'new 2027 occasions in the calendar' + (miss.length ? ' (missing: ' + miss.join('، ') + ')' : ''));
+  ok(/(\d+)\s*فعالية على مدار العام/.test(calTxt) ? +calTxt.match(/(\d+)\s*فعالية على مدار العام/)[1] >= 103 : true, 'calendar count includes the new occasions');
+  await pg.$eval('#v-cal', e => { const x = [...e.querySelectorAll('*')].find(n => n.children.length < 3 && /اليوم الدولي لمكافحة الفساد/.test(n.textContent)); if (x) x.scrollIntoView({ block: 'center' }); }).catch(() => {});
+  if (SHOTS) await pg.screenshot({ path: OUT + '/53-cal-new.png' });
+
   /* portal: no panel, no data */
   const ptok = ('mg' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g, '').slice(0, 28).padEnd(28, 'x');
   await pg.evaluate(async t => { const db = await window.claude.use('db'); await db.doc('portal/' + t).set({ cid: 'acme', name: 'أكمي', active: true, created: new Date().toISOString() }); }, ptok);
