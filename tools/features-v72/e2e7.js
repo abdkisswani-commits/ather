@@ -87,8 +87,18 @@ const iso = d => new Date(Date.now() + 3 * 36e5 + d * 864e5).toISOString().slice
   const miss = NEW.filter(n => !calTxt.includes(n));
   ok(!miss.length, 'new 2027 occasions in the calendar' + (miss.length ? ' (missing: ' + miss.join('، ') + ')' : ''));
   ok(/(\d+)\s*فعالية على مدار العام/.test(calTxt) ? +calTxt.match(/(\d+)\s*فعالية على مدار العام/)[1] >= 103 : true, 'calendar count includes the new occasions');
+  { const L = ['يوم في مهرجان الملك عبدالعزيز للإبل', 'أناقة الكأس', 'محطة الصيانة', 'رحلة معرض الرياض الدولي للكتاب'];
+    const m2 = L.filter(n => !calTxt.includes(n));
+    ok(!m2.length, 'local 2027 events in the calendar' + (m2.length ? ' (missing: ' + m2.join('، ') + ')' : ''));
+    const cm = calTxt.match(/إلى السجل \((\d+)\)/); const cnt = cm ? +cm[1] : 0;
+    ok(cnt >= 107, 'calendar count includes local events (' + cnt + ')');
+    const mar = await pg.evaluate(() => { const s = document.documentElement.innerHTML; return /2027-02-06',n:'«تحدي الشركات»/.test(s) || /6 فبراير 2027 \(وكالة الأنباء السعودية\)/.test(document.body.textContent); });
+    ok(mar, 'marathon team run moved to the announced race date');
+  }
   await pg.$eval('#v-cal', e => { const x = [...e.querySelectorAll('*')].find(n => n.children.length < 3 && /اليوم الدولي لمكافحة الفساد/.test(n.textContent)); if (x) x.scrollIntoView({ block: 'center' }); }).catch(() => {});
   if (SHOTS) await pg.screenshot({ path: OUT + '/53-cal-new.png' });
+  await pg.$eval('#v-cal', e => { const x = [...e.querySelectorAll('*')].find(n => n.children.length < 3 && /أناقة الكأس/.test(n.textContent)); if (x) x.scrollIntoView({ block: 'center' }); }).catch(() => {});
+  if (SHOTS) await pg.screenshot({ path: OUT + '/54-cal-local.png' });
 
   /* portal: no panel, no data */
   const ptok = ('mg' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g, '').slice(0, 28).padEnd(28, 'x');
