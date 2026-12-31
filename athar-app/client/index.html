@@ -715,6 +715,16 @@ body.portal .clientbar,body.portal #navAll,body.portal nav.tabs a[data-tab="onbo
 .bkrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 body.portal nav.tabs a[data-tab="bank"]{display:none!important}
 @media (max-width:600px){.bkgrid{grid-template-columns:1fr}}
+/* 300 years since the founding of the Saudi state */
+.y3sec{border-color:#a8843f;background:linear-gradient(180deg,rgba(168,132,63,.11),transparent 70%)}
+.y3sec .sprow b,.y3c .spd{color:#8a6a2c}
+.chip.y3k{background:rgba(168,132,63,.14);color:#7a5c22;border-color:rgba(168,132,63,.4)}
+.y3grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.y3r{border:1px solid rgba(168,132,63,.35);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.y3r>b{color:#8a6a2c}.y3r ul{margin:4px 0 0;padding-inline-start:18px}.y3r li{margin:2px 0}
+@media (max-width:820px){.y3grid{grid-template-columns:1fr}}
+:root[data-theme=dark] .y3sec .sprow b,:root[data-theme=dark] .y3c .spd,:root[data-theme=dark] .chip.y3k,:root[data-theme=dark] .y3r>b{color:#e2c27e}
+@media (prefers-color-scheme:dark){.y3sec .sprow b,.y3c .spd,.chip.y3k,.y3r>b{color:#e2c27e}}
 /* Saudi Year of Water 2027 */
 .wysec{border-color:#1f7fbf;background:linear-gradient(180deg,rgba(31,127,191,.09),transparent 70%)}
 .wysec .sprow b,.wyc .spd{color:#1a6fa8}
@@ -2384,7 +2394,7 @@ const CAL=[
 {d:'2027-02-18',n:'تحليل استبانة الثقافة وعرض النتائج',s:'f',k:'q',ty:'لقاء قيادي',ax:'المصداقية',lv:5,
  idea:'«قلناها وسمعناها»: تُعرض النتائج كما هي، وتختار كل إدارة إجراءً واحداً تلتزم به وتعلنه.',
  ai:['تحليل الإجابات المفتوحة وتصنيف المشاعر والموضوعات','لوحة نتائج لكل إدارة مع مقارنة بالجهة','صياغة رسالة الرئيس بالنتائج بلغة واضحة وصادقة']},
-{d:'2027-02-22',n:'يوم التأسيس',s:'n',k:'z',ty:'مناسبة وطنية أو دينية',ax:'العلاقات',lv:4,her:1,
+{d:'2027-02-22',n:'يوم التأسيس',s:'n',k:'z',ty:'مناسبة وطنية أو دينية',ax:'العلاقات',lv:4,her:1,y3:1,
  idea:'يوافق ليلة القرقيعان تقريباً هذا العام: «سوق الدرعية» داخل المكتب بأركان للحرف والسدو والخط، وعرضة قصيرة، وزيّ تأسيس اختياري، ومسار قصصي عن مراحل الدولة.',
  ai:['«راوي التأسيس»: مساعد محادثة يجيب عن تاريخ الدولة السعودية الأولى بأسلوب الحكواتي ومن مصادر موثوقة','صورة شخصية للموظف بزي التأسيس تولّد بموافقته','لعبة «من أنا؟» عن رموز التأسيس مع تلميحات ذكية'],food:'قرصان، مرقوق، كليجا، قهوة بالهيل والزعفران'},
 {d:'2027-02-22',ap:1,n:'القرقيعان (منتصف رمضان)',s:'n',k:'z',ty:'فعالية داخلية',ax:'العلاقات',lv:3,her:1,
@@ -2406,7 +2416,7 @@ const CAL=[
 {d:'2027-03-09',ap:1,n:'عيد الفطر: بطاقات ومعايدة وهدايا',s:'f',k:'z',ty:'مناسبة وطنية أو دينية',ax:'العلاقات',lv:4,her:1,
  idea:'معايدة بعد الإجازة بطابع «العيدية»: ظرف عيدية رمزي لكل موظف فيه رسالة من زميل بالقرعة، وركن تصوير بخلفية حارة نجدية.',
  ai:['بطاقة عيد شخصية بصورة الموظف بأسلوب فني سعودي','قرعة «سرّ العيد» بمطابقة ذكية بين الزملاء من إدارات مختلفة','ترجمة رسالة المعايدة نصياً للموظفين غير العرب'],food:'كليجا، معمول، قهوة وتمر، حلوى العيد'},
-{d:'2027-03-11',n:'يوم العلم',s:'n',k:'z',ty:'مناسبة وطنية أو دينية',ax:'المصداقية',lv:3,her:1,
+{d:'2027-03-11',n:'يوم العلم',s:'n',k:'z',ty:'مناسبة وطنية أو دينية',ax:'المصداقية',lv:3,her:1,y3:1,
  idea:'«ما تعنيه الراية لي»: جدار رسائل قصيرة، ومعلومة يومية عن رمزية العلم وأحكام رفعه.',
  ai:['تحدٍّ معرفي عن تاريخ العلم ورموزه بأسئلة مولّدة','فسيفساء العلم من صور الموظفين تُركّب آلياً','تلخيص رسائل الموظفين في بطاقة جماعية']},
 {d:'2027-03-19',n:'اليوم العالمي للنوم',s:'f',k:'z',ty:'يوم عالمي',ax:'بيئة العمل',lv:4,
@@ -2490,7 +2500,7 @@ const CAL=[
 {d:'2027-09-05',ap:1,n:'ذكرى البيعة',s:'f',k:'z',ty:'مناسبة وطنية أو دينية',ax:'المصداقية',lv:3,
  idea:'رسالة قيادية عن الإنجازات الوطنية خلال العام وصلتها بإنجازات الجهة.',
  ai:['خط زمني تفاعلي لإنجازات وطنية موثّقة','ربط آلي بين مستهدفات الرؤية ومشاريع الجهة','بطاقة تهنئة رسمية بهوية الجهة']},
-{d:'2027-09-23',n:'اليوم الوطني',s:'f',k:'z',ty:'مناسبة وطنية أو دينية',ax:'العلاقات',lv:4,her:1,
+{d:'2027-09-23',y3:1,n:'اليوم الوطني',s:'f',k:'z',ty:'مناسبة وطنية أو دينية',ax:'العلاقات',lv:4,her:1,
  idea:'«رحلة 13 منطقة»: كل إدارة تمثّل منطقة بزيّها وفنها الشعبي وطبقها، وجواز سفر يُختم في كل ركن، ومن يكمل الختم يدخل السحب.',
  ai:['جواز سفر رقمي يُختم بمسح رمز في كل ركن','«اسأل المنطقة»: مساعد يجيب عن تاريخ كل منطقة ولهجتها وأطباقها','فيلم ختامي مولّد من صور اليوم وأصوات الموظفين'],food:'كبسة، مطازيز، حنيني، معصوب، سمك حريد مشوي، عريكة'},
 // ---- October
@@ -2858,7 +2868,7 @@ const CAL=[
  plan:{goal:'نشاط سريع منخفض التكلفة يكسر الجمود ويعلّم التجربة والتعلم من الخطأ.',aud:'كل الموظفين في اجتماع عام أو حسب المبنى.',
   ph:[['قبل التحدي',['تجهيز الأدوات','تكوين الفرق بالقرعة']],['التحدي',['18 دقيقة بناء','القياس والنقاش 15 دقيقة']],['بعد التحدي',['نشر الصور والدروس']]],
   kpi:['نسبة المشاركة من الحضور: 80% فأكثر','رضا المشاركين: 4.3 من 5 فأكثر'],team:'التواصل الداخلي (القائد).',eval:'الحجم 1 · التكلفة 1 · الأثر 2'}}
-,{d:'2027-08-19',n:'رحلة البحث عن الكنز في الدرعية',s:'n',k:'z',ty:'بناء فريق',ax:'العلاقات',lv:3,her:1,tb:1,
+,{d:'2027-08-19',y3:1,n:'رحلة البحث عن الكنز في الدرعية',s:'n',k:'z',ty:'بناء فريق',ax:'العلاقات',lv:3,her:1,tb:1,
  note:'مساء الخميس بعد انكسار الحر، في حي الطريف وطريق البجيري بالدرعية، أو في البلد بجدة لفروع الغربية. مدة الرحلة ثلاث ساعات بفرق مختلطة.',
  idea:'«على خطى التأسيس». تتبع كل فرقة مختلطة خريطة ومحطات تتطلب حل لغز عن تاريخ الدولة السعودية الأولى، والتقاط صورة جماعية في مكان محدد، ومهمة تعاون مثل بناء شعار الجهة من مواد المكان. تنتهي الرحلة بعشاء جماعي في أحد مطاعم البجيري المطلة.',
  ai:['تطبيق رحلة على الجوال يكشف المحطة التالية عند حل اللغز','ألغاز تاريخية يولّدها الذكاء الاصطناعي ويراجعها مرشد معتمد','فيلم قصير لكل فريق من صوره ومقاطعه'],
@@ -2974,10 +2984,54 @@ const CAL=[
  note:'موعد 2027 لم يُعلن بعد. أقيمت نسخة 2026 من 10 إلى 19 ديسمبر في جامعة الملك سعود (هيئة الأدب والنشر والترجمة)، ويُثبَّت التاريخ عند الإعلان.',
  idea:'«كتاب على حساب الجهة»: زيارة جماعية للمعرض بقسيمة لكل موظف يختار بها كتاباً واحداً، ثم يوضع الكتاب على «رف الفريق» في المكتب بعد قراءته ليستعيره الزملاء، ويكتب صاحبه سطرين عن سبب اختياره. يكمل نادي القراءة في اليوم العالمي للكتاب.',
  ai:['ترشيحات كتب لكل موظف حسب اهتماماته وطبيعة عمله','خريطة أجنحة المعرض حسب ما اختاره الفريق لتوفير الوقت','فهرس رقمي لرف الفريق يعرض من استعار كل كتاب وما كُتب عنه']}
+,{d:'2027-02-18',get n(){return calTpl('إطلاق «عام 300» في {ع}: التوحيد والعدل');},s:'n',k:'t',ty:'حملة',ax:'المصداقية',lv:4,her:1,y3:1,
+ note:'الاحتفال الرسمي بمرور 300 عام على تأسيس الدولة السعودية يبدأ في يوم التأسيس 22 فبراير 2027 ويستمر حتى نهاية العام (واس، 30 ديسمبر 2026). الإطلاق الداخلي يسبقه بأيام لأن 22 فبراير يقع في منتصف رمضان.',
+ idea:'رسالة من رأس الجهة تربط ركيزتي الاحتفال «التوحيد والعدل» بقيم الجهة وطريقة عملها، ثم كشف «جدار 300» في المدخل: خط زمني من 1727 إلى 2027 تضاف إليه لوحة كل شهر من محطات البرنامج. ينشر معه تقويم البرنامج كاملاً بإيقاعاته الثلاثة: اليومي والأسبوعي والشهري.',
+ ai:['صياغة رسالة القائد بنبرة الجهة وربطها بقيمها المكتوبة','تصميم لوحات «جدار 300» الشهرية بألوان الهوية الرسمية دون تعديل الشعار','تقويم البرنامج في بطاقة واحدة لكل موظف حسب موقعه وفريقه']}
+,{d:'2027-02-22',n:'«يوم من 313»: بطاقة 300 اليومية',s:'n',k:'z',ty:'رسالة يومية',ax:'العلاقات',lv:3,her:1,y3:1,
+ note:'يومياً من 22 فبراير إلى 31 ديسمبر 2027، أي 313 يوماً. كل معلومة تاريخية تؤخذ من مصدر رسمي (دارة الملك عبدالعزيز، واس، موقع الاحتفالية) وتراجع قبل النشر.',
+ idea:'بطاقة قصيرة كل يوم عمل على الشاشات وقنوات الجهة، تحمل عدّاد «اليوم 45 من 313» وموضوعاً ثابتاً لكل يوم: الأحد مكان من المملكة، والاثنين حدث أو شخصية من تاريخ الدولة، والثلاثاء مفردة من لهجات المناطق، والأربعاء قيمة التوحيد أو العدل في موقف من العمل، والخميس صورة قديمة من أرشيف أسر الموظفين بموافقتهم.',
+ ai:['كتابة مسودات البطاقات من المصادر الرسمية مع ذكر المصدر في كل بطاقة','جدولة البطاقات على وضع الشاشات وقنوات الجهة تلقائياً','تتبع أكثر البطاقات قراءة وتفاعلاً لتوجيه مواضيع الأسابيع التالية']}
+,{d:'2027-02-28',n:'«أسبوع 300»: سؤال الأحد وخميس التأسيس',s:'n',k:'z',ty:'تحدٍّ ممتد',ax:'التحفيز',lv:3,her:1,y3:1,
+ note:'أسبوعياً من الأحد 28 فبراير حتى نهاية ديسمبر 2027. التصفيات تنتهي بـ«مسابقة 300 الكبرى» في نوفمبر.',
+ idea:'لمستان كل أسبوع. صباح الأحد سؤال واحد عن تاريخ الدولة يجيب عنه الموظفون من رابط الاختبار، ويُعلن صاحب أعلى رصيد كل شهر. ويوم الخميس لمسة تراث خفيفة: قهوة سعودية وتمر عند الاستقبال، أو زي سعودي اختياري، أو «كلمة الأسبوع» من لهجة إحدى المناطق.',
+ ai:['بنك أسئلة متدرج الصعوبة من مصادر رسمية لا يتكرر فيه سؤال','لوحة رصيد للأفراد والإدارات تتحدث بعد كل سؤال','اقتراح لمسة الخميس المناسبة للموسم والطقس وطبيعة كل موقع']}
+,{d:'2027-03-17',n:'«ذاكرة الأجداد»: صوت وصورة',s:'n',k:'z',ty:'حملة',ax:'العلاقات',lv:4,her:1,fam:1,y3:1,
+ note:'المحطة الشهرية لشهر مارس في برنامج 300 عام، بعد عيد الفطر.',
+ idea:'يسجّل كل موظف دقيقة واحدة لأحد كبار أسرته يروي فيها ذكرى عن بلدته أو عمله أو عادات زمانه، ومعها صورة قديمة إن وجدت. تُجمع التسجيلات في ألبوم «ذاكرة الجهة» يُعرض في المكتب ويُختار منه للبطاقة اليومية، ويكتب الموظف أين ولد جده على خريطة الجهة.',
+ ai:['تفريغ التسجيلات نصاً وتصحيح أسماء الأماكن','ترميم الصور القديمة وتلوينها بموافقة صاحبها','خريطة تفاعلية بأماكن أجداد الموظفين ومناطقهم']}
+,{d:'2027-04-14',n:'«مجلس 300»: لقاء مع مؤرخ',s:'n',k:'z',ty:'لقاء',ax:'الاحترام',lv:3,her:1,y3:1,
+ note:'المحطة الشهرية لشهر أبريل. يُدعى متحدث من دارة الملك عبدالعزيز أو من أقسام التاريخ في الجامعات السعودية.',
+ idea:'جلسة مجلس بالقهوة والتمر يحكي فيها مؤرخ قصة تأسيس الدولة على يد الإمام محمد بن سعود عام 1727 في الدرعية، وكيف بقيت ركيزتا التوحيد والعدل. يطرح الموظفون أسئلتهم مسبقاً، وتُسجّل الجلسة لمن في الفروع والمواقع الميدانية.',
+ ai:['جمع أسئلة الموظفين مسبقاً وتصنيفها للمتحدث','مقاطع قصيرة من الجلسة بعناوين للنشر الداخلي','ملخص في صفحة واحدة يضاف إلى «جدار 300»']}
+,{d:'2027-05-26',get n(){return calTpl('«خط الزمن الحي»: 300 عام في ممرات {ع}');},s:'n',k:'z',ty:'بناء فريق',ax:'العلاقات',lv:4,tb:1,y3:1,
+ note:'المحطة الشهرية لشهر مايو، بعد عيد الأضحى.',
+ idea:'تتبنى كل إدارة حقبة من تاريخ الدولة وتصمم لها محطة في ممرات المبنى: صورة، وحدث، ومعلومة، وسؤال للزائر. يتجول الموظفون في المسار كاملاً ويجمعون ختماً من كل محطة، وتفوز المحطة الأوضح والأجمل بتصويت الزملاء.',
+ ai:['توزيع الحقب على الإدارات وتدقيق معلومات كل محطة من المصادر الرسمية','لوحات المحطات بقالب موحد بألوان الهوية','بطاقة ختم رقمية تحسب من أكمل المسار']}
+,{d:'2027-06-16',n:'«عمارة نجد بأيدينا»',s:'n',k:'z',ty:'بناء فريق',ax:'التحفيز',lv:3,her:1,tb:1,y3:1,
+ note:'المحطة الشهرية لشهر يونيو، قبل إجازة الصيف.',
+ idea:'فرق مختلطة تبني في ساعتين مجسماً مستلهماً من العمارة النجدية في الدرعية (المثلثات، والشرفات، والأبواب الخشبية) بمواد بسيطة. يقدّم كل فريق مجسمه في دقيقة، ويُعرض الفائز في المدخل حتى نهاية العام.',
+ ai:['بطاقات مرجعية بعناصر العمارة النجدية وأسمائها','تقدير المواد اللازمة لكل فريق حسب العدد','صورة رقمية للمجسم في موقع حقيقي من الدرعية']}
+,{d:'2027-07-14',n:'«أسرة 300»: مسابقة أبناء الموظفين',s:'n',k:'z',ty:'مسابقة',ax:'العلاقات',lv:3,fam:1,y3:1,
+ note:'المحطة الشهرية لشهر يوليو، في إجازة الصيف.',
+ idea:'يرسم أبناء الموظفين أو يكتبون أو يصورون «بلادي بعد 300 عام» في ثلاث فئات عمرية. تُعرض الأعمال في معرض صغير بالمكتب، ويُكرّم الفائزون مع أسرهم، وتطبع أجمل الرسومات على بطاقات الجهة لبقية العام.',
+ ai:['استقبال الأعمال وتصنيفها حسب الفئة العمرية','تحويل الرسومات إلى بطاقات وخلفيات بموافقة الأسرة','شهادة مشاركة باسم كل طفل']}
+,{d:'2027-10-13',n:'«أسبوع العدل» في بيئة العمل',s:'n',k:'z',ty:'حملة',ax:'المصداقية',lv:4,y3:1,
+ note:'المحطة الشهرية لشهر أكتوبر. تترجم الركيزة الثانية من شعار الاحتفال إلى ممارسة داخل الجهة.',
+ idea:'أسبوع تشرح فيه الموارد البشرية بلغة بسيطة كيف يجري التقييم والترقية والحوافز، مع جلسة أسئلة مفتوحة، وترشيحات من الزملاء لـ«صاحب الإنصاف» الذي يعامل الجميع بعدل. يُختم بإعلان تحسين واحد في إجراء يراه الموظفون غير واضح.',
+ ai:['تبسيط سياسات التقييم والترقية في صفحة واحدة','جمع الأسئلة دون أسماء وتصنيفها','تحليل ما يكرره الموظفون لاختيار الإجراء الذي يُحسّن']}
+,{d:'2027-11-25',n:'«مسابقة 300 الكبرى»',s:'n',k:'z',ty:'مسابقة',ax:'التحفيز',lv:4,her:1,y3:1,
+ note:'المحطة الشهرية لشهر نوفمبر، وختام تصفيات سؤال الأحد الأسبوعي.',
+ idea:'يتأهل أصحاب أعلى رصيد في سؤال الأحد إلى نهائي حي أمام الزملاء، بفرق تمثل الإدارات، وجولات عن الأماكن والأحداث والمفردات. يحضر الجمهور ويصوت في جولة خاصة، وتُسلم الكأس في ختام البرنامج.',
+ ai:['أسئلة النهائي من أسئلة العام مع جولة جديدة لم تُطرح','لوحة نتائج حية على الشاشة','ملخص مصوّر للنهائي ينشر في اليوم التالي']}
+,{d:'2027-12-29',get n(){return calTpl('ختام «عام 300» في {ع}');},s:'n',k:'q',ty:'لقاء قيادي',ax:'التحفيز',lv:4,her:1,y3:1,
+ note:'آخر أيام الاحتفال الرسمي 31 ديسمبر 2027.',
+ idea:'لقاء ختامي يُعرض فيه «جدار 300» مكتملاً، ويُسلّم كل موظف نسخة من «كتاب 300»: مختارات من ذاكرة الأجداد ورسومات الأبناء وصور المحطات. تُعلن أرقام البرنامج (المشاركة، القراءة، المسابقات) ويكرّم الأكثر إسهاماً.',
+ ai:['تجميع الكتاب من مواد العام بتصميم موحد','أرقام البرنامج في لوحة واحدة للقيادة','رسالة شكر شخصية لكل مشارك بما قدّمه']}
 ];
 const CAL_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const calF={q:0,src:'',ax:'',cp:'',her:false,sp:false,fam:false,tb:false,wy:false,full:false};
-const calOpen={sp:false,fam:false,tb:false,wy:false};
+const calF={q:0,src:'',ax:'',cp:'',her:false,sp:false,fam:false,tb:false,wy:false,y3:false,full:false};
+const calOpen={sp:false,fam:false,tb:false,wy:false,y3:false};
 const CAL_INSP={
  '«تحدي الشركات» للجري':[{t:'تحدي الشركات من JPMorganChase: سباق 3.5 ميل منذ 50 عاماً، شارك فيه العام الماضي أكثر من 234 ألف موظف من 7 آلاف شركة في نيويورك ولندن وفرانكفورت وغيرها',u:'https://www.jpmorganchasecc.com/en/home/news-and-media/corporate-challenge-fifty-years-running'}],
  'اليوم الدولي للرياضة من أجل التنمية والسلام':[{t:'Calgary Corporate Challenge في كندا: «ألعاب سبتمبر» السنوية التي تشبه أولمبياداً لشركات المدينة، مع تحدٍّ خيري',u:'https://calgarycorporatechallenge.com/about'}],
@@ -2989,7 +3043,7 @@ function calFam(){
   const L=CAL.map((e,i)=>({e,i})).filter(({e})=>calIsFam(e)).sort((a,b)=>a.e.d.localeCompare(b.e.d));
   const nIn=L.filter(({e,i})=>calIn(e,i)).length;
   const card=({e,i})=>{ const dt=new Date(e.d+'T12:00:00'); const c=(e.idea||'').split(/[.»]/)[0].replace('«','');
-    return h('button',{type:'button',class:'spc fmc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; renderCal(); calJump(i); }},
+    return h('button',{type:'button',class:'spc fmc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; calF.y3=false; renderCal(); calJump(i); }},
       h('span',{class:'spd'},dt.getDate()+' '+CAL_MONTHS[dt.getMonth()]+(e.ap?' ≈':'')),
       h('b',null,e.n),h('span',{class:'small muted'},c),
       h('span',{class:'row',style:'gap:4px'},h('span',{class:'chip ex'},e.ax),calIn(e,i)?h('span',{class:'chip ok'},'في السجل'):null)); };
@@ -3029,7 +3083,7 @@ function calWater(){
   const L=CAL.map((e,i)=>({e,i})).filter(({e})=>calIsWy(e)).sort((a,b)=>a.e.d.localeCompare(b.e.d));
   const nIn=L.filter(({e,i})=>calIn(e,i)).length, nB=(typeof BANK!=='undefined'?BANK.filter(b=>b.wy).length:0);
   const card=({e,i})=>{ const dt=new Date(e.d+'T12:00:00'); const c=(e.idea||'').split(/[.»:]/)[0].replace('«','');
-    return h('button',{type:'button',class:'spc wyc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; renderCal(); calJump(i); }},
+    return h('button',{type:'button',class:'spc wyc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; calF.y3=false; renderCal(); calJump(i); }},
       h('span',{class:'spd'},dt.getDate()+' '+CAL_MONTHS[dt.getMonth()]),h('b',null,e.n),h('span',{class:'small muted'},c),
       h('span',{class:'row',style:'gap:4px'},h('span',{class:'chip ex'},e.ax),calIn(e,i)?h('span',{class:'chip ok'},'في السجل'):null)); };
   const touch=WY_TOUCH.filter(([n])=>CAL.some(e=>calTpl(e.n)===n||e.n===n));
@@ -3046,6 +3100,52 @@ function calWater(){
     h('details',{class:'calplan'},h('summary',null,'المصادر الرسمية'),h('ul',{class:'small'},...WY_SRC.map(([t,u])=>h('li',null,h('a',{href:u,target:'_blank',rel:'noopener'},t))))));
 }
 
+/* 300 years since the founding of the Saudi state: celebration 22 Feb – 31 Dec 2027 (SPA, 30 Dec 2026) */
+function calIsY3(e){ return !!e.y3; }
+const Y3_START='2027-02-22', Y3_END='2027-12-31';
+const Y3_SRC=[['واس: المملكة تحتفل بمرور 300 عام على تأسيس الدولة السعودية من 22 فبراير حتى نهاية 2027 (30 ديسمبر 2026)','https://spa.gov.sa/N2768256'],
+ ['وزارة الإعلام: موقع الاحتفالية والهوية الرسمية (الشعار والألوان والخطوط)','https://300years.media.gov.sa'],
+ ['جريدة الجزيرة: الشعار اللفظي «التوحيد والعدل» ومعناه (31 ديسمبر 2026)','https://www.al-jazirah.com/2026/20261231/ln2.htm']];
+const Y3_DAILY=[['الأحد','مكان من المملكة'],['الاثنين','حدث أو شخصية من تاريخ الدولة'],['الثلاثاء','مفردة من لهجات المناطق'],['الأربعاء','التوحيد أو العدل في موقف من العمل'],['الخميس','صورة قديمة من أرشيف أسر الموظفين']];
+const Y3_WEEKLY=[['الأحد','سؤال الأسبوع من رابط الاختبار، ورصيد شهري للأفراد والإدارات'],['الخميس','لمسة تراث: قهوة وتمر، أو زي سعودي اختياري، أو كلمة الأسبوع']];
+// a 300 touch for events already in the calendar: shown as suggestions, the events themselves are unchanged
+const Y3_TOUCH=[['إفطار وسحور الموظفين','سفرة الإفطار تضم طبقاً من الدرعية، وتُقرأ قبل الأذان بطاقة اليوم من «يوم من 313».'],
+ ['اليوم العالمي للكتاب ونادي القراءة','كتاب الشهر لنادي القراءة عن تاريخ الدولة السعودية، من إصدارات دارة الملك عبدالعزيز.'],
+ ['موسم التمور','«نخلة 300»: النخلة في شعار الاحتفال، فيُغرس فسيل باسم الجهة وتُوزع تمور بغلاف يحمل الشعار اللفظي.'],
+ ['ذكرى البيعة','بطاقة تربط البيعة بتاريخ الحكم منذ الإمام محمد بن سعود، ضمن بطاقة اليوم.'],
+ ['اليوم الدولي للتطوع','«300 ساعة عطاء»: هدف جماعي للجهة بثلاثمئة ساعة تطوع حتى نهاية العام، بعدّاد على الشاشات.'],
+ ['موسم الكشتات والشتاء','«كشتة على درب الأجداد»: حكاية قصيرة عند النار من تسجيلات «ذاكرة الأجداد».'],
+ ['الحفل السنوي للمنظمة','ركن «جدار 300» المكتمل في الحفل، وجائزة لأكثر إدارة شاركت في البرنامج.']];
+function y3Day(){ const t=new Date(), a=new Date(Y3_START+'T00:00:00'), b=new Date(Y3_END+'T23:59:59'), D=864e5, tot=Math.round((b-a)/D);
+  if(t<a) return 'يبدأ الاحتفال بعد '+Math.ceil((a-t)/D)+' يوماً ويستمر '+tot+' يوماً';
+  if(t>b) return 'انتهى الاحتفال في 31 ديسمبر 2027';
+  return 'اليوم '+(Math.floor((t-a)/D)+1)+' من '+tot; }
+function calY300(){
+  const L=CAL.map((e,i)=>({e,i})).filter(({e})=>calIsY3(e)).sort((a,b)=>a.e.d.localeCompare(b.e.d));
+  const nIn=L.filter(({e,i})=>calIn(e,i)).length;
+  const card=({e,i})=>{ const dt=new Date(e.d+'T12:00:00'); const c=(e.idea||'').split(/[.»:]/)[0].replace('«','');
+    return h('button',{type:'button',class:'spc y3c',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; calF.y3=false; renderCal(); calJump(i); }},
+      h('span',{class:'spd'},dt.getDate()+' '+CAL_MONTHS[dt.getMonth()]),h('b',null,calTpl(e.n)),h('span',{class:'small muted'},c),
+      h('span',{class:'row',style:'gap:4px'},h('span',{class:'chip ex'},e.ty),calIn(e,i)?h('span',{class:'chip ok'},'في السجل'):null)); };
+  const touch=Y3_TOUCH.filter(([n])=>CAL.some(e=>calTpl(e.n)===n||e.n===n));
+  const rhythm=(t,sub,rows)=>h('div',{class:'y3r'},h('b',null,t),h('span',{class:'small muted'},sub),h('ul',{class:'small'},...rows.map(([a,b])=>h('li',null,h('b',null,a+': '),b))));
+  const monthly=L.filter(({e})=>!/رسالة يومية|تحدٍّ ممتد/.test(e.ty)).map(({e})=>{ const dt=new Date(e.d+'T12:00:00'); return [CAL_MONTHS[dt.getMonth()],calTpl(e.n)]; });
+  return h('details',{class:'panel spsec y3sec',id:'calY300',open:calOpen.y3,ontoggle:ev=>{calOpen.y3=ev.currentTarget.open;}},
+    h('summary',{class:'spsum'},h('b',null,'300 عام على تأسيس الدولة السعودية'),h('span',{class:'small muted'},'«التوحيد والعدل» · '+y3Day()+' · '+L.length+' فعالية بإيقاع يومي وأسبوعي وشهري')),
+    h('div',{class:'row'},h('span',{style:'margin-inline-end:auto'}),
+      h('button',{class:'btn sm'+(calF.y3?' primary':''),type:'button','aria-pressed':calF.y3?'true':'false',onclick:()=>{calF.y3=!calF.y3; renderCal();}},calF.y3?'عرض كل الفعاليات':'اعرض فعاليات 300 عام فقط')),
+    h('p',{class:'small'},'برعاية خادم الحرمين الشريفين، وبناءً على ما اقترحه سمو ولي العهد، تحتفل المملكة من 22 فبراير حتى نهاية عام 2027 بمرور 300 عام على تأسيس الدولة السعودية على يد الإمام محمد بن سعود عام 1727، تحت شعار «التوحيد والعدل». هذا القسم يجعل المناسبة حاضرة طوال مدة الاحتفال: بطاقة كل يوم، ولمستان كل أسبوع، ومحطة كل شهر، ومعها يوم التأسيس ويوم العلم ورحلة الدرعية واليوم الوطني الموجودة في التقويم.'),
+    h('div',{class:'sprow small'},h('span',null,h('b',null,'313'),' يوماً'),h('span',null,h('b',null,String(L.length)),' فعالية في التقويم'),h('span',null,h('b',null,String(nIn)),' منها في السجل')),
+    h('div',{class:'y3grid'},rhythm('يومياً','«يوم من 313»: بطاقة على الشاشات والقنوات',Y3_DAILY),rhythm('أسبوعياً','«أسبوع 300»: لمستان كل أسبوع',Y3_WEEKLY),rhythm('شهرياً','محطة كل شهر تضاف لوحتها إلى «جدار 300»',monthly)),
+    h('div',{class:'spgrid'},...L.map(card)),
+    touch.length?h('details',{class:'calplan'},h('summary',null,'لمسات 300 عام على فعاليات قائمة في التقويم ('+touch.length+')'),
+      h('p',{class:'small muted'},'اقتراحات تضاف عند تنفيذ هذه الفعاليات، دون تغيير الفعاليات نفسها.'),
+      h('ul',null,...touch.map(([n,t])=>h('li',null,h('b',null,n+': '),t)))):null,
+    h('details',{class:'calplan'},h('summary',null,'الهوية الرسمية وضوابط الاستخدام'),
+      h('p',{class:'small'},'نشرت وزارة الإعلام الشعار والألوان (الأخضر الداكن والبني والذهبي) والخطوط في موقع الاحتفالية. لم تُنشر حتى الآن ضوابط لاستخدام الجهات والشركات للشعار، فيُستخدم كما نُشر دون تعديل أو دمج مع شعار الجهة، ويُكتفى في المواد الداخلية بالشعار اللفظي والألوان حتى تصدر الضوابط.')),
+    h('details',{class:'calplan'},h('summary',null,'المصادر الرسمية'),h('ul',{class:'small'},...Y3_SRC.map(([t,u])=>h('li',null,h('a',{href:u,target:'_blank',rel:'noopener'},t))))));
+}
+
 function calTbKey(e){ return e.d; }
 const CAL_EH_INSP=[{t:'منصة إحسان: خدمة «الحملات» تتيح للجهة جمع التبرعات في مجالات منها إعانة المعسرين والمساجد، وخدمة «الإهداء» ترسل التبرع عن الغير ببطاقة ورسالة',u:'https://ehsan.sa/donationcampaign'},{t:'«فُرجت» على منصة إحسان: حالات ترفعها وزارة الداخلية وتتحقق منها وزارة العدل',u:'https://ehsan.sa/forijat'}];
 const CAL_TB_INSP={
@@ -3059,7 +3159,7 @@ function calTeam(){
   const L=CAL.map((e,i)=>({e,i})).filter(({e})=>calIsTb(e)).sort((a,b)=>a.e.d.localeCompare(b.e.d));
   const nIn=L.filter(({e,i})=>calIn(e,i)).length;
   const card=({e,i})=>{ const dt=new Date(e.d+'T12:00:00'); const c=(e.idea||'').split(/[.»]/)[0].replace('«','');
-    return h('button',{type:'button',class:'spc tbc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; renderCal(); calJump(i); }},
+    return h('button',{type:'button',class:'spc tbc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; calF.y3=false; renderCal(); calJump(i); }},
       h('span',{class:'spd'},dt.getDate()+' '+CAL_MONTHS[dt.getMonth()]),
       h('b',null,e.n),h('span',{class:'small muted'},c),
       h('span',{class:'row',style:'gap:4px'},h('span',{class:'chip ex'},e.ax),calIn(e,i)?h('span',{class:'chip ok'},'في السجل'):null)); };
@@ -3085,6 +3185,7 @@ function calTeam(){
         h('li',null,'القياس: نسبة الموظفين الذين شاركوا في نشاط واحد على الأقل (المستهدف 70%)، وعدد العلاقات الجديدة بين الإدارات، وتحسن عبارات التعاون بين الإدارات والأمان في التعبير عن الرأي في تشخيص الثقافة.'))));
 }
 const CAL_TIP={
+ y3:'300 عام على تأسيس الدولة السعودية: الاحتفال الرسمي من 22 فبراير حتى نهاية 2027 تحت شعار «التوحيد والعدل».',
  t:'تأسيسية: تُنفذ في بداية السنة، وتركز على الإعداد والتنظيم وبناء الأساس، مثل إطلاق الاستبانة وعرض الخطة وتطوير القنوات (من الخطة التشغيلية للتواصل الداخلي).',
  z:'تعزيزية: تُنفذ باستمرار على مدار السنة، وتركز على التفاعل والتحفيز وبناء الثقافة، مثل المناسبات والتكريم والفعاليات الرياضية وبناء الفريق.',
  q:'تقييمية: تركز على القياس والتحليل والتحسين، وتتركز في منتصف السنة ونهايتها، ومخرجاتها التقرير السنوي وتحديث خطة العام التالي.',
@@ -3166,7 +3267,7 @@ function calSport(){
   const L=CAL.map((e,i)=>({e,i})).filter(({e})=>calIsSp(e)).sort((a,b)=>a.e.d.localeCompare(b.e.d));
   const nIn=L.filter(({e,i})=>calIn(e,i)).length;
   const card=({e,i})=>{ const dt=new Date(e.d+'T12:00:00'); const c=(e.idea||'').split(/[.»]/)[0].replace('«','');
-    return h('button',{type:'button',class:'spc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.fam=false; calF.tb=false; calF.wy=false; renderCal(); calJump(i); }},
+    return h('button',{type:'button',class:'spc',onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.fam=false; calF.tb=false; calF.wy=false; calF.y3=false; renderCal(); calJump(i); }},
       h('span',{class:'spd'},dt.getDate()+' '+CAL_MONTHS[dt.getMonth()]+(e.ap?' ≈':'')),
       h('b',null,e.n),h('span',{class:'small muted'},c),
       h('span',{class:'row',style:'gap:4px'},h('span',{class:'chip ex'},e.ax),calIn(e,i)?h('span',{class:'chip ok'},'في السجل'):null)); };
@@ -3216,7 +3317,7 @@ function calSummary(){
       if(!xs.length){ cells.push(h('span',{class:'cd'+(we?' we':'')},String(d))); continue; }
       const added=xs.every(({e,i})=>calIn(e,i)), e0=xs[0].e;
       cells.push(h('button',{type:'button',class:'cd ev'+(added?' in':'')+(xs.some(({e})=>calIsSp(e))?' sp':''),style:'--c:'+CAL_KC[e0.k],'aria-label':d+' '+mn+': '+xs.map(({e})=>e.n).join('، '),'data-cal':xs.map(({i})=>i).join(','),
-        onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; renderCal(); calJump(xs[0].i); }},
+        onclick:()=>{ calF.q=0; calF.src=''; calF.ax=''; calF.her=false; calF.sp=false; calF.fam=false; calF.tb=false; calF.wy=false; calF.y3=false; renderCal(); calJump(xs[0].i); }},
         String(d),xs.length>1?h('sup',null,String(xs.length)):null)); }
     const n=CAL.filter(e=>+e.d.slice(5,7)===mi+1).length;
     return h('div',{class:'cmon'},h('div',{class:'cmh'},h('b',null,mn),h('span',{class:'small muted'},n+' فعالية')),
@@ -3241,7 +3342,7 @@ function calCard(e,i){
   return h('article',{class:'calc'+(e.s==='n'?' new':''),id:'cal-'+i},
     h('div',{class:'cald'},h('b',null,String(day)),h('span',null,CAL_MONTHS[dt.getMonth()]),e.ap?h('i',{title:'تاريخ هجري تقريبي حسب تقويم أم القرى'},'≈'):null),
     h('div',{class:'calb'},
-      h('div',{class:'row',style:'gap:6px'},h('h3',null,e.n),e.s==='n'?h('span',{class:'chip acc',title:CAL_TIP.n},'مقترح جديد'):h('span',{class:'chip',title:CAL_TIP.f},'من الخطة'),h('span',{class:'chip',title:CAL_TIP[e.k]},CAL_KIND[e.k]),h('span',{class:'chip ex',title:CAL_TIP[e.ax]},e.ax),e.her?h('span',{class:'chip warn',title:CAL_TIP.her},'تراث'):null,calIsSp(e)?h('span',{class:'chip spk',title:CAL_TIP.sp},'رياضية'):null,calIsTb(e)?h('span',{class:'chip tbk',title:CAL_TIP.tb},'بناء فريق'):null,calIsFam(e)?h('span',{class:'chip fmk',title:CAL_TIP.fam},'عائلية'):null,calIsWy(e)?h('span',{class:'chip wyk',title:CAL_TIP.wy},'عام الماء'):null,h('span',{class:'chip',style:'border-color:'+CAL_COMP[calComp(e)][1]+';color:'+CAL_COMP[calComp(e)][1],title:CAL_COMP_TIP[calComp(e)]},CAL_COMP[calComp(e)][0]),calOff(e)?h('span',{class:'chip',title:CAL_TIP.off},'عطلة: أقرب يوم عمل'):null),
+      h('div',{class:'row',style:'gap:6px'},h('h3',null,e.n),e.s==='n'?h('span',{class:'chip acc',title:CAL_TIP.n},'مقترح جديد'):h('span',{class:'chip',title:CAL_TIP.f},'من الخطة'),h('span',{class:'chip',title:CAL_TIP[e.k]},CAL_KIND[e.k]),h('span',{class:'chip ex',title:CAL_TIP[e.ax]},e.ax),e.her?h('span',{class:'chip warn',title:CAL_TIP.her},'تراث'):null,calIsSp(e)?h('span',{class:'chip spk',title:CAL_TIP.sp},'رياضية'):null,calIsTb(e)?h('span',{class:'chip tbk',title:CAL_TIP.tb},'بناء فريق'):null,calIsFam(e)?h('span',{class:'chip fmk',title:CAL_TIP.fam},'عائلية'):null,calIsWy(e)?h('span',{class:'chip wyk',title:CAL_TIP.wy},'عام الماء'):null,calIsY3(e)?h('span',{class:'chip y3k',title:CAL_TIP.y3},'300 عام'):null,h('span',{class:'chip',style:'border-color:'+CAL_COMP[calComp(e)][1]+';color:'+CAL_COMP[calComp(e)][1],title:CAL_COMP_TIP[calComp(e)]},CAL_COMP[calComp(e)][0]),calOff(e)?h('span',{class:'chip',title:CAL_TIP.off},'عطلة: أقرب يوم عمل'):null),
       h('p',null,e.idea),
       ...(()=>{ const D=[h('div',{class:'calx'},h('b',null,'تفعيلات الذكاء الاصطناعي'),h('ul',null,e.ai.map(a=>h('li',null,a)))),
         e.food?h('p',{class:'small'},h('b',null,'الضيافة: '),e.food):null,
@@ -3288,7 +3389,7 @@ async function calTailor(e,i,btn,out){
 }
 function renderCal(){
   const v=$('#v-cal'); if(!v||v.hidden) return;
-  const L=CAL.map((e,i)=>({e,i})).filter(({e})=>{const m=+e.d.slice(5,7); return (!calF.q||Math.ceil(m/3)===calF.q)&&(!calF.src||e.s===calF.src)&&(!calF.ax||e.ax===calF.ax)&&(!calF.cp||calComp(e)===calF.cp)&&(!calF.her||e.her)&&(!calF.sp||calIsSp(e))&&(!calF.fam||calIsFam(e))&&(!calF.tb||calIsTb(e))&&(!calF.wy||calIsWy(e));});
+  const L=CAL.map((e,i)=>({e,i})).filter(({e})=>{const m=+e.d.slice(5,7); return (!calF.q||Math.ceil(m/3)===calF.q)&&(!calF.src||e.s===calF.src)&&(!calF.ax||e.ax===calF.ax)&&(!calF.cp||calComp(e)===calF.cp)&&(!calF.her||e.her)&&(!calF.sp||calIsSp(e))&&(!calF.fam||calIsFam(e))&&(!calF.tb||calIsTb(e))&&(!calF.wy||calIsWy(e))&&(!calF.y3||calIsY3(e));});
   const nF=CAL.filter(e=>e.s==='f').length, nN=CAL.length-nF, nH=CAL.filter(e=>e.her).length;
   const chip=(lab,on,fn,tip)=>h('button',{class:'btn sm'+(on?' primary':''),type:'button',title:tip||null,'aria-pressed':on?'true':'false',onclick:()=>{fn(); renderCal();}},lab);
   const filt=h('div',{class:'panel calf'},
@@ -3299,12 +3400,13 @@ function renderCal(){
       chip('بناء الفريق ('+CAL.filter(calIsTb).length+')',calF.tb,()=>calF.tb=!calF.tb,CAL_TIP.tb),
       chip('عائلية ('+CAL.filter(calIsFam).length+')',calF.fam,()=>calF.fam=!calF.fam,CAL_TIP.fam),
       chip('عام الماء ('+CAL.filter(calIsWy).length+')',calF.wy,()=>calF.wy=!calF.wy,CAL_TIP.wy),
+      chip('300 عام ('+CAL.filter(calIsY3).length+')',calF.y3,()=>calF.y3=!calF.y3,CAL_TIP.y3),
       h('span',{class:'row small',style:'gap:6px'},h('b',null,'العرض:'),chip('مختصر',!calF.full,()=>calF.full=false),chip('مفصّل',calF.full,()=>calF.full=true)),
       h('label',{class:'row small',style:'gap:6px;margin-inline-start:auto'},'المحور',h('select',{onchange:ev=>{calF.ax=ev.target.value; renderCal();}},h('option',{value:''},'كل المحاور'),...CAL_AX.map(a=>h('option',{value:a,selected:calF.ax===a,title:CAL_TIP[a]},a)))),
       h('label',{class:'row small',style:'gap:6px'},'المكوّن',h('select',{onchange:ev=>{calF.cp=ev.target.value; renderCal();}},h('option',{value:''},'كل المكونات الأربعة'),...Object.entries(CAL_COMP).map(([k,[n]])=>h('option',{value:k,selected:calF.cp===k,title:CAL_COMP_TIP[k]},n+' ('+CAL.filter(e=>calComp(e)===k).length+')'))))));
   const months=[]; for(let m=1;m<=12;m++){ const xs=L.filter(({e})=>+e.d.slice(5,7)===m).sort((a,b)=>a.e.d.localeCompare(b.e.d)); if(!xs.length) continue;
     months.push(h('section',{class:'calm'},h('h2',null,CAL_MONTHS[m-1]+' '+CAL_YEAR,h('span',{class:'small muted'},' · '+xs.length+' فعالية')),...xs.map(({e,i})=>calCard(e,i)))); }
-  $('#calBody').replaceChildren(calSummary(),bankCalNote(),h('div',{class:'calsecs'},h('h2',null,'أقسام التقويم المتخصصة'),h('p',{class:'small muted'},'افتح القسم لعرض فعالياته وتفاصيله.'),calWater(),calSport(),calTeam(),calFam()),filt,
+  $('#calBody').replaceChildren(calSummary(),bankCalNote(),h('div',{class:'calsecs'},h('h2',null,'أقسام التقويم المتخصصة'),h('p',{class:'small muted'},'افتح القسم لعرض فعالياته وتفاصيله.'),calY300(),calWater(),calSport(),calTeam(),calFam()),filt,
     h('div',{class:'banner'},h('span',null,h('b',null,'نشرة «أخبار مكتبنا» شهرياً'),' طوال العام: مسودة يكتبها الذكاء الاصطناعي من إنجازات الشهر وفعالياته، ويراجعها الفريق، مع نسخة صوتية قصيرة.')),
     ...(months.length?months:[h('p',{class:'muted'},'لا توجد فعاليات بهذه التصفية.')]));
 }
