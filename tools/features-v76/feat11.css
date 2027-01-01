@@ -1,0 +1,21 @@
+/* v76 طلب عروض الأسعار */
+.fx-rfq .fx-wphead{align-items:flex-start}
+.fx-rqt input{width:100%;min-width:70px;height:var(--ctl-h-sm,36px);box-sizing:border-box}
+.fx-rqe td:first-child input{min-width:220px}
+.fx-rqt td small{display:block;font-size:12px;margin-top:2px}
+.fx-rqt td.num{white-space:nowrap}
+.fx-rqt tr.best td{background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.fx-rqt td.low{color:var(--ok);font-weight:700}
+.fx-rqa{white-space:nowrap}
+.fx-rqa .btn,.fx-rqa .chip{margin-inline-end:6px}
+.fx-rqs{margin:16px 0 6px;font-size:15px}
+.fx-rql{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}
+.fx-rql li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) auto;gap:10px;align-items:center}
+.fx-rql input{height:var(--ctl-h,44px);box-sizing:border-box;width:100%}
+.fx-rqlist{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.fx-rqc{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fx-rqh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.fx-rqh small{display:block;margin-top:2px}
+.fx-rqi{margin-top:8px}.fx-rqi>summary{cursor:pointer;font-weight:600;padding:6px 0}
+.fx-rqf{margin:8px 0}
+@media (max-width:640px){.fx-rql li{grid-template-columns:1fr auto}.fx-rql li input[data-rqs="ph"]{grid-column:1}}
