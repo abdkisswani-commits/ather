@@ -105,6 +105,9 @@ const iso = d => new Date(Date.now() + 3 * 36e5 + d * 864e5).toISOString().slice
       const t2 = await pg.textContent('#v-cal'); ok(/عرض كل الفعاليات/.test(t2) && !/اليوم الدولي للتسامح/.test(t2.replace(/لمسات[\s\S]*/, '')) , '300-only filter hides other events');
       await pg.click('#calY300 .btn.sm'); await pg.waitForTimeout(300); }
   }
+  { const L2 = ['سلة الموسم', 'مائدة جدة والطائف', 'ساعة الكسوف', 'بينالي الفنون الإسلامية'];
+    const m3 = L2.filter(n => !calTxt.includes(n)); ok(!m3.length, 'v75 entries in the calendar' + (m3.length ? ' (missing: ' + m3.join('، ') + ')' : ''));
+    const cm3 = calTxt.match(/إلى السجل \((\d+)\)/); ok(cm3 && +cm3[1] >= 122, 'calendar count includes v75 entries (' + (cm3 && cm3[1]) + ')'); }
   await pg.$eval('#v-cal', e => { const x = [...e.querySelectorAll('*')].find(n => n.children.length < 3 && /اليوم الدولي لمكافحة الفساد/.test(n.textContent)); if (x) x.scrollIntoView({ block: 'center' }); }).catch(() => {});
   if (SHOTS) await pg.screenshot({ path: OUT + '/53-cal-new.png' });
   await pg.$eval('#v-cal', e => { const x = [...e.querySelectorAll('*')].find(n => n.children.length < 3 && /أناقة الكأس/.test(n.textContent)); if (x) x.scrollIntoView({ block: 'center' }); }).catch(() => {});
