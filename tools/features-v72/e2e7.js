@@ -95,6 +95,16 @@ const iso = d => new Date(Date.now() + 3 * 36e5 + d * 864e5).toISOString().slice
     const mar = await pg.evaluate(() => { const s = document.documentElement.innerHTML; return /2027-02-06',n:'«تحدي الشركات»/.test(s) || /6 فبراير 2027 \(وكالة الأنباء السعودية\)/.test(document.body.textContent); });
     ok(mar, 'marathon team run moved to the announced race date');
   }
+  { const sec = await pg.$('#calY300'); ok(!!sec, '300-years section in the calendar');
+    const st = sec ? await sec.textContent() : '';
+    ok(/التوحيد والعدل/.test(st) && /يومياً/.test(st) && /أسبوعياً/.test(st) && /شهرياً/.test(st), '300 section shows the daily, weekly and monthly rhythms');
+    ok(/15 فعالية في التقويم/.test(st), '300 section lists 15 events (11 new + 4 tagged)');
+    const c3 = calTxt.match(/300 عام \((\d+)\)/); ok(c3 && +c3[1] === 15, '300 filter chip count');
+    const cm2 = calTxt.match(/إلى السجل \((\d+)\)/); ok(cm2 && +cm2[1] >= 118, 'calendar count includes 300 events (' + (cm2 && cm2[1]) + ')');
+    const btn = await pg.$('#calY300 .btn.sm'); if (btn) { await pg.$eval('#calY300', e => e.open = true); await btn.click(); await pg.waitForTimeout(500);
+      const t2 = await pg.textContent('#v-cal'); ok(/عرض كل الفعاليات/.test(t2) && !/اليوم الدولي للتسامح/.test(t2.replace(/لمسات[\s\S]*/, '')) , '300-only filter hides other events');
+      await pg.click('#calY300 .btn.sm'); await pg.waitForTimeout(300); }
+  }
   await pg.$eval('#v-cal', e => { const x = [...e.querySelectorAll('*')].find(n => n.children.length < 3 && /اليوم الدولي لمكافحة الفساد/.test(n.textContent)); if (x) x.scrollIntoView({ block: 'center' }); }).catch(() => {});
   if (SHOTS) await pg.screenshot({ path: OUT + '/53-cal-new.png' });
   await pg.$eval('#v-cal', e => { const x = [...e.querySelectorAll('*')].find(n => n.children.length < 3 && /أناقة الكأس/.test(n.textContent)); if (x) x.scrollIntoView({ block: 'center' }); }).catch(() => {});
